@@ -6,6 +6,10 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="src" path="src"/>
-	<classpathentry kind="lib" path="acm.jar"/>
+	<classpathentry kind="lib" path="acm.jar" sourcepath="acm.jar">
+		<attributes>
+			<attribute name="javadoc_location" value="https://cs.stanford.edu/people/eroberts/jtf/javadoc/student/"/>
+		</attributes>
+	</classpathentry>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

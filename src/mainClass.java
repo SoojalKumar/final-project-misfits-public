@@ -21,6 +21,8 @@ public class mainClass extends GraphicsProgram {
 	}
 
 	public void keyPressed(KeyEvent e) {
+		// This movement logic used this StackOverflow question
+		// https://stackoverflow.com/q/10907116
 		int key = e.getKeyCode();
 		switch (key) {
 			case KeyEvent.VK_W:

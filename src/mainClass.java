@@ -88,7 +88,7 @@ public class mainClass extends GraphicsProgram {
 				movingLeft = true;
 				break;
 			case KeyEvent.VK_DOWN:
-				movingLeft = true;
+				movingDown = true;
 				break;
 			case KeyEvent.VK_RIGHT:
 				movingRight = true;

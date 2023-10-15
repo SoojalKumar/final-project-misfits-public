@@ -8,7 +8,6 @@ public class mainClass extends GraphicsProgram {
 	public static final int SCREEN_CENTER_X = PROGRAM_WIDTH / 2;
 	public static final int SCREEN_CENTER_Y = PROGRAM_HEIGHT / 2;
 
-	private GLabel text;
 	private static final double PLAYER_SPEED = 1.0d;
 
 	// Track direction of movement

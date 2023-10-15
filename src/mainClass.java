@@ -5,6 +5,8 @@ import java.awt.event.KeyEvent;
 public class mainClass extends GraphicsProgram {
 	public static final int PROGRAM_HEIGHT = 720;
 	public static final int PROGRAM_WIDTH = 1080;
+	public static final int SCREEN_CENTER_X = PROGRAM_WIDTH / 2;
+	public static final int SCREEN_CENTER_Y = PROGRAM_HEIGHT / 2;
 
 	private GLabel text;
 	private static final double PLAYER_SPEED = 1.0d;
@@ -14,16 +16,19 @@ public class mainClass extends GraphicsProgram {
 	private boolean movingLeft;
 	private boolean movingDown;
 	private boolean movingRight;
+
+	private playerSprite player;
 	
 	public void init() {
 		setSize(PROGRAM_WIDTH, PROGRAM_HEIGHT);
 		requestFocus();
 		addKeyListeners();
+
+		player = new playerSprite("images/car.png", PLAYER_SPEED);
 	}
 
 	public void run() {
-		text = new GLabel("Hello", 50, 50);
-		add(text);
+		add(player, SCREEN_CENTER_X, SCREEN_CENTER_Y);
 
 		while (true) {
 			update();
@@ -40,29 +45,8 @@ public class mainClass extends GraphicsProgram {
 	}
 
 	private void update() {
-		checkMovement();
+		player.updatePosition(movingUp, movingLeft, movingDown, movingRight);
 	}
-
-	private void checkMovement() {
-		// Null movement check
-		if (!(movingUp && movingDown)) {
-			if (movingUp) {
-				moveUp();
-			}
-			if (movingDown) {
-				moveDown();
-			}
-		}
-		if (!(movingLeft && movingRight)) {
-			if (movingLeft) {
-				moveLeft();
-			}
-			if (movingRight) {
-				moveRight();
-			}
-		}
-	}
-
 	
 	public void keyPressed(KeyEvent e) {
 		// This movement logic used this StackOverflow question
@@ -120,7 +104,7 @@ public class mainClass extends GraphicsProgram {
 				movingLeft = false;
 				break;
 			case KeyEvent.VK_DOWN:
-				movingLeft = false;
+				movingDown = false;
 				break;
 			case KeyEvent.VK_RIGHT:
 				movingRight = false;
@@ -128,19 +112,6 @@ public class mainClass extends GraphicsProgram {
 			default:
 				break;
 		}
-	}
-
-	private void moveUp() {
-		text.translate(0, -PLAYER_SPEED);
-	}
-	private void moveLeft() {
-		text.translate(-PLAYER_SPEED, 0);
-	}
-	private void moveDown() {
-		text.translate(0, PLAYER_SPEED);
-	}
-	private void moveRight() {
-		text.translate(PLAYER_SPEED, 0);
 	}
 
 	public static void main(String[] args) {

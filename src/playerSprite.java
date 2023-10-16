@@ -15,7 +15,7 @@ public class playerSprite extends GImage {
         this.movementSpeed = movementSpeed;
         currentLocation = this.getLocation();
     }
-    
+
     public void updatePosition(boolean movingUp, boolean movingLeft, boolean movingDown, boolean movingRight) {
         currentLocation = this.getLocation();
         this.movingUp = movingUp;
@@ -23,26 +23,9 @@ public class playerSprite extends GImage {
         this.movingDown = movingDown;
         this.movingRight = movingRight;
 
-        System.out.println(this.getLocation());
         if (intendedNextPosition().getX() > 700) return;
+		this.setLocation(intendedNextPosition());
 
-		// Null movement check
-		if (!(movingUp && movingDown)) {
-			if (movingUp) {
-				moveUp();
-			}
-			if (movingDown) {
-				moveDown();
-			}
-		}
-		if (!(movingLeft && movingRight)) {
-			if (movingLeft) {
-				moveLeft();
-			}
-			if (movingRight) {
-				moveRight();
-			}
-		}
     }
 
     private GPoint intendedNextPosition() {
@@ -50,38 +33,24 @@ public class playerSprite extends GImage {
         double y = currentLocation.getY();
 
 
-		if (!(movingUp && movingDown)) {
+		// Null movement check using XOR operator
+		if (movingUp ^ movingDown) {
 			if (movingUp) {
                 y -= movementSpeed;
-			}
-			if (movingDown) {
+			} else {
                 y += movementSpeed;
 			}
 		}
-		if (!(movingLeft && movingRight)) {
+		if (movingLeft ^ movingRight) {
 			if (movingLeft) {
                 x -= movementSpeed;
-			}
-			if (movingRight) {
+			} else {
                 x += movementSpeed;
 			}
 		}
 
         return new GPoint(x, y);
     }
-
-	private void moveUp() {
-        this.setLocation(currentLocation.getX(), currentLocation.getY() - movementSpeed);
-	}
-	private void moveLeft() {
-        this.setLocation(currentLocation.getX() - movementSpeed, currentLocation.getY());
-	}
-	private void moveDown() {
-        this.setLocation(currentLocation.getX(), currentLocation.getY() + movementSpeed);
-	}
-	private void moveRight() {
-        this.setLocation(currentLocation.getX() + movementSpeed, currentLocation.getY());
-	}
 
     
 }

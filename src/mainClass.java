@@ -17,6 +17,7 @@ public class mainClass extends GraphicsProgram {
 	private boolean movingRight;
 
 	private playerSprite player;
+	private GRect block;
 	
 	public void init() {
 		setSize(PROGRAM_WIDTH, PROGRAM_HEIGHT);
@@ -24,10 +25,12 @@ public class mainClass extends GraphicsProgram {
 		addKeyListeners();
 
 		player = new playerSprite("images/car.png", PLAYER_SPEED);
+		block = new GRect(SCREEN_CENTER_X, SCREEN_CENTER_Y, 50, 50);
 	}
 
 	public void run() {
 		add(player, SCREEN_CENTER_X, SCREEN_CENTER_Y);
+		add(block);
 
 		while (true) {
 			update();
@@ -43,13 +46,19 @@ public class mainClass extends GraphicsProgram {
 		}
 	}
 
+
+	private void debug(String string) {
+		System.out.println(string);
+	}
 	private void update() {
 		player.updatePosition(movingUp, movingLeft, movingDown, movingRight);
+
 	}
 	
 	public void keyPressed(KeyEvent e) {
 		// This movement logic used this StackOverflow question
 		// https://stackoverflow.com/q/10907116
+		// System.out.println(e);
 		int key = e.getKeyCode();
 		switch (key) {
 			case KeyEvent.VK_W:
@@ -82,6 +91,7 @@ public class mainClass extends GraphicsProgram {
 	}
 
 	public void keyReleased(KeyEvent e) {
+		// System.out.println(e);
 		int key = e.getKeyCode();
 		switch (key) {
 			case KeyEvent.VK_W:

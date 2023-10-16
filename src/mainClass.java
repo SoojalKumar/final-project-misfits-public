@@ -24,13 +24,14 @@ public class mainClass extends GraphicsProgram {
 		requestFocus();
 		addKeyListeners();
 
-		player = new playerSprite("images/car.png", PLAYER_SPEED);
-		block = new GRect(SCREEN_CENTER_X, SCREEN_CENTER_Y, 50, 50);
+		player = new playerSprite(this, "images/car.png", PLAYER_SPEED);
+		block = new GRect(SCREEN_CENTER_X * .7, SCREEN_CENTER_Y * 1.2, 50, 50);
 	}
 
 	public void run() {
-		add(player, SCREEN_CENTER_X, SCREEN_CENTER_Y);
+		add(player, SCREEN_CENTER_X / 2, SCREEN_CENTER_Y);
 		add(block);
+		add(new GLine(SCREEN_CENTER_X, 0, SCREEN_CENTER_X, PROGRAM_HEIGHT));
 
 		while (true) {
 			update();
@@ -46,13 +47,8 @@ public class mainClass extends GraphicsProgram {
 		}
 	}
 
-
-	private void debug(String string) {
-		System.out.println(string);
-	}
 	private void update() {
-		player.updatePosition(movingUp, movingLeft, movingDown, movingRight);
-
+		player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
 	}
 	
 	public void keyPressed(KeyEvent e) {

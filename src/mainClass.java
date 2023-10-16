@@ -1,12 +1,13 @@
 import acm.graphics.*;
 import acm.program.*;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
 
 public class mainClass extends GraphicsProgram {
 	public static final int PROGRAM_HEIGHT = 720;
 	public static final int PROGRAM_WIDTH = 1080;
-	public static final int SCREEN_CENTER_X = PROGRAM_WIDTH / 2;
-	public static final int SCREEN_CENTER_Y = PROGRAM_HEIGHT / 2;
+	public static final int CENTER_X = PROGRAM_WIDTH / 2;
+	public static final int CENTER_Y = PROGRAM_HEIGHT / 2;
 
 	private static final double PLAYER_SPEED = 1.0d;
 
@@ -17,21 +18,26 @@ public class mainClass extends GraphicsProgram {
 	private boolean movingRight;
 
 	private playerSprite player;
+	private shipSprite ship;
 	private GRect block;
 	
 	public void init() {
 		setSize(PROGRAM_WIDTH, PROGRAM_HEIGHT);
 		requestFocus();
 		addKeyListeners();
+		addMouseListeners();
 
 		player = new playerSprite(this, "images/car.png", PLAYER_SPEED);
-		block = new GRect(SCREEN_CENTER_X * .7, SCREEN_CENTER_Y * 1.2, 50, 50);
+		ship = new shipSprite(this, "images/ship.png", 1.0d);
+		block = new GRect(CENTER_X * .7, CENTER_Y * 1.2, 50, 50);
 	}
 
 	public void run() {
-		add(player, SCREEN_CENTER_X / 2, SCREEN_CENTER_Y);
+		add(player, CENTER_X / 2, CENTER_Y);
+		add(ship, CENTER_X, CENTER_Y);
+		ship.setSize(50, 50);
 		add(block);
-		add(new GLine(SCREEN_CENTER_X, 0, SCREEN_CENTER_X, PROGRAM_HEIGHT));
+		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
 
 		while (true) {
 			update();
@@ -49,6 +55,7 @@ public class mainClass extends GraphicsProgram {
 
 	private void update() {
 		player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
+		ship.updateLocation();
 	}
 	
 	public void keyPressed(KeyEvent e) {
@@ -117,6 +124,12 @@ public class mainClass extends GraphicsProgram {
 			default:
 				break;
 		}
+	}
+
+	@Override
+	public void mousePressed(MouseEvent e) {
+		GPoint location = new GPoint(e.getX(), e.getY());
+		ship.setTargetLocation(location);
 	}
 
 	public static void main(String[] args) {

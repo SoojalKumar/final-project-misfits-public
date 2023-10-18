@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
 public class mainClass extends GraphicsProgram {
+	// Constants
 	public static final int PROGRAM_HEIGHT = 720;
 	public static final int PROGRAM_WIDTH = 1080;
 	public static final int CENTER_X = PROGRAM_WIDTH / 2;
@@ -17,28 +18,33 @@ public class mainClass extends GraphicsProgram {
 	private boolean movingDown;
 	private boolean movingRight;
 
+	// Objects
 	private playerSprite player;
 	private shipSprite ship;
 	private GRect block;
 	
 	public void init() {
+		// Setup window
 		setSize(PROGRAM_WIDTH, PROGRAM_HEIGHT);
 		requestFocus();
 		addKeyListeners();
 		addMouseListeners();
 
+		// Initialize elements
 		player = new playerSprite(this, "images/car.png", PLAYER_SPEED);
 		ship = new shipSprite(this, "images/ship.png", 1.0d);
 		block = new GRect(CENTER_X * .7, CENTER_Y * 1.2, 50, 50);
 	}
 
 	public void run() {
+		// Setup window and add initial elements
 		add(player, CENTER_X / 2, CENTER_Y);
 		add(ship, CENTER_X, CENTER_Y);
 		ship.setSize(50, 50);
 		add(block);
 		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
 
+		// Calls the update function in a loop every 10 milliseconds forever
 		while (true) {
 			update();
 
@@ -53,11 +59,19 @@ public class mainClass extends GraphicsProgram {
 		}
 	}
 
+	/**
+	 * Is the function that causes relevant game objects to update their position, logic, etc.
+	 */
 	private void update() {
 		player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
 		ship.updateLocation();
 	}
 	
+	/**
+	 * Processes when the user presses keys on the keyboard while the graphics program is in focus.
+	 * 
+	 * Note: If the user presses and holds a key, the keycode will be sent repeatedly.
+	 */
 	public void keyPressed(KeyEvent e) {
 		// This movement logic used this StackOverflow question
 		// https://stackoverflow.com/q/10907116
@@ -93,6 +107,11 @@ public class mainClass extends GraphicsProgram {
 		}
 	}
 
+	/**
+	 * Processes when the user releases keys on the keyboard while the graphics program is in focus.
+	 * 
+	 * Note: If the user unfocuses the window and releases a key, this function will not detect the key being released.
+	 */
 	public void keyReleased(KeyEvent e) {
 		// System.out.println(e);
 		int key = e.getKeyCode();
@@ -126,6 +145,9 @@ public class mainClass extends GraphicsProgram {
 		}
 	}
 
+	/**
+	 * Function that is run when the user clicks inside of the window
+	 */
 	@Override
 	public void mousePressed(MouseEvent e) {
 		GPoint location = new GPoint(e.getX(), e.getY());

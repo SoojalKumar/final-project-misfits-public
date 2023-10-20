@@ -1,4 +1,5 @@
 import acm.graphics.GImage;
+import acm.graphics.GLine;
 import acm.graphics.GPoint;
 import java.lang.Math;
 
@@ -14,17 +15,21 @@ public class shipSprite extends GImage {
 		this.program = program;
         this.movementSpeed = movementSpeed;
 
-		// Set the ship's target location to where it's initial position
-		targetLocation = new GPoint(this.getX(), this.getY());
+		// Set the ship's target location to it's initial position
+		setTargetLocation(this.getLocation());
     }
 
     public void updateLocation() {
+		double imageWidth = this.getHeight();
+		double imageHeight = this.getWidth();
         currentLocation = this.getLocation();
 
 		// Use trigonometry to move ship in a straight line at
 		// a constant speed towards the target location
-		double currentX = currentLocation.getX();
-		double currentY = currentLocation.getY();
+
+		// Offset the position so that the coordinates are centered to the image
+		double currentX = currentLocation.getX() + imageWidth / 2;
+		double currentY = currentLocation.getY() + imageHeight / 2;
 		double targetX = targetLocation.getX();
 		double targetY = targetLocation.getY();
 		double diffX = targetX - currentX;
@@ -39,9 +44,8 @@ public class shipSprite extends GImage {
 		double moveX = Math.cos(angle) * this.movementSpeed;
 		double moveY = Math.sin(angle) * this.movementSpeed;
 
-		this.setLocation(currentX + moveX, currentY + moveY);
-
-		
+		// Remove the offset
+		this.setLocation(currentX + moveX - imageWidth / 2, currentY + moveY - imageHeight / 2);
     }
 
 	public void setTargetLocation(GPoint location) {

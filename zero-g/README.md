@@ -1,1 +1,0 @@
-Hello! This is our team's working repository for development of our final project for COMP55. Our application is a game made using Java and the acm graphics library.

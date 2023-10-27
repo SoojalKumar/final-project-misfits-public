@@ -9,3 +9,5 @@ Make sure that you understand the two files provided here
 
 ## UML Sequence Diagram for files provided
 ![](media/55GroupProjectSequenceDiagram.png)
+
+Hello! This is our team's working repository for development of our final project for COMP55. Our application is a game made using Java and the acm graphics library.

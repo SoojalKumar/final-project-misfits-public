@@ -1,0 +1,195 @@
+@startuml
+class mainClass {
++PROGRAM_HEIGHT: int
++PROGRAM_WIDTH: int
++CENTER_X: int
++CENTER_Y: int
++PLAYER_IMAGE: String
++SHIP_IMAGE: String
+-PLAYER_SPEED: double
+
+-movingUp: boolean
+-movingLeft: boolean
+-movingDown: boolean
+-movingRight: boolean
+
+-player: playerSprite
+-ship: shipSprite
+
++InterfaceObstacleList: InterfaceObstacle[]
+-asteroid: InterfaceObstacle
+-debris: InterfaceObstacle
+-black hole: InterfaceObstacle
+-alien: InterfaceObstacle
+-AI ship: InterfaceObstacle
+
+mainClass()
++mousePressed(): MouseEvent
++keyPressed(): KeyEvent
++keyReleased(): KeyEvent
++run(): void
++init(): void
+
+-update(): void
+-setState(int): void
+-getState(): int
+-progressState(): void
+
+-loadMainMenu(): void
+-loadOptions(): void
+-enablePauseOverlay(): void
+-disablePauseOverlay(): void
+-loadTutorial(): void
+-loadCoreGame(): void
+
+-promptConfirmation(String): boolean
+-promptTip(String, int, int): void
+
+-addInterfaceObstacle(obstacle): void
+}
+
+class GImage {
+...
+
+...()
+}
+
+class playerSprite{
+playerSprite(program: mainClass)
+-program: mainClass
+-program: mainClass
+-movementSpeed: double
+-currentLocation: GPoint
+-width: double
+-height: double
+
+-movingUp: boolean
+-movingLeft: boolean
+-movingDown: boolean
+-movingRight: boolean
+
+playerSprite(program: mainClass, image: String, movementSpeed: double)
++updateLocation(): void
+-intendedNextLocation(): GPoint
+-checkCollision(): GObject
+}
+
+class shipSprite{
+shipSprite(program: mainClass)
+-program: mainClass
+-movementSpeed: double
+-currentLocation: GPoint
+-targetLocation: GPoint
+
+shipSprite(program: mainClass, image: GImage, movementSpeed: double)
++updateLocation(): void
++setTargetLocation(location: GPoint): void
++loadMinigame(game: int): void
++unloadMinigame(): void
+
+-intendedNextLocation(): GPoint
+-getCenteredLocation(): GPoint
+-offsetLocation(location: GPoint): GPoint
+-checkCollision(): GObject
+}
+
+class vector{
+vector()
+-x: double
+-y: double
+
++setX(x: double): void
++setY(y: double): void
++getX(): double
++getY(): double
+
++dotProduct(vector: vector): vector
++getNormalized(): vector
++getMagnitude(): double
+}
+
+class InterfaceObstacle {
+-image: GImage
+-progam: mainClass
+-location: GPoint
+-movementSpeed: double
+-velocity: vector
+-health: int
+-damage: int
+
++update(): void
+-changeLocation(): void
++setLocation(location: GPoint): void
++activateAttack(): void
++getLocation(): GPoint
++setTarget(location: GPoint): void
++destroy(): void
+}
+
+class asteroid {
+asteroid(program: mainClass, x: double, y: double, size: double, debrisAmount: int)
++SPRITE_IMAGE_LOCATION: String
+
+-debrisAmount: int
+}
+
+class blackHole {
+blackHole(program: mainClass, x: double, y: double, size: double, warpStrength: double)
++SPRITE_IMAGE_LOCATION: String
+
+-warpStrength: double
+}
+
+class alien {
+alien(program: mainClass, x: double, y: double, speed: double, drainRate: double)
++SPRITE_IMAGE_LOCATION: String
+
+-drainRate: double
+}
+
+class aiShip {
+aiShip(program: mainClass, x: double, y: double, agressiveness: double)
++SPRITE_IMAGE_LOCATION: String
+
+-movementSpeed: double
+-agressiveness: double
+-movementCooldown: double
+-attackCooldown: double
++getAttackChance(): double
+-computeMovementSpeed(): double
+}
+
+class debris {
+debris(program: mainClass, x: double, y: double)
++SPRITE_IMAGE_LOCATION: String
+}
+
+together {
+class playerSprite
+class shipSprite
+class GImage
+class vector
+}
+
+playerSprite -|> GImage
+GImage <|-- shipSprite
+playerSprite *-- vector
+shipSprite *-- vector
+
+InterfaceObstacle *- vector
+GImage <|--- InterfaceObstacle 
+
+InterfaceObstacle <|-- asteroid
+blackHole ---|> InterfaceObstacle
+alien --|> InterfaceObstacle
+InterfaceObstacle <|-- aiShip
+debris -|> InterfaceObstacle
+
+mainClass *-- playerSprite
+mainClass *-- shipSprite
+mainClass *-- asteroid
+mainClass *-- debris
+mainClass *-- blackHole
+mainClass *-- alien
+mainClass *-- aiShip
+@enduml

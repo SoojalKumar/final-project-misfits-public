@@ -1,6 +1,5 @@
 package edu.pacific.comp55.starter;
 import acm.graphics.GImage;
-import acm.graphics.GLine;
 import acm.graphics.GPoint;
 import java.lang.Math;
 

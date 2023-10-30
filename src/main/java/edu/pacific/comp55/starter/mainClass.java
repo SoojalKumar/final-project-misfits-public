@@ -1,8 +1,11 @@
 package edu.pacific.comp55.starter;
 import acm.graphics.*;
 import acm.program.*;
+
+import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
+import javax.swing.Timer;
 
 public class mainClass extends GraphicsProgram {
 	// Constants
@@ -10,6 +13,7 @@ public class mainClass extends GraphicsProgram {
 	public static final int PROGRAM_WIDTH = 1080;
 	public static final int CENTER_X = PROGRAM_WIDTH / 2;
 	public static final int CENTER_Y = PROGRAM_HEIGHT / 2;
+	public static final int TICKS_PER_SECOND = 60;
 
 	private static final double PLAYER_SPEED = 1.0d;
 
@@ -23,6 +27,9 @@ public class mainClass extends GraphicsProgram {
 	private playerSprite player;
 	private shipSprite ship;
 	private GRect block;
+
+	// Core timer
+	Timer clock;
 	
 	public void init() {
 		// Setup window
@@ -35,6 +42,9 @@ public class mainClass extends GraphicsProgram {
 		player = new playerSprite(this, "images/car.png", PLAYER_SPEED);
 		ship = new shipSprite(this, "images/ship.png", 1.0d);
 		block = new GRect(CENTER_X * .7, CENTER_Y * 1.2, 50, 50);
+
+		// Initialize timer
+		clock = new Timer(1000/TICKS_PER_SECOND, this);
 	}
 
 	public void run() {
@@ -45,19 +55,11 @@ public class mainClass extends GraphicsProgram {
 		add(block);
 		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
 
-		// Calls the update function in a loop every 10 milliseconds forever
-		while (true) {
-			update();
+		clock.start();
+	}
 
-			// Sleep provided by GeeksForGeeks
-			// https://www.geeksforgeeks.org/thread-sleep-method-in-java-with-examples/
-			try {
-				Thread.sleep(10);
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
+	public void actionPerformed(ActionEvent e) {
+		update();
 	}
 
 	/**
@@ -111,7 +113,7 @@ public class mainClass extends GraphicsProgram {
 	/**
 	 * Processes when the user releases keys on the keyboard while the graphics program is in focus.
 	 * 
-	 * Note: If the user unfocuses the window and releases a key, this function will not detect the key being released.
+	 * Note: If the user un-focuses the window and releases a key, this function will not detect the key being released.
 	 */
 	public void keyReleased(KeyEvent e) {
 		// System.out.println(e);

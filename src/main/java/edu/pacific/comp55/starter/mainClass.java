@@ -27,6 +27,7 @@ public class mainClass extends GraphicsProgram {
 	private playerSprite player;
 	private shipSprite ship;
 	private GRect block;
+	private menuManager menu;
 
 	// Core timer
 	Timer clock;
@@ -42,6 +43,7 @@ public class mainClass extends GraphicsProgram {
 		player = new playerSprite(this, "images/car.png", PLAYER_SPEED);
 		ship = new shipSprite(this, "images/ship.png", 1.0d);
 		block = new GRect(CENTER_X * .7, CENTER_Y * 1.2, 50, 50);
+		menu = new menuManager(this);
 
 		// Initialize timer
 		clock = new Timer(1000/TICKS_PER_SECOND, this);
@@ -54,16 +56,20 @@ public class mainClass extends GraphicsProgram {
 		ship.setSize(50, 50);
 		add(block);
 		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
+		menu.loadTitle();
 
 		clock.start();
 	}
 
+	/**
+	 * Awake function for timer to call.
+	 */
 	public void actionPerformed(ActionEvent e) {
 		update();
 	}
 
 	/**
-	 * Is the function that causes relevant game objects to update their position, logic, etc.
+	 * Relevant game objects update their position, logic, etc.
 	 */
 	private void update() {
 		player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
@@ -155,6 +161,7 @@ public class mainClass extends GraphicsProgram {
 	public void mousePressed(MouseEvent e) {
 		GPoint location = new GPoint(e.getX(), e.getY());
 		ship.setTargetLocation(location);
+		menu.loadGame();
 	}
 
 	public static void main(String[] args) {

@@ -1,3 +1,4 @@
+package edu.pacific.comp55.starter;
 import acm.graphics.GImage;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;

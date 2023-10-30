@@ -37,7 +37,7 @@ public class MainApplication extends GraphicsApplication {
 		audio.playSound(MUSIC_FOLDER, SOUND_FILES[count % SOUND_FILES.length]);
 	}
 	
-	public static void main(String[] args) {
-		new MainApplication().start();
-	}
+	// public static void main(String[] args) {
+	// 	new MainApplication().start();
+	// }
 }

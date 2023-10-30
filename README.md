@@ -13,4 +13,4 @@ Make sure that you understand the two files provided here
 Hello! This is our team's working repository for development of our final project for COMP55. Our application is a game made using Java and the acm graphics library.
 
 ## Class UML Diagram
-![](media/uml class diagram render.png)
+![](media/uml%20class%20diagram%20render.png)

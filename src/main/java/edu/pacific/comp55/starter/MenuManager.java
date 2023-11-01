@@ -12,6 +12,7 @@ public class MenuManager {
      */
     private MainClass program;
     private ArrayList<GObject> UIElements;
+    private StartMenu startMenu;
 
     MenuManager(MainClass program) {
         // Keep a reference to the graphics program so that we can add/remove
@@ -21,6 +22,9 @@ public class MenuManager {
         // Keep track of the elements we are adding so that we can later remove
         // just UI elements not all graphical elements from the program.
         UIElements = new ArrayList<GObject>();
+
+        startMenu = new StartMenu(program);
+        startMenu.load();
     }
 
     public void loadTitle() {

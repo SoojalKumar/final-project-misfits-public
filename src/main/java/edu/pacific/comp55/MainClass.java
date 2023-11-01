@@ -1,4 +1,4 @@
-package edu.pacific.comp55.starter;
+package edu.pacific.comp55;
 import acm.graphics.*;
 import acm.program.*;
 

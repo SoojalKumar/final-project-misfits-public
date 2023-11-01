@@ -1,4 +1,4 @@
-package edu.pacific.comp55.starter;
+package edu.pacific.comp55;
 import acm.graphics.GLabel;
 
 public class StartMenu extends MenuClass {

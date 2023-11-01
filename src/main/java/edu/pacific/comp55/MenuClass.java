@@ -1,4 +1,4 @@
-package edu.pacific.comp55.starter;
+package edu.pacific.comp55;
 import java.util.ArrayList;
 import acm.graphics.GObject;
 

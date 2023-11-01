@@ -1,4 +1,4 @@
-package edu.pacific.comp55.starter;
+package edu.pacific.comp55;
 import acm.graphics.GImage;
 import acm.graphics.GPoint;
 import java.lang.Math;

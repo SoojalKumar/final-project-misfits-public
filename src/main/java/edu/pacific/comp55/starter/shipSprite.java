@@ -3,14 +3,14 @@ import acm.graphics.GImage;
 import acm.graphics.GPoint;
 import java.lang.Math;
 
-public class shipSprite extends GImage {
+public class ShipSprite extends GImage {
 
-	private mainClass program;
+	private MainClass program;
     private double movementSpeed;
     private GPoint currentLocation;
 	private GPoint targetLocation;
 
-    public shipSprite(mainClass program, String image, double movementSpeed) {
+    public ShipSprite(MainClass program, String image, double movementSpeed) {
         super(image);
 		this.program = program;
         this.movementSpeed = movementSpeed;

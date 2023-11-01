@@ -4,16 +4,16 @@ import java.util.ArrayList;
 import acm.graphics.GLabel;
 import acm.graphics.GObject;
 
-public class menuManager {
+public class MenuManager {
     /**
      * This class manages menus and UI
      * TODO: Make the menus interfaceable so that minigames can be created in a
      * separate class file.
      */
-    private mainClass program;
+    private MainClass program;
     private ArrayList<GObject> UIElements;
 
-    menuManager(mainClass program) {
+    MenuManager(MainClass program) {
         // Keep a reference to the graphics program so that we can add/remove
         // elements.
         this.program = program;

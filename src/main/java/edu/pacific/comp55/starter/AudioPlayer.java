@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import javafx.application.Platform;
-import javafx.embed.swing.JFXPanel;
+// import javafx.embed.swing.JFXPanel;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
@@ -27,12 +27,12 @@ public final class AudioPlayer {
 	}
 
 	private AudioPlayer() {
-		final JFXPanel fxPanel = new JFXPanel();
+		// final JFXPanel fxPanel = new JFXPanel();
 		players = new HashMap<String, MediaPlayer>();
 	}
 
 	/**
-	 * Think of this like the constructor for getting the audioplayer Usage:
+	 * Think of this like the constructor for getting the audio player Usage:
 	 * AudioPlayer myPlayer = AudioPlayer.getInstance();
 	 * 
 	 * @return instance of the AudioPlayer

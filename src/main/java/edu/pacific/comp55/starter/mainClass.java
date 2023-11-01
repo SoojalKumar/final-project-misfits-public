@@ -7,7 +7,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import javax.swing.Timer;
 
-public class mainClass extends GraphicsProgram {
+public class MainClass extends GraphicsProgram {
 	// Constants
 	public static final int PROGRAM_HEIGHT = 720;
 	public static final int PROGRAM_WIDTH = 1080;
@@ -24,10 +24,10 @@ public class mainClass extends GraphicsProgram {
 	private boolean movingRight;
 
 	// Objects
-	private playerSprite player;
-	private shipSprite ship;
+	private PlayerSprite player;
+	private ShipSprite ship;
 	private GRect block;
-	private menuManager menu;
+	private MenuManager menu;
 
 	// Core timer
 	Timer clock;
@@ -40,10 +40,10 @@ public class mainClass extends GraphicsProgram {
 		addMouseListeners();
 
 		// Initialize elements
-		player = new playerSprite(this, "images/car.png", PLAYER_SPEED);
-		ship = new shipSprite(this, "images/ship.png", 1.0d);
+		player = new PlayerSprite(this, "images/car.png", PLAYER_SPEED);
+		ship = new ShipSprite(this, "images/ship.png", 1.0d);
 		block = new GRect(CENTER_X * .7, CENTER_Y * 1.2, 50, 50);
-		menu = new menuManager(this);
+		menu = new MenuManager(this);
 
 		// Initialize timer
 		clock = new Timer(1000/TICKS_PER_SECOND, this);
@@ -165,6 +165,6 @@ public class mainClass extends GraphicsProgram {
 	}
 
 	public static void main(String[] args) {
-		new mainClass().start();
+		new MainClass().start();
 	}
 }

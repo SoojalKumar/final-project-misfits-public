@@ -10,16 +10,40 @@ public class ShipSprite extends GImage {
     private GPoint currentLocation;
 	private GPoint targetLocation;
 
+	private boolean initialUpdate = true;
+
     public ShipSprite(MainClass program, String image, double movementSpeed) {
         super(image);
 		this.program = program;
         this.movementSpeed = movementSpeed;
-
-		// Set the ship's target location to it's initial position
-		setTargetLocation(this.getLocation());
     }
 
+	/**
+	 * Runs once the first time updateLocation is called.
+	 */
+	private void firstUpdate() {
+		// Set the ship's target location to it's initial position
+		GPoint target = offsetLocation(this.getLocation());
+		setTargetLocation(target);
+	}
+
+	private GPoint offsetLocation(GPoint location) {
+		double offsetX = this.getWidth() / 2;
+		double offsetY = this.getHeight() / 2;
+		double oldX = location.getX();
+		double oldY = location.getY();
+		return new GPoint(oldX + offsetX, oldY + offsetY);
+	}
+
     public void updateLocation() {
+
+		// Used to initialize the starting target location as the sprite's
+		// current location
+		if (initialUpdate) {
+			firstUpdate();
+			initialUpdate = false;
+		}
+
 		double imageWidth = this.getHeight();
 		double imageHeight = this.getWidth();
         currentLocation = this.getLocation();

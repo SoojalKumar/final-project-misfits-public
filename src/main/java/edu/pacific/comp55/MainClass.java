@@ -50,13 +50,16 @@ public class MainClass extends GraphicsProgram {
 	}
 
 	public void run() {
+		menu.loadTitle();
+	}
+
+	public void beginGame() {
 		// Setup window and add initial elements
 		add(player, CENTER_X / 2, CENTER_Y);
 		add(ship, CENTER_X, CENTER_Y);
 		ship.setSize(50, 50);
 		add(block);
 		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
-		menu.loadTitle();
 
 		clock.start();
 	}

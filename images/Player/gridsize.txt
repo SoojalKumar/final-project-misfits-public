@@ -1,0 +1,2 @@
+340 pixels wide
+500 pixels tall

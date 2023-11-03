@@ -32,6 +32,8 @@ public class MainClass extends GraphicsProgram {
 	private GRect block;
 	private MenuManager menu;
 
+	private MenuClass activeMenu;
+
 	// Core timer
 	Timer clock;
 	
@@ -53,8 +55,8 @@ public class MainClass extends GraphicsProgram {
 	}
 
 	public void run() {
-		menu.loadTitle();
-		this.beginGame();
+		activeMenu = menu.loadTitle();
+		// this.beginGame();
 	}
 
 	public void beginGame() {
@@ -168,7 +170,7 @@ public class MainClass extends GraphicsProgram {
 	public void mousePressed(MouseEvent e) {
 		GPoint location = new GPoint(e.getX(), e.getY());
 		ship.setTargetLocation(location);
-		menu.loadGame();
+		activeMenu.mousePressed(e);
 	}
 
 	public static void main(String[] args) {

@@ -1,4 +1,5 @@
 package edu.pacific.comp55;
+import java.awt.Menu;
 import java.util.ArrayList;
 
 import acm.graphics.GLabel;
@@ -18,15 +19,18 @@ public class MenuManager {
         // Keep track of the elements we are adding so that we can later remove
         // just UI elements not all graphical elements from the program.
         UIElements = new ArrayList<GObject>();
-
-        startMenu = new StartMenu(program);
-        startMenu.load();
     }
 
-    public void loadTitle() {
+    public MenuClass loadTitle() {
         clearUI();
         GLabel title = new GLabel("Zero-G Survival", 100, 100);
         add(title);
+
+
+        startMenu = new StartMenu(program);
+        startMenu.load();
+
+        return startMenu;
     }
 
     public void loadGame() {

@@ -1,10 +1,11 @@
 package edu.pacific.comp55;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import acm.graphics.GObject;
 
 public class MenuClass {
 
-    private ArrayList<GObject> UIElements;
+    protected ArrayList<GObject> UIElements;
     private MainClass program;
 
     /**
@@ -42,4 +43,8 @@ public class MenuClass {
     public void pop(GObject object) {
         UIElements.remove(object);
     }
+
+	public void mousePressed(MouseEvent e) {
+
+	}
 }

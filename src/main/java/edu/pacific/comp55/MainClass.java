@@ -17,6 +17,9 @@ public class MainClass extends GraphicsProgram {
 
 	private static final double PLAYER_SPEED = 1.0d;
 
+	// Image names
+	private static final String SHIP_FULL_HEALTH = "images\\SpaceShip\\Main Ship - Base - Full health.png";
+
 	// Track direction of movement
 	private boolean movingUp;
 	private boolean movingLeft;
@@ -41,7 +44,7 @@ public class MainClass extends GraphicsProgram {
 
 		// Initialize elements
 		player = new PlayerSprite(this, "images/car.png", PLAYER_SPEED);
-		ship = new ShipSprite(this, "images/ship.png", 1.0d);
+		ship = new ShipSprite(this, SHIP_FULL_HEALTH, 1.0d);
 		block = new GRect(CENTER_X * .7, CENTER_Y * 1.2, 50, 50);
 		menu = new MenuManager(this);
 
@@ -51,6 +54,7 @@ public class MainClass extends GraphicsProgram {
 
 	public void run() {
 		menu.loadTitle();
+		this.beginGame();
 	}
 
 	public void beginGame() {

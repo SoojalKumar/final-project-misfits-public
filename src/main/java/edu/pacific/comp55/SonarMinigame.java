@@ -11,19 +11,16 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	public static final int PROGRAM_WIDTH = 800;
 	public static final int PROGRAM_HEIGHT = 600;
+	public static final double ROTATION_SPEED = 2.0; //adjust as needed
 	
 	private RandomGenerator rgen;
-	private Font font;
 	private GRect base;
 	private GRect dial;
 	private GLabel codeNum;
-	private float angle;
 	private Color gray;
 	private Color blue;
 	
 	public void run() {
-		/* TODO set colors of the two GRects
-		*/
 		gray = new Color(128, 128, 128);
 		blue = new Color(255, 0, 0);
 		rgen = RandomGenerator.getInstance();
@@ -42,18 +39,20 @@ public class SonarMinigame extends GraphicsProgram {
 		add(base);
 		add(dial);
 		add(codeNum);
+		
+		addMouseListeners();
 	}
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
-		//TODO add dial spinning
+		if (e.getID() == MouseEvent.MOUSE_PRESSED) {
+			//while (e.getButton() == MouseEvent.BUTTON1) {
+				dial.rotate(ROTATION_SPEED);
+            //}
+        }
 	}
 	
-	@Override
-	public void mouseReleased(MouseEvent e) {
-		//TODO stop the dial from spinning
-	}
-	
+
 	public static void main(String[] args) {
 		new SonarMinigame().start();
 	}

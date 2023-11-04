@@ -1,7 +1,6 @@
 package edu.pacific.comp55;
 import acm.graphics.GLabel;
 import acm.graphics.GObject;
-import acm.graphics.GRect;
 import edu.pacific.comp55.starter.GButton;
 
 import java.awt.Font;

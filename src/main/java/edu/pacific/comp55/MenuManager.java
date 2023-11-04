@@ -1,8 +1,4 @@
 package edu.pacific.comp55;
-import java.util.ArrayList;
-
-import acm.graphics.GLabel;
-import acm.graphics.GObject;
 
 public class MenuManager {
 

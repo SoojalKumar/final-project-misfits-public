@@ -68,6 +68,10 @@ public abstract class MenuClass {
     }
 
 
+    /**
+     * Require classes that inherit this class to implement mouse handling
+     * @param e
+     */
     public abstract void mousePressed(MouseEvent e);
 
     public GObject getUIElementAt(GPoint location) {

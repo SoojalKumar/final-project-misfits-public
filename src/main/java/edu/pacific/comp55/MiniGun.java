@@ -17,7 +17,8 @@ public class MiniGun extends GraphicsProgram {
 	public static final String IMG_EXTENSION = ".png";
 	public static final String VERTICAL_IMG_FILENAME = "_vert";
 	public Location location;
-
+	public int ROW;
+	public int COL;
 	public GLine line;
 	// TODO declare your instance variables here
 
@@ -27,9 +28,11 @@ public class MiniGun extends GraphicsProgram {
 	}
 
 	public void run() {
-		GImage gun = new GImage("images\\gun.jpg", 260, 42);
+		GImage gun = new GImage("images\\gun.jpg", 200 , 200);
+		gun.setSize(convertX(10000) , convertY(10000));
 		add(gun);
 		addMouseListeners();
+		drawGridLines();
 	}
 
 	/**
@@ -42,18 +45,54 @@ public class MiniGun extends GraphicsProgram {
 	 *            y-coordinate (in pixels)
 	 * @return the Location associated with that x and y
 	 */
+	
+	private int convertX(double y) {
+		int Row = (int) (y/cellHeight());
+		return Row;
+		
+	}
+	
+	private int convertY(double x) {
+		int Col = (int) (x/cellHeight());
+		return Col;
+		
+	}
+	
+	
+	
 	private Location convertXYToLocation(double x, double y) {
 		int Row = (int) (y/cellHeight());
 		int Col = (int) (x/cellWidth());
+		
 		location = new Location(Row,Col);
 		
 		return location;
 		
 	}
 	
+	private void drawGridLines() {
+		
+		int j = 0;
+		
+		for(int i =0; i <= 5; i++) {
+			add(line = new GLine (j,0,j,PROGRAM_HEIGHT));
+			j = j + (PROGRAM_HEIGHT/5);
+		}
+		
+		j = 0;
+		
+		for(int i =0; i <=5; i++) {
+			add(line = new GLine (0,j,PROGRAM_WIDTH,j));
+			j = j + (PROGRAM_WIDTH/5);
+		}
+		
+
+	}
+	
 	@Override
 	public void mouseClicked(MouseEvent e) {
 		  System.out.println(convertXYToLocation(e.getX(),e.getY()));
+		  
 		 }
 
 	/**

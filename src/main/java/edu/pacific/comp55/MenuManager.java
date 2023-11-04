@@ -23,9 +23,6 @@ public class MenuManager {
 
     public MenuClass loadTitle() {
         clearUI();
-        GLabel title = new GLabel("Zero-G Survival", 100, 100);
-        add(title);
-
 
         startMenu = new StartMenu(program);
         startMenu.load();

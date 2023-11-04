@@ -10,7 +10,7 @@ import acm.graphics.GPoint;
 public abstract class MenuClass {
 
     protected ArrayList<GObject> UIElements;
-    private Main program;
+    protected Main program;
 
     /**
      * Reference to graphics program required for adding and removing GObjects
@@ -40,13 +40,33 @@ public abstract class MenuClass {
         UIElements.removeAll(UIElements);
     }
 
+    /**
+     * Add a GObject to the menu's array of UI elements
+     * Remember to load objects with load()
+     * @param object
+     */
     public void push(GObject object) {
         UIElements.add(object);
     }
 
+    /**
+     * Remove a GObject to the menu's array of UI elements
+     * Remember to remove objects beforehand with remove() if needed
+     * @param object
+     */
     public void pop(GObject object) {
         UIElements.remove(object);
     }
+
+    /**
+     * Remove a GObject from the screen
+     * Does not remove object from internal list. Use pop() instead
+     * @param object
+     */
+    public void remove(GObject object) {
+        program.remove(object);
+    }
+
 
     public abstract void mousePressed(MouseEvent e);
 

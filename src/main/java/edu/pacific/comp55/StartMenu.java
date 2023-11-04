@@ -17,6 +17,8 @@ public class StartMenu extends MenuClass {
     private static final double BUTTON_WIDTH = 450;
     private static final double BUTTON_HEIGHT = 75;
 
+    private GButton startButton;
+
     public StartMenu(Main program) {
         super(program);
 
@@ -35,6 +37,7 @@ public class StartMenu extends MenuClass {
         button.setFont(BUTTON_FONT);
 
         push(button);
+        this.startButton = button;
     }
 
     private void createTitle() {
@@ -49,6 +52,11 @@ public class StartMenu extends MenuClass {
     }
 
 	public void mousePressed(MouseEvent e) {
-        GObject clickedon = getUIElementAt(e);
+        GObject clickedOn = getUIElementAt(e);
+        
+        this.unload();
+        if (clickedOn == startButton) {
+            this.program.menuManager.loadGame();
+        }
 	}
 }

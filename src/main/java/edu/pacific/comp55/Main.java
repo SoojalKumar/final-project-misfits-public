@@ -30,9 +30,10 @@ public class Main extends GraphicsProgram {
 	private PlayerSprite player;
 	private ShipSprite ship;
 	private GRect block;
-	private MenuManager menu;
 
+	// Menu control
 	private MenuClass activeMenu;
+	public MenuManager menuManager;
 
 	// Core timer
 	Timer clock;
@@ -48,14 +49,14 @@ public class Main extends GraphicsProgram {
 		player = new PlayerSprite(this, "images/car.png", PLAYER_SPEED);
 		ship = new ShipSprite(this, SHIP_FULL_HEALTH, 1.0d);
 		block = new GRect(CENTER_X * .7, CENTER_Y * 1.2, 50, 50);
-		menu = new MenuManager(this);
+		menuManager = new MenuManager(this);
 
 		// Initialize timer
 		clock = new Timer(1000/TICKS_PER_SECOND, this);
 	}
 
 	public void run() {
-		activeMenu = menu.loadTitle();
+		activeMenu = menuManager.loadTitle();
 		// this.beginGame();
 	}
 

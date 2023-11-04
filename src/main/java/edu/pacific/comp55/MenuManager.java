@@ -7,69 +7,27 @@ import acm.graphics.GObject;
 public class MenuManager {
 
     private Main program;
-    private ArrayList<GObject> UIElements;
     private StartMenu startMenu;
+    private GameplayMenu gameplayMenu;
 
     MenuManager(Main program) {
         // Keep a reference to the graphics program so that we can add/remove
         // elements.
         this.program = program;
 
-        // Keep track of the elements we are adding so that we can later remove
-        // just UI elements not all graphical elements from the program.
-        UIElements = new ArrayList<GObject>();
+        // Initialize menus
+        startMenu = new StartMenu(program);
+        gameplayMenu = new GameplayMenu(program);
     }
 
     public MenuClass loadTitle() {
-        clearUI();
-
-        startMenu = new StartMenu(program);
         startMenu.load();
-
         return startMenu;
     }
 
     public void loadGame() {
-        clearUI();
-        GLabel label = new GLabel("This is gameplay", 100, 100);
-        add(label);
-    }
-
-    /**
-     * Add element to both GraphicsProgram and arraylist.
-     * 
-     * Ensures that UI elements that are added to the program are tracked and properly referenced.
-     * @param obj
-     */
-    private void add(GObject obj) {
-        program.add(obj);
-        UIElements.add(obj);
-    }
-
-    /**
-     * Remove element from both GraphicsProgram and arraylist.
-     * 
-     * Ensures that UI elements that are added to the program are tracked and properly referenced.
-     * @param obj
-     */
-    private void remove(GObject obj) {
-        program.remove(obj);
-        UIElements.remove(obj);
-    }
-
-    /**
-     * Removes all of the UI elements tracked in UIElements to prepare for
-     * adding new elements to the screen.
-     */
-    private void clearUI() {
-        for (GObject element : UIElements) {
-            program.remove(element);
-        }
-        // We use removeAll. Removing elements individually in a for loop will
-        // cause an java.util.ConcurrentModificationException error. This is
-        // because the for loop is already looking at the array, hence we cannot
-        // remove elements from it. Luckily removeAll() is a function for
-        // ArrayLists.
-        UIElements.removeAll(UIElements);
+        // clearUI();
+        gameplayMenu.load();
+        program.beginGame();
     }
 }

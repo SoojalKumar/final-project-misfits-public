@@ -7,7 +7,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import javax.swing.Timer;
 
-public class MainClass extends GraphicsProgram {
+public class Main extends GraphicsProgram {
 	// Constants
 	public static final int PROGRAM_HEIGHT = 720;
 	public static final int PROGRAM_WIDTH = 1080;
@@ -56,7 +56,7 @@ public class MainClass extends GraphicsProgram {
 
 	public void run() {
 		activeMenu = menu.loadTitle();
-		// this.beginGame();
+		this.beginGame();
 	}
 
 	public void beginGame() {
@@ -174,6 +174,6 @@ public class MainClass extends GraphicsProgram {
 	}
 
 	public static void main(String[] args) {
-		new MainClass().start();
+		new Main().start();
 	}
 }

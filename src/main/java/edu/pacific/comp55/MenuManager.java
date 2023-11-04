@@ -7,11 +7,11 @@ import acm.graphics.GObject;
 
 public class MenuManager {
 
-    private MainClass program;
+    private Main program;
     private ArrayList<GObject> UIElements;
     private StartMenu startMenu;
 
-    MenuManager(MainClass program) {
+    MenuManager(Main program) {
         // Keep a reference to the graphics program so that we can add/remove
         // elements.
         this.program = program;

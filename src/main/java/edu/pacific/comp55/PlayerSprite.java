@@ -5,7 +5,7 @@ import acm.graphics.GPoint;
 
 public class PlayerSprite extends GImage {
 
-	private MainClass program;
+	private Main program;
     private double movementSpeed;
     private GPoint currentLocation;
 	private double width;
@@ -16,7 +16,7 @@ public class PlayerSprite extends GImage {
 	private boolean movingDown;
 	private boolean movingRight;
 
-    public PlayerSprite(MainClass program, String image, double movementSpeed) {
+    public PlayerSprite(Main program, String image, double movementSpeed) {
         super(image);
 		this.program = program;
         this.movementSpeed = movementSpeed;

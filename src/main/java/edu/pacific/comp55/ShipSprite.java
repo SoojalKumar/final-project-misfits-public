@@ -5,14 +5,14 @@ import java.lang.Math;
 
 public class ShipSprite extends GImage {
 
-	private MainClass program;
+	private Main program;
     private double movementSpeed;
     private GPoint currentLocation;
 	private GPoint targetLocation;
 
 	private boolean initialUpdate = true;
 
-    public ShipSprite(MainClass program, String image, double movementSpeed) {
+    public ShipSprite(Main program, String image, double movementSpeed) {
         super(image);
 		this.program = program;
         this.movementSpeed = movementSpeed;

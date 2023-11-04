@@ -7,7 +7,7 @@ import java.awt.event.MouseEvent;
 
 public class StartMenu extends MenuClass {
 
-    public StartMenu(MainClass program) {
+    public StartMenu(Main program) {
         super(program);
 
         GLabel hi = new GLabel("Hello there", 10, 10);

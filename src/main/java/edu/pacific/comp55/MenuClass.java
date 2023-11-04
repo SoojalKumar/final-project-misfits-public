@@ -6,14 +6,14 @@ import acm.graphics.GObject;
 public class MenuClass {
 
     protected ArrayList<GObject> UIElements;
-    private MainClass program;
+    private Main program;
 
     /**
      * Reference to graphics program required for adding and removing GObjects
      * to the screen
      * @param program
      */
-    public MenuClass(MainClass program) {
+    public MenuClass(Main program) {
         this.program = program;
         UIElements = new ArrayList<GObject> ();
     }

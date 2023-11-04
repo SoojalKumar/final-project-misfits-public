@@ -1,8 +1,8 @@
 package edu.pacific.comp55;
 import acm.graphics.GLabel;
 import acm.graphics.GObject;
-import acm.graphics.GPoint;
 import acm.graphics.GRect;
+import edu.pacific.comp55.starter.GButton;
 
 import java.awt.Font;
 import java.awt.event.MouseEvent;
@@ -10,19 +10,30 @@ import java.awt.event.MouseEvent;
 public class StartMenu extends MenuClass {
 
     public static final String TITLE = "Zero-G Survival";
-    public static final Font TITLE_FONT = new Font("Helvetica", Font.ITALIC, 50);
+    private static final Font TITLE_FONT = new Font("Helvetica", Font.ITALIC, 50);
 
-    // Objects
-    private GLabel titleObject;
+    // Button constants
+    private static final Font BUTTON_FONT = new Font("Verdana", Font.PLAIN, 32);
+    private static final double BUTTON_WIDTH = 450;
+    private static final double BUTTON_HEIGHT = 75;
 
     public StartMenu(Main program) {
         super(program);
 
         createTitle();
+        createStartButton();
+    }
 
-        GRect startButton = new GRect(Main.CENTER_X, Main.CENTER_Y, 100, 100);
-        this.push(startButton);
+    private void createStartButton() {
+        // GRect button = new GRect(BUTTON_WIDTH, BUTTON_HEIGHT);
+        // button.setLocation(Main.CENTER_X - BUTTON_WIDTH / 2, Main.CENTER_Y);
+        double x = Main.CENTER_X - BUTTON_WIDTH / 2;
+        double y = Main.CENTER_Y;
 
+        // Thank you professor for the GButton class for us to use
+        GButton button = new GButton("Start", x, y, BUTTON_WIDTH, BUTTON_HEIGHT);
+
+        push(button);
     }
 
     private void createTitle() {
@@ -34,8 +45,6 @@ public class StartMenu extends MenuClass {
         double xOffset = title.getWidth() / 2;
         title.setLocation(Main.CENTER_X - xOffset, Main.CENTER_Y / 3);
         this.push(title);
-
-        this.titleObject = title;
     }
 
 	public void mousePressed(MouseEvent e) {

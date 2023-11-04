@@ -16,10 +16,10 @@ import java.awt.Font;
 
 import acm.graphics.GCompound;
 import acm.graphics.GLabel;
-import acm.graphics.GRoundRect;
+import acm.graphics.GRect;
 
 public class GButton extends GCompound {
-	private GRoundRect rect;
+	private GRect rect;
 	private GLabel message;
 
 	public static final int BUFFER = 20;
@@ -35,7 +35,7 @@ public class GButton extends GCompound {
 	public GButton(String label, double x, double y, double width, double height, Color col) {
 		super();
 		setLocation(x, y);
-		rect = new GRoundRect(0, 0, width, height);
+		rect = new GRect(0, 0, width, height);
 		rect.setFilled(true);
 		rect.setFillColor(col);
 		add(rect);

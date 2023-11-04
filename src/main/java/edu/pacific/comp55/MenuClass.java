@@ -57,8 +57,12 @@ public abstract class MenuClass {
         // mouse event for collisions 
         for (GObject obj : UIElements) {
             if (obj.contains(location)) {
+                if (clickedOn != null) {
+                    // If there are more than one objects in the same position,
+                    // unexpected behavior may occur
+                    System.out.println("More than one object at position!");
+                }
                 clickedOn = obj;
-                break;
             }
         }
 

@@ -1,5 +1,4 @@
 package edu.pacific.comp55;
-import java.awt.Menu;
 import java.util.ArrayList;
 
 import acm.graphics.GLabel;

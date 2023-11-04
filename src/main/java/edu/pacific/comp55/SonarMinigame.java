@@ -16,16 +16,28 @@ public class SonarMinigame extends GraphicsProgram {
 	private GRect dial;
 	private GLabel codeNum;
 	private float angle;
+	private Color gray;
+	private Color blue;
 	
 	public void run() {
 		/* TODO set colors of the two GRects
 		*/
+		gray = new Color(128, 128, 128);
+		blue = new Color(255, 0, 0);
 		rgen = RandomGenerator.getInstance();
+		
 		codeNum = new GLabel("" + rgen.nextInt(25), 210, 120);
-		dial = new GRect(300, 225, 250, 250);
+		
 		base = new GRect(200, 100, 450, 450);
-		add(dial);
+		base.setFilled(true);
+		base.setColor(gray);
+		
+		dial = new GRect(300, 200, 250, 250);
+		dial.setFilled(true);
+		dial.setColor(blue);
+		
 		add(base);
+		add(dial);
 		add(codeNum);
 	}
 	

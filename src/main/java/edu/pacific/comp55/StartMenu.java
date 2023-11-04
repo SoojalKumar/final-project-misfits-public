@@ -32,6 +32,7 @@ public class StartMenu extends MenuClass {
 
         // Thank you professor for the GButton class for us to use
         GButton button = new GButton("Start", x, y, BUTTON_WIDTH, BUTTON_HEIGHT);
+        button.setFont(BUTTON_FONT);
 
         push(button);
     }

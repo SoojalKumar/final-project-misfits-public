@@ -46,6 +46,10 @@ public class GButton extends GCompound {
 		add(message, centerX, centerY);
 	}
 
+	public void setFont(Font font) {
+		message.setFont(font);
+	}
+
 	private void sizeLabelFont(GLabel label, double width, double height) {
 		int size, style;
 		String name;

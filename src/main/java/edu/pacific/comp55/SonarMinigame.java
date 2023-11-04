@@ -1,5 +1,6 @@
 package edu.pacific.comp55;
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.event.MouseEvent;
 
 import acm.graphics.*;
@@ -12,6 +13,7 @@ public class SonarMinigame extends GraphicsProgram {
 	public static final int PROGRAM_HEIGHT = 600;
 	
 	private RandomGenerator rgen;
+	private Font font;
 	private GRect base;
 	private GRect dial;
 	private GLabel codeNum;
@@ -26,7 +28,8 @@ public class SonarMinigame extends GraphicsProgram {
 		blue = new Color(255, 0, 0);
 		rgen = RandomGenerator.getInstance();
 		
-		codeNum = new GLabel("" + rgen.nextInt(25), 210, 120);
+		codeNum = new GLabel("" + rgen.nextInt(25), 220, 135);
+		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
 		
 		base = new GRect(200, 100, 450, 450);
 		base.setFilled(true);

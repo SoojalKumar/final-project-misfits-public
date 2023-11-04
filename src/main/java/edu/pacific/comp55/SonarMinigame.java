@@ -11,9 +11,12 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	public static final int PROGRAM_WIDTH = 800;
 	public static final int PROGRAM_HEIGHT = 600;
-	public static final double ROTATION_SPEED = 2.0; //adjust as needed
+	public static final double ROTATION_SPEED = 3.0; //adjust as needed
 	
 	private RandomGenerator rgen;
+	private int completionVal;
+	private int currentVal;
+	
 	private GRect base;
 	private GRect dial;
 	private GLabel codeNum;
@@ -21,11 +24,34 @@ public class SonarMinigame extends GraphicsProgram {
 	private Color blue;
 	
 	public void run() {
+		createObjects();
+		addMouseListeners();
+	}
+	
+	@Override
+	public void mousePressed(MouseEvent e) {
+		if (e.getID() == MouseEvent.MOUSE_PRESSED) { //checks if the current MouseEvent is still a mouse press
+			//while (e.getButton() == MouseEvent.BUTTON1) { //continues the while loop as long as left mouse is held down
+				dial.rotate(ROTATION_SPEED);
+				currentVal++;
+				checkCompletion();
+            //}
+        }
+	}
+	
+	public void checkCompletion() {
+		if (currentVal == completionVal) {
+			System.exit(0);
+		}
+	}
+	
+	public void createObjects() {
 		gray = new Color(128, 128, 128);
 		blue = new Color(255, 0, 0);
 		rgen = RandomGenerator.getInstance();
+		completionVal = rgen.nextInt(25);
 		
-		codeNum = new GLabel("" + rgen.nextInt(25), 220, 135);
+		codeNum = new GLabel("" + completionVal, 220, 135);
 		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
 		
 		base = new GRect(200, 100, 450, 450);
@@ -39,19 +65,7 @@ public class SonarMinigame extends GraphicsProgram {
 		add(base);
 		add(dial);
 		add(codeNum);
-		
-		addMouseListeners();
 	}
-	
-	@Override
-	public void mousePressed(MouseEvent e) {
-		if (e.getID() == MouseEvent.MOUSE_PRESSED) {
-			//while (e.getButton() == MouseEvent.BUTTON1) {
-				dial.rotate(ROTATION_SPEED);
-            //}
-        }
-	}
-	
 
 	public static void main(String[] args) {
 		new SonarMinigame().start();

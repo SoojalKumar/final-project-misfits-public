@@ -38,22 +38,7 @@ public class StartMenu extends MenuClass {
         this.titleObject = title;
     }
 
-    @Override
 	public void mousePressed(MouseEvent e) {
-        GObject clicked = null;
-        GPoint mousePos = new GPoint(e.getX(), e.getY());
-        
-        // Checks objects in the the menu and compare it to the location of the
-        // mouse event for collisions 
-        for (GObject obj : UIElements) {
-            if (obj.contains(mousePos)) {
-                clicked = obj;
-                break;
-            }
-        }
-
-        if (clicked != null) {
-            System.out.println("Clicked on " + clicked);
-        }
+        GObject clickedon = getUIElementAt(e);
 	}
 }

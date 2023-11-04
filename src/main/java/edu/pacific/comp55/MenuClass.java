@@ -2,8 +2,12 @@ package edu.pacific.comp55;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import acm.graphics.GObject;
+import acm.graphics.GPoint;
 
-public class MenuClass {
+// Abstract class instead of interface since some functions are pre-defined,
+// while some other functions (MousePressed) are abstract and to be implemented
+// by classes extending MenuClass
+public abstract class MenuClass {
 
     protected ArrayList<GObject> UIElements;
     private Main program;
@@ -44,7 +48,31 @@ public class MenuClass {
         UIElements.remove(object);
     }
 
-	public void mousePressed(MouseEvent e) {
+    public abstract void mousePressed(MouseEvent e);
 
-	}
+    public GObject getUIElementAt(GPoint location) {
+        GObject clickedOn = null;
+        
+        // Checks objects in the the menu and compare it to the location of the
+        // mouse event for collisions 
+        for (GObject obj : UIElements) {
+            if (obj.contains(location)) {
+                clickedOn = obj;
+                break;
+            }
+        }
+
+        if (clickedOn != null) {
+            System.out.println("Clicked on " + clickedOn);
+        }
+
+        return clickedOn;
+    }
+
+    public GObject getUIElementAt(MouseEvent e) {
+        double x = e.getX();
+        double y = e.getY();
+        return getUIElementAt(new GPoint(x, y));
+    }
+
 }

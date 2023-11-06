@@ -1,9 +1,20 @@
 package edu.pacific.comp55;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+
+import javax.imageio.ImageIO;
+
 import acm.graphics.GImage;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 
 public class PlayerSprite extends GImage {
+	
+	// SpriteSheet Constants
+	private static final String PLAYER_IMAGE = "images\\Player\\space man.png";
+	private static final int GRID_WIDTH = 340;
+	private static final int GRID_HEIGHT = 500;
 
 	private Main program;
     private double movementSpeed;
@@ -16,6 +27,8 @@ public class PlayerSprite extends GImage {
 	private boolean movingDown;
 	private boolean movingRight;
 
+	private BufferedImage spriteSheet;
+
     public PlayerSprite(Main program, String image, double movementSpeed) {
         super(image);
 		this.program = program;
@@ -24,7 +37,23 @@ public class PlayerSprite extends GImage {
 		this.height = this.getHeight();
     }
 
+	private void newImage() {
+		// Image cropping done with help from GeeksForGeeks:
+		// https://www.geeksforgeeks.org/java-program-to-crop-image-using-bufferedimage-class/#
+
+		try {
+			spriteSheet = ImageIO.read(new File(PLAYER_IMAGE));
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		BufferedImage sprite = spriteSheet.getSubimage(0, 0, GRID_WIDTH, GRID_HEIGHT);
+		this.setImage(sprite);
+	}
+
     public void updateLocation(boolean movingUp, boolean movingLeft, boolean movingDown, boolean movingRight) {
+		newImage();
+
         currentLocation = this.getLocation();
         this.movingUp = movingUp;
         this.movingLeft = movingLeft;

@@ -53,8 +53,8 @@ public class StartMenu extends MenuClass {
 	public void mousePressed(MouseEvent e) {
         GObject clickedOn = getUIElementAt(e);
         
-        this.unload();
         if (clickedOn == startButton) {
+            this.unload();
             this.program.menuManager.loadGame();
         }
 	}

@@ -29,7 +29,6 @@ public class Main extends GraphicsProgram {
 	// Objects
 	private PlayerSprite player;
 	private ShipSprite ship;
-	private GRect block;
 
 	// Menu control
 	private MenuClass activeMenu;
@@ -48,7 +47,6 @@ public class Main extends GraphicsProgram {
 		// Initialize elements
 		player = new PlayerSprite(this, "images/car.png", PLAYER_SPEED);
 		ship = new ShipSprite(this, SHIP_FULL_HEALTH, 1.0d);
-		block = new GRect(CENTER_X * .7, CENTER_Y * 1.2, 50, 50);
 		menuManager = new MenuManager(this);
 
 		// Initialize timer
@@ -65,7 +63,6 @@ public class Main extends GraphicsProgram {
 		add(player, CENTER_X / 2, CENTER_Y);
 		add(ship, CENTER_X, CENTER_Y);
 		ship.setSize(50, 50);
-		add(block);
 		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
 
 		clock.start();

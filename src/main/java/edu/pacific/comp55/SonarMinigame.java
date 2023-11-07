@@ -21,7 +21,6 @@ public class SonarMinigame extends GraphicsProgram {
 	private int completionVal;
 	private int currentVal;
 	private boolean mousePressed;
-	private boolean mouseOnDial;
 	private Timer spin; // FOR NATHAN - might be better to link the timers when you merge everything together
 	
 	private GRect base;
@@ -40,7 +39,9 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
-		mousePressed = true;
+		if (getElementAt(e.getX(), e.getY()) == dial) {
+			mousePressed = true;
+		}
 	}
 	
 	@Override
@@ -79,9 +80,8 @@ public class SonarMinigame extends GraphicsProgram {
 	}
 	
 	public void createObjects() {
-		//Booleans that represent states of players mouse, and currentVal represents placement of dial
+		//Boolean that represent if mouse is pressed, and currentVal represents placement of dial
 		mousePressed = false;
-		mouseOnDial = false;
 		currentVal = 0;
 		//Timer
 		spin = new Timer(MS, this);

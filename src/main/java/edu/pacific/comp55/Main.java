@@ -28,7 +28,7 @@ public class Main extends GraphicsProgram {
 	private PlayerSprite player;
 	private ShipSprite ship;
 
-	// Menu
+	// Men
 	private MenuClass activeMenu;
 	public MenuManager menuManager;
 

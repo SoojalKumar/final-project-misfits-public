@@ -24,7 +24,7 @@ public class SonarMinigame extends GraphicsProgram {
 	private Timer spin; // FOR NATHAN - might be better to link the timers when you merge everything together
 	
 	private GRect base;
-	private GRect dial;
+	private GImage dial;
 	private GOval completionButton;
 	private GLabel codeNum;
 	private Color gray;
@@ -58,12 +58,14 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	
 	public void actionPerformed(ActionEvent e) {
-		if (currentVal > 25) { //modulus 25 for the dial value
-			currentVal = 0;
-		}
 		if (mousePressed == true) { //rotates the dial
-			currentVal++;
-			System.out.println(currentVal);
+			if (currentVal >= 25) { //modulus 25 for the dial value
+				currentVal = 0;
+			}
+			else {
+				currentVal++;
+			}
+			System.out.println(currentVal); 
 			dial.rotate(ROTATION_SPEED);
 		}
 	}
@@ -101,9 +103,8 @@ public class SonarMinigame extends GraphicsProgram {
 		base.setFilled(true);
 		base.setColor(gray);
 		
-		dial = new GRect(300, 200, 250, 250);
-		dial.setFilled(true);
-		dial.setColor(blue);
+		dial = new GImage("images/MiniGames/SafeDial.jpg", 315, 200);
+		dial.setSize(225, 225);
 		
 		completionButton = new GOval(215, 150, 50, 50);
 		completionButton.setFilled(true);

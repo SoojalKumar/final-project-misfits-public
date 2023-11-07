@@ -15,8 +15,6 @@ public class Main extends GraphicsProgram {
 	public static final int CENTER_Y = PROGRAM_HEIGHT / 2;
 	public static final int TICKS_PER_SECOND = 60;
 
-	private static final double PLAYER_SPEED = 1.0d;
-
 	// Image names
 	private static final String SHIP_FULL_HEALTH = "images\\SpaceShip\\Main Ship - Base - Full health.png";
 
@@ -45,7 +43,7 @@ public class Main extends GraphicsProgram {
 		addMouseListeners();
 
 		// Initialize elements
-		player = new PlayerSprite(this, "images/car.png", PLAYER_SPEED);
+		player = new PlayerSprite(this);
 		ship = new ShipSprite(this, SHIP_FULL_HEALTH, 1.0d);
 		menuManager = new MenuManager(this);
 
@@ -60,7 +58,7 @@ public class Main extends GraphicsProgram {
 
 	public void beginGame() {
 		// Setup window and add initial elements
-		add(player, CENTER_X / 2, CENTER_Y);
+		add(player, 10, 60);
 		add(ship, CENTER_X, CENTER_Y);
 		ship.setSize(50, 50);
 		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
@@ -79,8 +77,9 @@ public class Main extends GraphicsProgram {
 	 * Relevant game objects update their position, logic, etc.
 	 */
 	private void update() {
-		player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
+		// player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
 		ship.updateLocation();
+		player.animate();
 	}
 	
 	/**
@@ -91,7 +90,7 @@ public class Main extends GraphicsProgram {
 	public void keyPressed(KeyEvent e) {
 		// This movement logic used this StackOverflow question
 		// https://stackoverflow.com/q/10907116
-		// System.out.println(e);
+
 		int key = e.getKeyCode();
 		switch (key) {
 			case KeyEvent.VK_W:
@@ -121,6 +120,8 @@ public class Main extends GraphicsProgram {
 			default:
 				break;
 		}
+
+		player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
 	}
 
 	/**

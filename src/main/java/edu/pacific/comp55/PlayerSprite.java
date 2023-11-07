@@ -28,6 +28,7 @@ public class PlayerSprite extends GImage {
 	private boolean movingRight;
 
 	private BufferedImage spriteSheet;
+	private int animation = 0;
 
     public PlayerSprite(Main program, String image, double movementSpeed) {
         super(image);
@@ -35,11 +36,6 @@ public class PlayerSprite extends GImage {
         this.movementSpeed = movementSpeed;
 		this.width = this.getWidth();
 		this.height = this.getHeight();
-    }
-
-	private void newImage() {
-		// Image cropping done with help from GeeksForGeeks:
-		// https://www.geeksforgeeks.org/java-program-to-crop-image-using-bufferedimage-class/#
 
 		try {
 			spriteSheet = ImageIO.read(new File(PLAYER_IMAGE));
@@ -47,8 +43,33 @@ public class PlayerSprite extends GImage {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		BufferedImage sprite = spriteSheet.getSubimage(0, 0, GRID_WIDTH, GRID_HEIGHT);
+
+		this.scale(.2);
+    }
+
+	private void newImage() {
+		// Image cropping done with help from GeeksForGeeks:
+		// https://www.geeksforgeeks.org/java-program-to-crop-image-using-bufferedimage-class/#
+		if (animation >= 5) {
+			animation = 0;
+		}
+
+		int x1 = GRID_WIDTH * animation;
+		int y1 = 0;
+		int width = GRID_WIDTH;
+		int height = GRID_HEIGHT;
+		BufferedImage sprite = spriteSheet.getSubimage(x1, y1, width, height);
 		this.setImage(sprite);
+
+		
+		animation++;
+	}
+
+	private BufferedImage flipImage(BufferedImage image) {
+		// TODO
+		// https://stackoverflow.com/questions/23457754/how-to-flip-bufferedimage-in-java
+
+		return image;
 	}
 
     public void updateLocation(boolean movingUp, boolean movingLeft, boolean movingDown, boolean movingRight) {

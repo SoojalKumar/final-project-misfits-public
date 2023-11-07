@@ -1,7 +1,10 @@
 package edu.pacific.comp55;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
+
+import javax.swing.Timer;
 
 import acm.graphics.*;
 import acm.program.*;
@@ -11,18 +14,22 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	public static final int PROGRAM_WIDTH = 800;
 	public static final int PROGRAM_HEIGHT = 600;
+	public static final int MS = 50;
 	public static final double ROTATION_SPEED = 3.0; //adjust as needed
 	
 	private RandomGenerator rgen;
 	private int completionVal;
 	private int currentVal;
 	private boolean mousePressed;
+	private Timer spin; // FOR NATHAN - might be better to link the timers when you merge everything together
 	
 	private GRect base;
 	private GRect dial;
+	private GOval completionButton;
 	private GLabel codeNum;
 	private Color gray;
 	private Color blue;
+	private Color red;
 	
 	
 	public void run() {
@@ -33,13 +40,6 @@ public class SonarMinigame extends GraphicsProgram {
 	@Override
 	public void mousePressed(MouseEvent e) {
 		mousePressed = true;
-		if (e.getID() == MouseEvent.MOUSE_PRESSED) { //checks if the current MouseEvent is still a mouse press
-			while ((e.getButton() == MouseEvent.BUTTON1) && (mousePressed == true)) { //continues the while loop as long as left mouse is held down
-				dial.rotate(ROTATION_SPEED);
-				currentVal++;
-				checkCompletion();
-            }
-        }
 	}
 	
 	@Override
@@ -47,17 +47,34 @@ public class SonarMinigame extends GraphicsProgram {
 		mousePressed = false;
 	}
 	
+	
+	public void actionPerformed(ActionEvent e) {
+		if (currentVal > 25) {
+			currentVal = 0;
+		}
+		if (mousePressed == true) {
+			currentVal++;
+			System.out.println(completionVal);
+			dial.rotate(ROTATION_SPEED);
+		}
+	}
+	
 	public void checkCompletion() {
 		if (currentVal == completionVal) {
-			System.exit(0);
+			//System.exit(0);
 		}
 	}
 	
 	public void createObjects() {
 		mousePressed = false;
+		spin = new Timer(MS, this);
+		spin.start();
+		
+		currentVal = 0;
 		
 		gray = new Color(128, 128, 128);
-		blue = new Color(255, 0, 0);
+		blue = new Color(0, 0, 255);
+		red = new Color(255, 0, 0);
 		rgen = RandomGenerator.getInstance();
 		completionVal = rgen.nextInt(25);
 		
@@ -72,9 +89,14 @@ public class SonarMinigame extends GraphicsProgram {
 		dial.setFilled(true);
 		dial.setColor(blue);
 		
+		completionButton = new GOval(215, 150, 50, 50);
+		completionButton.setFilled(true);
+		completionButton.setColor(red);
+		
 		add(base);
 		add(dial);
 		add(codeNum);
+		add(completionButton);
 	}
 
 	public static void main(String[] args) {

@@ -16,12 +16,14 @@ public class SonarMinigame extends GraphicsProgram {
 	private RandomGenerator rgen;
 	private int completionVal;
 	private int currentVal;
+	private boolean mousePressed;
 	
 	private GRect base;
 	private GRect dial;
 	private GLabel codeNum;
 	private Color gray;
 	private Color blue;
+	
 	
 	public void run() {
 		createObjects();
@@ -30,13 +32,19 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
+		mousePressed = true;
 		if (e.getID() == MouseEvent.MOUSE_PRESSED) { //checks if the current MouseEvent is still a mouse press
-			//while (e.getButton() == MouseEvent.BUTTON1) { //continues the while loop as long as left mouse is held down
+			while ((e.getButton() == MouseEvent.BUTTON1) && (mousePressed == true)) { //continues the while loop as long as left mouse is held down
 				dial.rotate(ROTATION_SPEED);
 				currentVal++;
 				checkCompletion();
-            //}
+            }
         }
+	}
+	
+	@Override
+	public void mouseReleased(MouseEvent e) {
+		mousePressed = false;
 	}
 	
 	public void checkCompletion() {
@@ -46,6 +54,8 @@ public class SonarMinigame extends GraphicsProgram {
 	}
 	
 	public void createObjects() {
+		mousePressed = false;
+		
 		gray = new Color(128, 128, 128);
 		blue = new Color(255, 0, 0);
 		rgen = RandomGenerator.getInstance();

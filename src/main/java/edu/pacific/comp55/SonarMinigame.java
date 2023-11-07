@@ -14,13 +14,14 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	public static final int PROGRAM_WIDTH = 800;
 	public static final int PROGRAM_HEIGHT = 600;
-	public static final int MS = 50;
+	public static final int MS = 200;
 	public static final double ROTATION_SPEED = 3.0; //adjust as needed
 	
 	private RandomGenerator rgen;
 	private int completionVal;
 	private int currentVal;
 	private boolean mousePressed;
+	private boolean mouseOnDial;
 	private Timer spin; // FOR NATHAN - might be better to link the timers when you merge everything together
 	
 	private GRect base;
@@ -47,40 +48,55 @@ public class SonarMinigame extends GraphicsProgram {
 		mousePressed = false;
 	}
 	
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		if (getElementAt(e.getX(), e.getY()) == completionButton) { 
+			checkCompletion();
+		}
+	}
+	
 	
 	public void actionPerformed(ActionEvent e) {
-		if (currentVal > 25) {
+		if (currentVal > 25) { //modulus 25 for the dial value
 			currentVal = 0;
 		}
-		if (mousePressed == true) {
+		if (mousePressed == true) { //rotates the dial
 			currentVal++;
-			System.out.println(completionVal);
+			System.out.println(currentVal);
 			dial.rotate(ROTATION_SPEED);
 		}
 	}
 	
 	public void checkCompletion() {
+		//checks to make sure players mouse is on the button and the correct dial option is selected
 		if (currentVal == completionVal) {
-			//System.exit(0);
+			System.out.println("Minigame Completed!");
+			System.exit(0);
+		}
+		else {
+			System.out.println("Wrong dial value");
 		}
 	}
 	
 	public void createObjects() {
+		//Booleans that represent states of players mouse, and currentVal represents placement of dial
 		mousePressed = false;
+		mouseOnDial = false;
+		currentVal = 0;
+		//Timer
 		spin = new Timer(MS, this);
 		spin.start();
-		
-		currentVal = 0;
-		
+		//Colors for GImages, will be deleted when GImages are found
 		gray = new Color(128, 128, 128);
 		blue = new Color(0, 0, 255);
 		red = new Color(255, 0, 0);
+		//random number generator for dial completion value
 		rgen = RandomGenerator.getInstance();
 		completionVal = rgen.nextInt(25);
-		
+		//Display the required number to find
 		codeNum = new GLabel("" + completionVal, 220, 135);
 		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
-		
+		//Next three are shapes that represent the minigame area. Will be replaced
 		base = new GRect(200, 100, 450, 450);
 		base.setFilled(true);
 		base.setColor(gray);

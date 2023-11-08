@@ -15,7 +15,7 @@ import acm.graphics.GPoint;
 public class PlayerSprite extends GImage {
 	
 	// SpriteSheet Constants
-	private static final String PLAYER_IMAGE = "images\\Player\\space man.png";
+	private static final String PLAYER_IMAGE = "images/Player/space man.png";
 	private static final int SPRITE_WIDTH = 340;
 	private static final int SPRITE_HEIGHT = 500;
 	private static final int GRID_SIZE = 64;

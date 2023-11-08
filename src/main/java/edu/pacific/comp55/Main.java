@@ -16,7 +16,7 @@ public class Main extends GraphicsProgram {
 	public static final int TICKS_PER_SECOND = 60;
 
 	// Image names
-	private static final String SHIP_FULL_HEALTH = "images\\SpaceShip\\Main Ship - Base - Full health.png";
+	private static final String SHIP_FULL_HEALTH = "images/SpaceShip/Main Ship - Base - Full health.png";
 
 	// Track direction of movement
 	private boolean movingUp;

@@ -14,8 +14,8 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	public static final int PROGRAM_WIDTH = 800;
 	public static final int PROGRAM_HEIGHT = 600;
-	public static final int MS = 200;
-	public static final double ROTATION_SPEED = 3.0; //adjust as needed
+	public static final int MS = 20;
+	public static final double ROTATION_SPEED = -3.0; //adjust as needed
 	
 	private RandomGenerator rgen;
 	private int completionVal;
@@ -39,9 +39,10 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
-		if (getElementAt(e.getX(), e.getY()) == dial) {
-			mousePressed = true;
-		}
+		// if (getElementAt(e.getX(), e.getY()) == dial) {
+		// 	mousePressed = true;
+		// }
+		mousePressed = true;
 	}
 	
 	@Override
@@ -103,15 +104,21 @@ public class SonarMinigame extends GraphicsProgram {
 		base.setFilled(true);
 		base.setColor(gray);
 		
-		dial = new GImage("images/MiniGames/SafeDial.jpg", 315, 200);
-		dial.setSize(225, 225);
+		dial = new GImage("images/MiniGames/SafeDial.png", 315, 200);
+		dial.setSize(100, 100);
+		dial.setLocation(PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
 		
 		completionButton = new GOval(215, 150, 50, 50);
 		completionButton.setFilled(true);
 		completionButton.setColor(red);
 		
+		double cx = PROGRAM_WIDTH / 2;
+		double cy = PROGRAM_HEIGHT / 2;
+		GOval outline = new GOval(cx - 150, cy - 150, 300, 300);
+		
 		add(base);
 		add(dial);
+		add(outline);
 		add(codeNum);
 		add(completionButton);
 	}

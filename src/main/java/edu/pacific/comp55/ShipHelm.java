@@ -9,24 +9,32 @@ public class ShipHelm extends GraphicsProgram {
     // Constants
     private static final int MAX_HEALTH = 100;
     private static final int BAR_WIDTH = 200;
-    private static final int BAR_HEIGHT = 50;
+    private static final int BAR_HEIGHT = 20;
+    private static final int BAR_PADDING = 2; // Padding for the inner bar
 
     // Health variable
     private int health = 100;
 
-    // Health bar rectangle
-    private GRect healthBar;
+    // Health bar rectangles
+    private GRect healthBarBackground;
+    private GRect healthBarForeground;
 
     public void init() {
         setSize(400, 300); // Set the size of the window
 
-        // Initialize health bar
-        healthBar = new GRect(0, 0, BAR_WIDTH, BAR_HEIGHT);
-        healthBar.setFilled(true);
+        // Initialize health bar background (empty part)
+        healthBarBackground = new GRect(BAR_WIDTH, BAR_HEIGHT);
+        healthBarBackground.setFilled(true);
+        healthBarBackground.setFillColor(Color.BLACK);
+
+        // Initialize health bar foreground (filled part)
+        healthBarForeground = new GRect(BAR_WIDTH - 2 * BAR_PADDING, BAR_HEIGHT - 2 * BAR_PADDING);
+        healthBarForeground.setFilled(true);
         updateHealthBar(); // Update the health bar based on initial health
 
-        // Add the health bar to the center of the window
-        add(healthBar, (getWidth() - BAR_WIDTH) / 2.0, (getHeight() - BAR_HEIGHT) / 2.0);
+        // Add the health bars to the center of the window
+        add(healthBarBackground, (getWidth() - BAR_WIDTH) / 2.0, (getHeight() - BAR_HEIGHT) / 2.0);
+        add(healthBarForeground, (getWidth() - BAR_WIDTH) / 2.0 + BAR_PADDING, (getHeight() - BAR_HEIGHT) / 2.0 + BAR_PADDING);
 
         // Add key listener for interactive testing
         addKeyListeners();
@@ -46,16 +54,16 @@ public class ShipHelm extends GraphicsProgram {
 
     // Update the health bar display based on current health
     private void updateHealthBar() {
-        double width = (double) health / MAX_HEALTH * BAR_WIDTH;
-        healthBar.setSize(width, BAR_HEIGHT);
+        double width = (double) health / MAX_HEALTH * (BAR_WIDTH - 2 * BAR_PADDING);
+        healthBarForeground.setSize(width, BAR_HEIGHT - 2 * BAR_PADDING);
 
         // Optional: change color based on health
         if (health > 75) {
-            healthBar.setColor(Color.GREEN);
+            healthBarForeground.setColor(Color.GREEN);
         } else if (health > 25) {
-            healthBar.setColor(Color.YELLOW);
+            healthBarForeground.setColor(Color.YELLOW);
         } else {
-            healthBar.setColor(Color.RED);
+            healthBarForeground.setColor(Color.RED);
         }
     }
 

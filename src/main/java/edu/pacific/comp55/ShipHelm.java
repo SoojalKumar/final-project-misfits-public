@@ -3,7 +3,10 @@ package edu.pacific.comp55;
 import acm.graphics.GRect;
 import acm.program.GraphicsProgram;
 import java.awt.Color;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
+import javax.swing.Timer;
 
 public class ShipHelm extends GraphicsProgram {
     // Constants
@@ -11,13 +14,16 @@ public class ShipHelm extends GraphicsProgram {
     private static final int BAR_WIDTH = 200;
     private static final int BAR_HEIGHT = 20;
     private static final int BAR_PADDING = 2; // Padding for the inner bar
+    private static final int HEALTH_DECREASE_RATE = 1; // How much health decreases per interval
+    private static final int TIMER_DELAY = 1000; // Delay in milliseconds (1000 ms = 1 second)
 
     // Health variable
-    private int health = 100;
+    private int health = MAX_HEALTH;
 
     // Health bar rectangles
     private GRect healthBarBackground;
     private GRect healthBarForeground;
+    private Timer healthTimer; // Timer to decrease health over time
 
     public void init() {
         setSize(400, 300); // Set the size of the window
@@ -38,12 +44,24 @@ public class ShipHelm extends GraphicsProgram {
 
         // Add key listener for interactive testing
         addKeyListeners();
+
+        // Set up a timer to decrease health over time
+        healthTimer = new Timer(TIMER_DELAY, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (health > 0) {
+                    updateHealth(health - HEALTH_DECREASE_RATE);
+                } else {
+                    healthTimer.stop(); // Stop the timer if health reaches 0
+                }
+            }
+        });
+        healthTimer.start(); // Start the timer
     }
 
     @Override
     public void run() {
         // Main execution of the program
-        // For testing, health updates are handled in keyPressed
     }
 
     // Method to update the health and the health bar
@@ -69,8 +87,8 @@ public class ShipHelm extends GraphicsProgram {
 
     // Handle key press events to test the health bar
     public void keyPressed(KeyEvent e) {
-        if (e.getKeyChar() == 'h') {
-            updateHealth(health - 10); // Decrease health by 10 every time 'h' is pressed
+        if (e.getKeyChar() == 'i') { // When 'i' is pressed, increase health
+            updateHealth(health + 10);
         }
     }
 

@@ -2,10 +2,7 @@ package edu.pacific.comp55;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-
 import javax.imageio.ImageIO;
-
-import org.checkerframework.checker.units.qual.min;
 
 import acm.graphics.GImage;
 import acm.graphics.GLine;
@@ -16,6 +13,7 @@ public class PlayerSprite extends GImage {
 	
 	// SpriteSheet Constants
 	private static final String PLAYER_IMAGE = "images/Player/space man.png";
+	private static final String GRID_IMAGE = "images/Player/ship_layout.png";
 	private static final int SPRITE_WIDTH = 340;
 	private static final int SPRITE_HEIGHT = 500;
 	private static final int GRID_SIZE = 64;
@@ -50,7 +48,9 @@ public class PlayerSprite extends GImage {
 			e.printStackTrace();
 		}
 
-		this.scale(0.2); // Scale to ~64 pixels
+		this.scale(0.2); // Scale player sprite to ~64 pixels
+		GImage grid = new GImage(GRID_IMAGE);
+		program.add(grid, 10, 10);
 		generateGrid();
     }
 

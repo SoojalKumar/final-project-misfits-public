@@ -53,7 +53,6 @@ public class Main extends GraphicsProgram {
 
 	public void run() {
 		activeMenu = menuManager.loadTitle();
-		// this.beginGame();
 	}
 
 	public void beginGame() {

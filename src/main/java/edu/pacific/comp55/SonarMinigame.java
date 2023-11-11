@@ -9,6 +9,7 @@ import javax.swing.Timer;
 import acm.graphics.*;
 import acm.program.*;
 import acm.util.RandomGenerator;
+import edu.pacific.comp55.starter.AudioPlayer;
 
 public class SonarMinigame extends GraphicsProgram {
 	
@@ -18,6 +19,7 @@ public class SonarMinigame extends GraphicsProgram {
 	public static final double ROTATION_SPEED = -3.0; //adjust as needed
 	
 	private RandomGenerator rgen;
+	private AudioPlayer player;
 	private int completionVal;
 	private int currentVal;
 	private boolean mousePressed;
@@ -39,9 +41,6 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
-		// if (getElementAt(e.getX(), e.getY()) == dial) {
-		// 	mousePressed = true;
-		// }
 		mousePressed = true;
 	}
 	
@@ -66,8 +65,7 @@ public class SonarMinigame extends GraphicsProgram {
 			else {
 				currentVal++;
 			}
-			System.out.println(currentVal); 
-			dial.rotate(ROTATION_SPEED);
+			rotation();
 		}
 	}
 	
@@ -82,23 +80,36 @@ public class SonarMinigame extends GraphicsProgram {
 		}
 	}
 	
+	public void rotation() { 
+		// rotates the dial and plays a sound
+		System.out.println(currentVal); 
+		dial.rotate(ROTATION_SPEED);
+		//player.stopSound("sounds", "SonarLockClick.wave");
+		//player.playSound("sounds", "SonarLockClick.wave");
+	}
+	
 	public void createObjects() {
 		//Boolean that represent if mouse is pressed, and currentVal represents placement of dial
 		mousePressed = false;
 		currentVal = 0;
+		
 		//Timer
 		spin = new Timer(MS, this);
 		spin.start();
+		
 		//Colors for GImages, will be deleted when GImages are found
 		gray = new Color(128, 128, 128);
 		blue = new Color(0, 0, 255);
 		red = new Color(255, 0, 0);
+		
 		//random number generator for dial completion value
 		rgen = RandomGenerator.getInstance();
 		completionVal = rgen.nextInt(25);
+		
 		//Display the required number to find
 		codeNum = new GLabel("" + completionVal, 220, 135);
 		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
+		
 		//Next three are shapes that represent the minigame area. Will be replaced
 		base = new GRect(200, 100, 450, 450);
 		base.setFilled(true);

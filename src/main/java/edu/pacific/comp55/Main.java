@@ -30,7 +30,7 @@ public class Main extends GraphicsProgram {
 
 	// Men
 	private MenuClass activeMenu;
-	private ShipGrid grid;
+	public ShipGrid grid;
 	public MenuManager menuManager;
 
 	// Core timer
@@ -44,7 +44,7 @@ public class Main extends GraphicsProgram {
 		addMouseListeners();
 
 		// Initialize elements
-		player = new PlayerSprite(this);
+		player = new PlayerSprite(this, grid);
 		ship = new ShipSprite(this, SHIP_FULL_HEALTH, 1.0d);
 		menuManager = new MenuManager(this);
 		grid = new ShipGrid(this, player);
@@ -126,7 +126,18 @@ public class Main extends GraphicsProgram {
 				break;
 		}
 
-		player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
+		if (movingLeft) {
+			player.moveLeft();
+		}
+		if (movingRight) {
+			player.moveRight();
+		}
+		if (movingUp) {
+			player.moveUp();
+		}
+		if (movingDown) {
+			player.moveDown();
+		}
 	}
 
 	/**

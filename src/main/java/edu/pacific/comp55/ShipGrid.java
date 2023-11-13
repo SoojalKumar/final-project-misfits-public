@@ -1,13 +1,52 @@
 package edu.pacific.comp55;
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import acm.graphics.GImage;
 import acm.graphics.GOval;
 import acm.graphics.GPoint;
 
 public class ShipGrid {
     // Constants
-	private static final String GRID_IMAGE = "images/Player/ship_layout.png";
-	private static final GPoint PLAYER_START = new GPoint(4, 6);
-	private static final int GRID_SIZE = 64;
+	public static final String GRID_IMAGE = "images/Player/ship_layout.png";
+	public static final GPoint PLAYER_START = new GPoint(4, 6);
+	public static final int GRID_SIZE = 64;
+
+    // Define playable space with walls
+    // Defining constants with help from StackOverflow
+    // https://stackoverflow.com/a/12670428
+    public static final ArrayList<GPoint> VERTICAL_WALLS = new ArrayList<GPoint>() {
+        // Coordinates start at (1, 1). The top-left most square is at (1, 1)
+        // Squares within this list behave as if the left vertical side of the
+        // square is a wall
+        {
+            // Helm
+            add(new GPoint(4, 2));
+            add(new GPoint(4, 3));
+            add(new GPoint(5, 2));
+            add(new GPoint(5, 3));
+
+            // Left side
+            add(new GPoint(3, 4));
+            add(new GPoint(3, 5));
+            add(new GPoint(3, 6));
+            add(new GPoint(3, 7));
+
+            // Right side
+            add(new GPoint(6, 4));
+            add(new GPoint(6, 5));
+            add(new GPoint(6, 6));
+            add(new GPoint(6, 7));
+
+            // Internal walls
+            add(new GPoint(4, 5));
+            add(new GPoint(5, 5));
+            add(new GPoint(5, 4));
+            add(new GPoint(3, 7));
+            add(new GPoint(6, 7));
+        }
+    };
+    public static final ArrayList<GPoint> HORIZONTAL_WALLS = new ArrayList<GPoint>();
 
     private Main program;
     private GImage img;
@@ -46,6 +85,40 @@ public class ShipGrid {
 
         player.setLocation(pixelCoords);
         player.offsetLocation();
+    }
+
+    /**
+     * Given a location in the form of a GPoint and a boolean that represents if
+     * an object wants to move left or not move left (right), returns a boolean
+     * that is true if the object can move in the specified direction (no wall)
+     * and false if the object can not move in that direction (wall)
+     * 
+     * @param location
+     * @param leftMovement
+     * @return If movement is possible
+     */
+    public boolean checkVertical(GPoint location, boolean leftMovement) {
+        if (leftMovement) {
+            if (VERTICAL_WALLS.contains(location)) {
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            if (VERTICAL_WALLS.contains(new GPoint(location.getX() + 1, location.getY()))) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+    }
+
+    public double getX() {
+        return img.getX();
+    }
+
+    public double getY() {
+        return img.getY();
     }
 
     /**

@@ -28,8 +28,9 @@ public class PlayerSprite extends GImage {
 
 	private BufferedImage spriteSheet;
 	private int animation = 0;
+	private ShipGrid grid;
 
-    public PlayerSprite(Main program) {
+    public PlayerSprite(Main program, ShipGrid grid) {
         super(PLAYER_IMAGE);
 		this.program = program;
         this.movementSpeed = GRID_SIZE;
@@ -79,32 +80,41 @@ public class PlayerSprite extends GImage {
         this.movingLeft = movingLeft;
         this.movingDown = movingDown;
         this.movingRight = movingRight;
-
-		GPoint nextLoc = intendedNextLocation();
-		double nextX = nextLoc.getX();
-		double nextY = nextLoc.getY();
-
-		GObject topLeft = program.getElementAt(nextX, nextY);
-		GObject bottomLeft = program.getElementAt(nextX, nextY + height);
-		GObject topRight = program.getElementAt(nextX + width, nextY);
-		GObject bottomRight = program.getElementAt(nextX + width, nextY + height);
-		
-		// Collision Detection
-		// if (!(topLeft == null || topLeft == this)) {
-		// 	return;
-		// }
-		// if (!(bottomLeft == null || bottomLeft == this)) {
-		// 	return;
-		// }
-		// if (!(topRight == null || topRight == this)) {
-		// 	return;
-		// }
-		// if (!(bottomRight == null || bottomRight == this)) {
-		// 	return;
-		// }
-		
-		this.setLocation(intendedNextLocation());
     }
+
+	private GPoint getGridLocation() {
+		this.grid = program.grid;
+		double x = this.getX();
+		double y = this.getY();
+
+		GPoint gridLocation = new GPoint(Math.floor((x + grid.getX() + this.getWidth()/2) / ShipGrid.GRID_SIZE), Math.floor((y + grid.getY() + this.getHeight()/2) / ShipGrid.GRID_SIZE));
+		return gridLocation;
+	}
+
+	public void moveLeft() {
+		GPoint gridLocation = getGridLocation();
+		if (grid.checkVertical(gridLocation, true)) {
+			this.move(-ShipGrid.GRID_SIZE, 0);
+		}
+		System.out.println(this.getGridLocation());
+	}
+	public void moveRight() {
+		GPoint gridLocation = getGridLocation();
+		if (grid.checkVertical(this.getLocation(), false)) {
+			this.move(ShipGrid.GRID_SIZE, 0);
+		}
+		System.out.println(this.getGridLocation());
+	}
+	public void moveUp() {
+		GPoint gridLocation = getGridLocation();
+		this.move(0, -ShipGrid.GRID_SIZE);
+		System.out.println(this.getGridLocation());
+	}
+	public void moveDown() {
+		GPoint gridLocation = getGridLocation();
+		this.move(0, ShipGrid.GRID_SIZE);
+		System.out.println(this.getGridLocation());
+	}
 
 	/**
 	 * Moves the image to place the center of the image at its location (at the
@@ -115,29 +125,4 @@ public class PlayerSprite extends GImage {
 		double y = this.getHeight();
 		this.move(-x/2, -y/2);
 	}
-
-    private GPoint intendedNextLocation() {
-        double x = currentLocation.getX();
-        double y = currentLocation.getY();
-
-		// Null movement check using XOR operator
-		if (movingUp ^ movingDown) {
-			if (movingUp) {
-                y -= movementSpeed;
-			} else {
-                y += movementSpeed;
-			}
-		}
-		if (movingLeft ^ movingRight) {
-			if (movingLeft) {
-                x -= movementSpeed;
-			} else {
-                x += movementSpeed;
-			}
-		}
-
-        return new GPoint(x, y);
-    }
-
-    
 }

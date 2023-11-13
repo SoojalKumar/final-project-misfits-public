@@ -44,7 +44,7 @@ public class PlayerSprite extends GImage {
 		}
 
 		this.scale(0.2); // Scale player sprite to ~64 pixels
-		this.animate();
+		this.animate(); // Call animate to crop sprite sheet
     }
 
 	public void animate() {
@@ -105,6 +105,16 @@ public class PlayerSprite extends GImage {
 		
 		this.setLocation(intendedNextLocation());
     }
+
+	/**
+	 * Moves the image to place the center of the image at its location (at the
+	 * top-left anchor)
+	 */
+	public void offsetLocation() {
+		double x = this.getWidth();
+		double y = this.getHeight();
+		this.move(-x/2, -y/2);
+	}
 
     private GPoint intendedNextLocation() {
         double x = currentLocation.getX();

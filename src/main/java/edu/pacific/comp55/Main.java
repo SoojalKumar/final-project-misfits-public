@@ -47,7 +47,7 @@ public class Main extends GraphicsProgram {
 		player = new PlayerSprite(this);
 		ship = new ShipSprite(this, SHIP_FULL_HEALTH, 1.0d);
 		menuManager = new MenuManager(this);
-		grid = new ShipGrid(this);
+		grid = new ShipGrid(this, player);
 
 		// Initialize timer
 		clock = new Timer(1000/TICKS_PER_SECOND, this);
@@ -59,11 +59,12 @@ public class Main extends GraphicsProgram {
 
 	public void beginGame() {
 		// Setup window and add initial elements
-		add(player, 10, 60);
+		grid.draw();
+		add(player);
 		add(ship, CENTER_X, CENTER_Y);
 		ship.setSize(50, 50);
 		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
-		grid.draw();
+		grid.setPlayerPosition();
 
 		clock.start();
 	}
@@ -73,6 +74,8 @@ public class Main extends GraphicsProgram {
 	 */
 	public void actionPerformed(ActionEvent e) {
 		update();
+		// System.out.println(player.getX());
+		// player.translate(1, 0);
 	}
 
 	/**

@@ -3,9 +3,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
-
 import acm.graphics.GImage;
-import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 
@@ -13,12 +11,9 @@ public class PlayerSprite extends GImage {
 	
 	// SpriteSheet Constants
 	private static final String PLAYER_IMAGE = "images/Player/space man.png";
-	private static final String GRID_IMAGE = "images/Player/ship_layout.png";
 	private static final int SPRITE_WIDTH = 340;
 	private static final int SPRITE_HEIGHT = 500;
 	private static final int GRID_SIZE = 64;
-	private static final int GRID_ROWS = 10;
-	private static final int GRID_COLS = 6;
 
 	private Main program;
     private double movementSpeed;
@@ -49,35 +44,8 @@ public class PlayerSprite extends GImage {
 		}
 
 		this.scale(0.2); // Scale player sprite to ~64 pixels
-		GImage grid = new GImage(GRID_IMAGE);
-		program.add(grid, 10, 10);
-		generateGrid();
+		this.animate();
     }
-
-	private void generateGrid() {
-		int offset = 10;
-		for (int i = 0; i < GRID_COLS + 1; i++) { // +1 to account for edge line
-			int x1 = offset + GRID_SIZE * i;
-			int y1 = offset;
-			int x2 = offset + GRID_SIZE * i;
-			int y2 = offset + GRID_ROWS * GRID_SIZE;
-
-			GLine line = new GLine(x1, y1, x2, y2);
-			program.add(line);
-		}
-
-
-		for (int i = 0; i < GRID_ROWS + 1; i++) {
-			int y1 = offset + GRID_SIZE * i;
-			int x1 = offset;
-			int y2 = offset + GRID_SIZE * i;
-			int x2 = offset + GRID_COLS * GRID_SIZE;
-
-			GLine line = new GLine(x1, y1, x2, y2);
-			program.add(line);
-		}
-
-	}
 
 	public void animate() {
 		// Image cropping done with help from GeeksForGeeks:

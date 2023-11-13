@@ -30,6 +30,7 @@ public class Main extends GraphicsProgram {
 
 	// Men
 	private MenuClass activeMenu;
+	private ShipGrid grid;
 	public MenuManager menuManager;
 
 	// Core timer
@@ -46,6 +47,7 @@ public class Main extends GraphicsProgram {
 		player = new PlayerSprite(this);
 		ship = new ShipSprite(this, SHIP_FULL_HEALTH, 1.0d);
 		menuManager = new MenuManager(this);
+		grid = new ShipGrid(this);
 
 		// Initialize timer
 		clock = new Timer(1000/TICKS_PER_SECOND, this);
@@ -61,6 +63,7 @@ public class Main extends GraphicsProgram {
 		add(ship, CENTER_X, CENTER_Y);
 		ship.setSize(50, 50);
 		add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
+		grid.draw();
 
 		clock.start();
 	}

@@ -66,11 +66,11 @@ public class ShipGrid {
      * graphics window
      */
     private void centerImage() {
-        float x = Main.CENTER_X / 2;
-        float y = Main.CENTER_Y;
+        double leftWidthX = Main.PROGRAM_WIDTH / 2;
+        double leftHeightY = Main.PROGRAM_HEIGHT;
 
-        x -= img.getWidth() / 2;
-        y -= img.getHeight() / 2;
+        double x = (leftWidthX - img.getWidth())/2;
+        double y = (leftHeightY - img.getHeight())/2;
 
         img.setLocation(x, y);
     }

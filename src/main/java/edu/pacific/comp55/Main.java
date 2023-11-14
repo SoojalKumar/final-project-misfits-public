@@ -29,7 +29,6 @@ public class Main extends GraphicsProgram {
 	private ShipSprite ship;
 
 	// Men
-	private MenuClass activeMenu;
 	public ShipGrid grid;
 	public MenuManager menuManager;
 
@@ -54,7 +53,7 @@ public class Main extends GraphicsProgram {
 	}
 
 	public void run() {
-		activeMenu = menuManager.loadTitle();
+
 	}
 
 	public void beginGame() {
@@ -185,7 +184,7 @@ public class Main extends GraphicsProgram {
 	public void mousePressed(MouseEvent e) {
 		GPoint location = new GPoint(e.getX(), e.getY());
 		ship.setTargetLocation(location);
-		activeMenu.mousePressed(e);
+		menuManager.mousePressed(e);
 	}
 
 	public static void main(String[] args) {

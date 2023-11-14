@@ -70,6 +70,22 @@ public class ShipGrid {
         // Squares within this list behave as if the top horizontal side of the
         // square is a wall
         {
+            add(new GPoint(4, 2));
+
+            add(new GPoint(3, 4));
+            add(new GPoint(5, 4));
+
+            add(new GPoint(4, 5));
+
+            add(new GPoint(2, 7));
+            add(new GPoint(4, 7));
+            add(new GPoint(6, 7));
+
+            add(new GPoint(3, 9));
+            add(new GPoint(5, 9));
+
+            add(new GPoint(2, 10));
+            add(new GPoint(6, 10));
         }
     };
 
@@ -143,6 +159,12 @@ public class ShipGrid {
     }
     public boolean getRightWall(GPoint location) {
         return VERTICAL_WALLS.contains(new GPoint(location.getX() + 1, location.getY()));
+    }
+    public boolean getUpWall(GPoint location) {
+        return HORIZONTAL_WALLS.contains(location);
+    }
+    public boolean getDownWall(GPoint location) {
+        return HORIZONTAL_WALLS.contains(new GPoint(location.getX(), location.getY() + 1));
     }
 
     public double getX() {

@@ -102,12 +102,14 @@ public class PlayerSprite extends GImage {
 		}
 	}
 	public void moveUp() {
-		GPoint gridLocation = getGridLocation();
-		this.move(0, -ShipGrid.GRID_SIZE);
+		if (!program.grid.getUpWall(this.getGridLocation())) {
+			this.move(0, -ShipGrid.GRID_SIZE);
+		}
 	}
 	public void moveDown() {
-		GPoint gridLocation = getGridLocation();
-		this.move(0, ShipGrid.GRID_SIZE);
+		if (!program.grid.getDownWall(this.getGridLocation())) {
+			this.move(0, ShipGrid.GRID_SIZE);
+		}
 	}
 
 	/**

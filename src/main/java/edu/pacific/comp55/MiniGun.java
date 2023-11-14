@@ -20,6 +20,9 @@ public class MiniGun extends GraphicsProgram {
 	public int ROW;
 	public int COL;
 	public GLine line;
+	private GObject toDrag;
+	private double lastx;
+	private double lasty;
 	// TODO declare your instance variables here
 
 	public void init() {
@@ -45,6 +48,32 @@ public class MiniGun extends GraphicsProgram {
 	 *            y-coordinate (in pixels)
 	 * @return the Location associated with that x and y
 	 */
+	
+	@Override
+	public void mousePressed(MouseEvent e) {
+	lastx = e.getX();
+	lasty = e.getY();
+	toDrag = getElementAt(e.getX(),e.getY());
+		}
+	
+	
+	@Override
+	public void mouseDragged(MouseEvent e) {
+		if (toDrag != null) {
+			double dx = e.getX() - lastx;
+			double dy = e.getY() - lasty;
+			toDrag.move(dx, dy);
+			lastx = e.getX();
+			lasty = e.getY();
+		}
+ 		
+	}
+	
+	@Override
+	public void mouseReleased(MouseEvent e) {
+		toDrag = null;
+	}
+	
 	
 	private int convertX(double y) {
 		int Row = (int) (y/cellHeight());

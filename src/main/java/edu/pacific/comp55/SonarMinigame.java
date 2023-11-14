@@ -26,6 +26,7 @@ public class SonarMinigame extends GraphicsProgram {
 	private Timer spin; // FOR NATHAN - might be better to link the timers when you merge everything together
 	
 	private GRect base;
+	private GOval outline;
 	private GImage dial;
 	private GOval completionButton;
 	private GLabel codeNum;
@@ -41,6 +42,7 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
+		if (getElementAt(e.getX(), e.getY()) == dial)
 		mousePressed = true;
 	}
 	
@@ -125,7 +127,7 @@ public class SonarMinigame extends GraphicsProgram {
 		
 		double cx = PROGRAM_WIDTH / 2;
 		double cy = PROGRAM_HEIGHT / 2;
-		GOval outline = new GOval(cx - 150, cy - 150, 300, 300);
+		outline = new GOval(cx - 150, cy - 150, 300, 300);
 		
 		add(base);
 		add(dial);

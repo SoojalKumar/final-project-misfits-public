@@ -1,8 +1,12 @@
 package edu.pacific.comp55;
 
+import java.awt.Menu;
+import java.awt.event.MouseEvent;
+
 public class MenuManager {
 
     private Main program;
+    private MenuClass currentMenu;
     private StartMenu startMenu;
     private GameplayMenu gameplayMenu;
 
@@ -14,16 +18,23 @@ public class MenuManager {
         // Initialize menus
         startMenu = new StartMenu(program);
         gameplayMenu = new GameplayMenu(program);
+
+        startMenu.load();
+        currentMenu = startMenu;
     }
 
-    public MenuClass loadTitle() {
+    public void loadTitle() {
+        currentMenu.unload();
         startMenu.load();
-        return startMenu;
     }
 
     public void loadGame() {
-        // clearUI();
+        currentMenu.unload();
         gameplayMenu.load();
         program.beginGame();
+    }
+
+    public void mousePressed(MouseEvent e) {
+        currentMenu.mousePressed(e);
     }
 }

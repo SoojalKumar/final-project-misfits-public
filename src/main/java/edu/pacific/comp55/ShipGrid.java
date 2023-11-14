@@ -1,10 +1,12 @@
 package edu.pacific.comp55;
+import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Arrays;
 
 import acm.graphics.GImage;
 import acm.graphics.GOval;
 import acm.graphics.GPoint;
+import acm.graphics.GRect;
 
 public class ShipGrid {
     // Constants
@@ -44,9 +46,48 @@ public class ShipGrid {
             add(new GPoint(5, 4));
             add(new GPoint(3, 7));
             add(new GPoint(6, 7));
+
+            // Left Engine
+            add(new GPoint(4, 7));
+            add(new GPoint(4, 8));
+            add(new GPoint(2, 7));
+            add(new GPoint(2, 8));
+            add(new GPoint(2, 9));
+            add(new GPoint(3, 9));
+
+            // Right Engine
+            add(new GPoint(5, 7));
+            add(new GPoint(5, 8));
+            add(new GPoint(7, 7));
+            add(new GPoint(7, 8));
+            add(new GPoint(7, 9));
+            add(new GPoint(6, 9));
+
         }
     };
-    public static final ArrayList<GPoint> HORIZONTAL_WALLS = new ArrayList<GPoint>();
+    public static final ArrayList<GPoint> HORIZONTAL_WALLS = new ArrayList<GPoint>() {
+        // Coordinates start at (1, 1). The top-left most square is at (1, 1)
+        // Squares within this list behave as if the top horizontal side of the
+        // square is a wall
+        {
+            add(new GPoint(4, 2));
+
+            add(new GPoint(3, 4));
+            add(new GPoint(5, 4));
+
+            add(new GPoint(4, 5));
+
+            add(new GPoint(2, 7));
+            add(new GPoint(4, 7));
+            add(new GPoint(6, 7));
+
+            add(new GPoint(3, 9));
+            add(new GPoint(5, 9));
+
+            add(new GPoint(2, 10));
+            add(new GPoint(6, 10));
+        }
+    };
 
     private Main program;
     private GImage img;
@@ -113,6 +154,19 @@ public class ShipGrid {
         }
     }
 
+    public boolean getLeftWall(GPoint location) {
+        return VERTICAL_WALLS.contains(location);
+    }
+    public boolean getRightWall(GPoint location) {
+        return VERTICAL_WALLS.contains(new GPoint(location.getX() + 1, location.getY()));
+    }
+    public boolean getUpWall(GPoint location) {
+        return HORIZONTAL_WALLS.contains(location);
+    }
+    public boolean getDownWall(GPoint location) {
+        return HORIZONTAL_WALLS.contains(new GPoint(location.getX(), location.getY() + 1));
+    }
+
     public double getX() {
         return img.getX();
     }
@@ -148,4 +202,10 @@ public class ShipGrid {
         img.setLocation(x, y);
     }
 
+    // Testing function
+    public static void main(String[] args) {
+        Main program = new Main();
+        program.start();
+        program.menuManager.loadGame();
+    }
 }

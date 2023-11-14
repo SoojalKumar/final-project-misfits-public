@@ -21,6 +21,9 @@ public class MiniGun extends GraphicsProgram {
 	public int COL;
 	public GLine line;
 	private GObject toDrag;
+	private GImage fullbattery;
+	private GImage chargingbattery;
+	private GImage deadbattery;
 	private double lastx;
 	private double lasty;
 	// TODO declare your instance variables here
@@ -32,8 +35,11 @@ public class MiniGun extends GraphicsProgram {
 
 	public void run() {
 		GImage gun = new GImage("images\\gun.jpg", 200 , 200);
+		GImage fullbattery = new GImage("images\\fullbatteryr.jpg", 100 , 100);
 		gun.setSize(convertX(10000) , convertY(10000));
+		fullbattery.setSize(convertX(10000) , convertY(10000));
 		add(gun);
+		add(fullbattery);
 		addMouseListeners();
 		drawGridLines();
 	}
@@ -51,9 +57,11 @@ public class MiniGun extends GraphicsProgram {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
+		if(toDrag == battery) {
 	lastx = e.getX();
 	lasty = e.getY();
 	toDrag = getElementAt(e.getX(),e.getY());
+		}
 		}
 	
 	

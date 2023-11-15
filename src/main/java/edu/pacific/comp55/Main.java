@@ -45,7 +45,6 @@ public class Main extends GraphicsProgram {
         // Initialize obstacle list and timer
         obstacles = new ArrayList<>();
         obstacleTimer = new Timer(2000, this); // Adjust time interval as needed
-        obstacleTimer.start();
 
         // Initialize core timer
         clock = new Timer(1000 / TICKS_PER_SECOND, this);
@@ -57,6 +56,7 @@ public class Main extends GraphicsProgram {
 
     public void beginGame() {
         // Setup window and add initial elements
+        obstacleTimer.start();
         grid.draw();
         add(player);
         add(ship, CENTER_X, CENTER_Y);

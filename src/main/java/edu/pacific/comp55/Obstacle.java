@@ -15,7 +15,9 @@ public class Obstacle extends GImage {
     private boolean isActive;
 
     public Obstacle(Main program, ShipSprite ship, double speed) {
-        super(getRandomObstacleImage(), program.PROGRAM_WIDTH, generateRandomY(program.PROGRAM_HEIGHT));
+        super(getRandomObstacleImage(), program.PROGRAM_WIDTH / 2 + generateRandomX(program.PROGRAM_WIDTH / 2), -50);
+        // The -50 Y position starts the obstacle just above the top edge of the screen
+
         this.program = program;
         this.ship = ship;
         this.speed = speed;
@@ -29,16 +31,16 @@ public class Obstacle extends GImage {
         return OBSTACLE_IMAGES[rand.nextInt(OBSTACLE_IMAGES.length)];
     }
 
-    private static double generateRandomY(int maxHeight) {
+    private static double generateRandomX(int maxWidth) {
         Random rand = new Random();
-        return rand.nextDouble() * (maxHeight - 50); // Assuming 50 is the height of the obstacle
+        return rand.nextDouble() * maxWidth;
     }
 
     public void update() {
         if (!isActive) return;
 
-        this.move(-speed, 0);
-        if (this.getX() + this.getWidth() < 0) {
+        this.move(0, speed); // Move downward
+        if (this.getY() > program.PROGRAM_HEIGHT) {
             program.remove(this);
             isActive = false;
         }
@@ -52,5 +54,6 @@ public class Obstacle extends GImage {
         System.out.println("Collision with ship detected!");
         isActive = false;
         program.remove(this);
+        // Additional collision handling logic
     }
 }

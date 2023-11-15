@@ -4,44 +4,32 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import acm.graphics.GImage;
-import acm.graphics.GObject;
 import acm.graphics.GPoint;
 
+@SuppressWarnings("unused")
 public class PlayerSprite extends GImage {
 	
 	// SpriteSheet Constants
-	private static final String PLAYER_IMAGE = "images/Player/space man.png";
+	private static final String SPRITE_SHEET = "images/Player/space man.png";
 	private static final int SPRITE_WIDTH = 340;
 	private static final int SPRITE_HEIGHT = 500;
-	private static final int GRID_SIZE = 64;
 
 	private Main program;
-    private double movementSpeed;
-    private GPoint currentLocation;
-	private double width;
-	private double height;
-
-    private boolean movingUp;
-	private boolean movingLeft;
-	private boolean movingDown;
-	private boolean movingRight;
-
 	private BufferedImage spriteSheet;
 	private int animation = 0;
-	private ShipGrid grid;
+	private float movementAmount; // Movement amount in pixels
+	private GPoint gridLocation;
 
     public PlayerSprite(Main program, ShipGrid grid) {
-        super(PLAYER_IMAGE);
+        super(SPRITE_SHEET);
 		this.program = program;
-        this.movementSpeed = GRID_SIZE;
-		this.width = this.getWidth();
-		this.height = this.getHeight();
+        this.movementAmount = ShipGrid.GRID_SIZE;
 
 		try {
-			spriteSheet = ImageIO.read(new File(PLAYER_IMAGE));
+			this.spriteSheet = ImageIO.read(new File(SPRITE_SHEET));
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
+			System.out.println("Failed to read spriteSheet!");
 		}
 
 		this.scale(0.2); // Scale player sprite to ~64 pixels
@@ -61,7 +49,6 @@ public class PlayerSprite extends GImage {
 		int height = SPRITE_HEIGHT;
 		BufferedImage sprite = spriteSheet.getSubimage(x, y, width, height);
 		this.setImage(sprite);
-
 		
 		animation++;
 	}
@@ -73,48 +60,63 @@ public class PlayerSprite extends GImage {
 		return image;
 	}
 
-    public void updateLocation(boolean movingUp, boolean movingLeft, boolean movingDown, boolean movingRight) {
-
-        currentLocation = this.getLocation();
-        this.movingUp = movingUp;
-        this.movingLeft = movingLeft;
-        this.movingDown = movingDown;
-        this.movingRight = movingRight;
-    }
-
 	private GPoint getGridLocation() {
-		this.grid = program.grid;
+		ShipGrid grid = program.grid;
 		double x = this.getX();
 		double y = this.getY();
 
-		GPoint gridLocation = new GPoint(Math.floor((x + grid.getX() + this.getWidth()/2) / ShipGrid.GRID_SIZE), Math.floor((y + grid.getY() + this.getHeight()/2) / ShipGrid.GRID_SIZE));
+		GPoint gridLocation = new GPoint(
+			Math.floor((x + grid.getX() + this.getWidth()/2) / ShipGrid.GRID_SIZE), 
+			Math.floor((y + grid.getY() + this.getHeight()/2) / ShipGrid.GRID_SIZE)
+		);
 		return gridLocation;
 	}
 
+	// Movement functions
 	public void moveLeft() {
-		if (!program.grid.getLeftWall(this.getGridLocation())) {
-			this.move(-ShipGrid.GRID_SIZE, 0);
-		}
-	}
-	public void moveRight() {
-		if (!program.grid.getRightWall(this.getGridLocation())) {
-			this.move(ShipGrid.GRID_SIZE, 0);
-		}
-	}
-	public void moveUp() {
-		if (!program.grid.getUpWall(this.getGridLocation())) {
-			this.move(0, -ShipGrid.GRID_SIZE);
-		}
+		moveDir(Direction.LEFT);
 	}
 	public void moveDown() {
-		if (!program.grid.getDownWall(this.getGridLocation())) {
-			this.move(0, ShipGrid.GRID_SIZE);
+		moveDir(Direction.DOWN);
+	}
+	public void moveRight() {
+		moveDir(Direction.RIGHT);
+	}
+	public void moveUp() {
+		moveDir(Direction.UP);
+	}
+	public void moveDir(Direction dir) {
+		GPoint loc = getGridLocation();
+		ShipGrid grid = program.grid;
+		switch (dir) {
+			case LEFT:
+				if (!grid.getLeftWall(loc)) {
+					this.move(-movementAmount, 0);
+				}
+				break;
+			case DOWN:
+				if (!grid.getDownWall(this.getGridLocation())) {
+					this.move(0, movementAmount);
+				}
+				break;
+			case UP:
+				if (!grid.getUpWall(loc)) {
+					this.move(0, -movementAmount);
+				}
+				break;
+			case RIGHT:
+				if (!grid.getRightWall(loc)) {
+					this.move(movementAmount, 0);
+				}
+				break;
 		}
 	}
 
 	/**
 	 * Moves the image to place the center of the image at its location (at the
 	 * top-left anchor)
+	 * 
+	 * TODO: Use GCompound
 	 */
 	public void offsetLocation() {
 		double x = this.getWidth();

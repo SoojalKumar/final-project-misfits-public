@@ -18,12 +18,6 @@ public class Main extends GraphicsProgram {
 	// Image names
 	private static final String SHIP_FULL_HEALTH = "images/SpaceShip/Main Ship - Base - Full health.png";
 
-	// Track direction of movement
-	private boolean movingUp;
-	private boolean movingLeft;
-	private boolean movingDown;
-	private boolean movingRight;
-
 	// Objects
 	private PlayerSprite player;
 	private ShipSprite ship;
@@ -69,27 +63,16 @@ public class Main extends GraphicsProgram {
 	}
 
 	/**
-	 * Awake function for timer to call.
+	 * Function called by timer. Updates elements
 	 */
 	public void actionPerformed(ActionEvent e) {
-		update();
-		// System.out.println(player.getX());
-		// player.translate(1, 0);
-	}
-
-	/**
-	 * Relevant game objects update their position, logic, etc.
-	 */
-	private void update() {
-		// player.updateLocation(movingUp, movingLeft, movingDown, movingRight);
 		ship.updateLocation();
 		player.animate();
 	}
-	
+
 	/**
 	 * Processes when the user presses keys on the keyboard while the graphics program is in focus.
-	 * 
-	 * Note: If the user presses and holds a key, the keycode will be sent repeatedly.
+	 * If the user presses and holds a key, the keycode will be sent repeatedly.
 	 */
 	public void keyPressed(KeyEvent e) {
 		// This movement logic used this StackOverflow question
@@ -98,87 +81,34 @@ public class Main extends GraphicsProgram {
 		int key = e.getKeyCode();
 		switch (key) {
 			case KeyEvent.VK_W:
-				movingUp = true;
+			case KeyEvent.VK_UP:
+			 	player.moveUp();
 				break;
 			case KeyEvent.VK_A:
-				movingLeft = true;
+			case KeyEvent.VK_LEFT:
+				player.moveLeft();
 				break;
 			case KeyEvent.VK_S:
-				movingDown = true;
+			case KeyEvent.VK_DOWN:
+			 	player.moveDown();
 				break;
 			case KeyEvent.VK_D:
-				movingRight = true;
-				break;
-			case KeyEvent.VK_UP:
-				movingUp = true;
-				break;
-			case KeyEvent.VK_LEFT:
-				movingLeft = true;
-				break;
-			case KeyEvent.VK_DOWN:
-				movingDown = true;
-				break;
 			case KeyEvent.VK_RIGHT:
-				movingRight = true;
+				player.moveRight();
 				break;
-			default:
-				break;
-		}
-
-		if (movingLeft) {
-			player.moveLeft();
-		}
-		if (movingRight) {
-			player.moveRight();
-		}
-		if (movingUp) {
-			player.moveUp();
-		}
-		if (movingDown) {
-			player.moveDown();
 		}
 	}
 
 	/**
 	 * Processes when the user releases keys on the keyboard while the graphics program is in focus.
-	 * 
-	 * Note: If the user un-focuses the window and releases a key, this function will not detect the key being released.
+	 * If the user un-focuses the window and releases a key, this function will not detect the key being released.
 	 */
 	public void keyReleased(KeyEvent e) {
 		// System.out.println(e);
-		int key = e.getKeyCode();
-		switch (key) {
-			case KeyEvent.VK_W:
-				movingUp = false;
-				break;
-			case KeyEvent.VK_A:
-				movingLeft = false;
-				break;
-			case KeyEvent.VK_S:
-				movingDown = false;
-				break;
-			case KeyEvent.VK_D:
-				movingRight = false;
-				break;
-			case KeyEvent.VK_UP:
-				movingUp = false;
-				break;
-			case KeyEvent.VK_LEFT:
-				movingLeft = false;
-				break;
-			case KeyEvent.VK_DOWN:
-				movingDown = false;
-				break;
-			case KeyEvent.VK_RIGHT:
-				movingRight = false;
-				break;
-			default:
-				break;
-		}
 	}
 
-	/**
-	 * Function that is run when the user clicks inside of the window
+	/*
+	 * Passes a mouse click event to the menu manager to be handled
 	 */
 	@Override
 	public void mousePressed(MouseEvent e) {

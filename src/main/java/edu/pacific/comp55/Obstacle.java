@@ -16,12 +16,13 @@ public class Obstacle extends GImage {
 
     public Obstacle(Main program, ShipSprite ship, double speed) {
         super(getRandomObstacleImage(), program.PROGRAM_WIDTH / 2 + generateRandomX(program.PROGRAM_WIDTH / 2), -50);
-        // The -50 Y position starts the obstacle just above the top edge of the screen
-
         this.program = program;
         this.ship = ship;
         this.speed = speed;
         this.isActive = true;
+
+        // Scale down the obstacle size, e.g., to half its original size
+        this.scale(0.5);
 
         program.add(this);
     }
@@ -54,6 +55,5 @@ public class Obstacle extends GImage {
         System.out.println("Collision with ship detected!");
         isActive = false;
         program.remove(this);
-        // Additional collision handling logic
     }
 }

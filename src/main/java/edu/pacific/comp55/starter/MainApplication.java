@@ -1,4 +1,5 @@
 package edu.pacific.comp55.starter;
+
 public class MainApplication extends GraphicsApplication {
 	public static final int WINDOW_WIDTH = 800;
 	public static final int WINDOW_HEIGHT = 600;
@@ -37,7 +38,7 @@ public class MainApplication extends GraphicsApplication {
 		audio.playSound(MUSIC_FOLDER, SOUND_FILES[count % SOUND_FILES.length]);
 	}
 	
-	// public static void main(String[] args) {
-	// 	new MainApplication().start();
-	// }
+	 public static void main(String[] args) {
+	 	new MainApplication().start();
+	}
 }

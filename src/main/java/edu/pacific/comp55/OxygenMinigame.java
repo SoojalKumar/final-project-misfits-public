@@ -6,7 +6,6 @@ import java.awt.event.MouseEvent;
 
 import acm.graphics.*;
 import acm.program.*;
-import edu.pacific.comp55.starter.AudioPlayer;
 
 public class OxygenMinigame extends GraphicsProgram {
 	
@@ -41,6 +40,6 @@ public class OxygenMinigame extends GraphicsProgram {
 	}
 	
 	public static void main(String[] args) {
-		new SonarMinigame().start();
+		new OxygenMinigame().start();
 	}
 }

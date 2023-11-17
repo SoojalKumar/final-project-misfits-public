@@ -1,15 +1,16 @@
 package edu.pacific.comp55;
-import java.awt.Color;
+import java.awt.*;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.MouseEvent;
-
+import java.awt.event.*;
+import java.util.*;
 import javax.swing.Timer;
 
 import acm.graphics.*;
 import acm.program.*;
 import acm.util.RandomGenerator;
 import edu.pacific.comp55.starter.AudioPlayer;
+import javafx.scene.media.MediaPlayer;
+import java.util.Map.Entry;
 
 public class SonarMinigame extends GraphicsProgram {
 	
@@ -31,7 +32,6 @@ public class SonarMinigame extends GraphicsProgram {
 	private GOval completionButton;
 	private GLabel codeNum;
 	private Color gray;
-	private Color blue;
 	private Color red;
 	
 	
@@ -42,13 +42,16 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
-		if (getElementAt(e.getX(), e.getY()) == dial)
-		mousePressed = true;
+		if (getElementAt(e.getX(), e.getY()) == outline) {
+			mousePressed = true;
+		}
 	}
 	
 	@Override
 	public void mouseReleased(MouseEvent e) {
 		mousePressed = false;
+		player.stopSound("sounds", "r2d2.mp3");
+		player.playSound("sounds", "r2d2.mp3");
 	}
 	
 	@Override
@@ -86,8 +89,6 @@ public class SonarMinigame extends GraphicsProgram {
 		// rotates the dial and plays a sound
 		System.out.println(currentVal); 
 		dial.rotate(ROTATION_SPEED);
-		//player.stopSound("sounds", "SonarLockClick.wave");
-		//player.playSound("sounds", "SonarLockClick.wave");
 	}
 	
 	public void createObjects() {
@@ -99,9 +100,11 @@ public class SonarMinigame extends GraphicsProgram {
 		spin = new Timer(MS, this);
 		spin.start();
 		
+		//audio player
+		player = AudioPlayer.getInstance();
+		
 		//Colors for GImages, will be deleted when GImages are found
 		gray = new Color(128, 128, 128);
-		blue = new Color(0, 0, 255);
 		red = new Color(255, 0, 0);
 		
 		//random number generator for dial completion value

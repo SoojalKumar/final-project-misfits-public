@@ -1,6 +1,4 @@
 package edu.pacific.comp55;
-
-import java.awt.Menu;
 import java.awt.event.MouseEvent;
 
 public class MenuManager {

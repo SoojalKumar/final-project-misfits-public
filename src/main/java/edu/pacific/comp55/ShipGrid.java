@@ -1,12 +1,8 @@
 package edu.pacific.comp55;
-import java.awt.Color;
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import acm.graphics.GImage;
-import acm.graphics.GOval;
 import acm.graphics.GPoint;
-import acm.graphics.GRect;
 
 public class ShipGrid {
     // Constants

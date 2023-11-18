@@ -2,15 +2,12 @@ package edu.pacific.comp55;
 import java.awt.*;
 import java.awt.Font;
 import java.awt.event.*;
-import java.util.*;
 import javax.swing.Timer;
 
 import acm.graphics.*;
 import acm.program.*;
 import acm.util.RandomGenerator;
 import edu.pacific.comp55.starter.AudioPlayer;
-import javafx.scene.media.MediaPlayer;
-import java.util.Map.Entry;
 
 public class SonarMinigame extends GraphicsProgram {
 	

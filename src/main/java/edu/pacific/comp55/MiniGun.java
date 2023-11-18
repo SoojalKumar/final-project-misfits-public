@@ -36,7 +36,8 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 	private double lasty;
 	private boolean loaded;
 	public Timer someTimerVar = new Timer(1000, this);
-	
+	boolean Add_full_battery = false;
+	boolean Add_dead_battery = false;
 	
 	// TODO declare your instance variables here
 
@@ -108,7 +109,6 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 			if (loaded==false) {
 			loadedgun();
 			remove(fullbattery);
-			add(deadbattery);
 			
 			}
 			
@@ -117,15 +117,33 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 		else if (check == deadbattery) {
 			if ((location.equals(charginglocation))) {
 			remove(deadbattery);
-			add(fullbattery);
+			someTimerVar.setInitialDelay(3000);
+			someTimerVar.start();
+			Add_dead_battery = false;
+			 
+			
+
 		}
 		}
 	}
 	
 	
-//	 public void actionPerformed(ActionEvent e) {
-//		 add(deadbattery);
-//	 }
+	 public void actionPerformed(ActionEvent e) { 
+		 if (loaded = true) {
+		
+		if (Add_dead_battery) {
+		 add(deadbattery);
+		}
+		 loaded = false;
+		 someTimerVar.stop(); 
+		 }
+		 if (Add_full_battery)
+		 {
+			 add(fullbattery);
+		 }
+		 
+		 
+	 }
 	
 	
 
@@ -135,9 +153,9 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 		switch (key) {
 			case KeyEvent.VK_SPACE:
 			loaded = false;
-//			someTimerVar.setInitialDelay(3000);
-//			someTimerVar.start(); 
-//			someTimerVar.stop(); 
+			Add_dead_battery  = true;
+			someTimerVar.setInitialDelay(3000);
+			someTimerVar.start(); 
 		}
 	}
 	}

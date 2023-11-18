@@ -29,6 +29,16 @@ public class Location {
 		return Col;
 	}
 	
+	@Override
+	public boolean equals(Object other) {
+		if (other instanceof Location) {
+			return getCol() == ((Location) other).getCol() && getRow() == ((Location) other).getRow();
+ 			
+		}
+		
+		return false;
+	}
+	
 	public String toString() {
 		return "r" + this.Row + "c" + this.Col;
 	}

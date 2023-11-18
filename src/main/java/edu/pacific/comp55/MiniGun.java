@@ -1,11 +1,14 @@
 package edu.pacific.comp55;
 import acm.program.*;
 
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-
+import javax.swing.Timer;
+import acm.program.GraphicsProgram;
 import acm.graphics.*;
-
-public class MiniGun extends GraphicsProgram {
+import java.awt.event.*;
+public class MiniGun extends GraphicsProgram implements ActionListener{
 	/**
 	 * Here are all of the constants
 	 */
@@ -17,15 +20,24 @@ public class MiniGun extends GraphicsProgram {
 	public static final String IMG_EXTENSION = ".png";
 	public static final String VERTICAL_IMG_FILENAME = "_vert";
 	public Location location;
+	public Location gunlocation;
+	public Location charginglocation;
 	public int ROW;
 	public int COL;
 	public GLine line;
 	private GObject toDrag;
+	private GObject check;
 	private GImage fullbattery;
 	private GImage chargingbattery;
 	private GImage deadbattery;
+	private GImage gun;
+	private GImage charger;
 	private double lastx;
 	private double lasty;
+	private boolean loaded;
+	public Timer someTimerVar = new Timer(1000, this);
+	
+	
 	// TODO declare your instance variables here
 
 	public void init() {
@@ -34,13 +46,21 @@ public class MiniGun extends GraphicsProgram {
 	}
 
 	public void run() {
-		GImage gun = new GImage("images\\gun.jpg", 200 , 200);
-		GImage fullbattery = new GImage("images\\fullbatteryr.jpg", 100 , 100);
+		gun = new GImage("images\\gun.jpg", 300 , 200);
+		gunlocation = convertXYToLocation(gun.getX(), gun.getY());
+		fullbattery = new GImage("images\\fullbatteryr.png", 100 , 100);
+		deadbattery = new GImage("images\\deadbattery.png", 200 , 100);
+		charger = new GImage ("images\\pixil-frame-0.png", 100 , 200);
+		charginglocation = convertXYToLocation(charger.getX(), charger.getY());
 		gun.setSize(convertX(10000) , convertY(10000));
 		fullbattery.setSize(convertX(10000) , convertY(10000));
+		deadbattery.setSize(convertX(10000) , convertY(10000));
+		charger.setSize(convertX(10000) , convertY(10000));
 		add(gun);
 		add(fullbattery);
+		add(charger);
 		addMouseListeners();
+		addKeyListeners();
 		drawGridLines();
 	}
 
@@ -57,17 +77,20 @@ public class MiniGun extends GraphicsProgram {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
-		if(toDrag == battery) {
-	lastx = e.getX();
-	lasty = e.getY();
-	toDrag = getElementAt(e.getX(),e.getY());
-		}
-		}
+		lastx = e.getX();
+		lasty = e.getY();
+		toDrag = getElementAt(e.getX(),e.getY());
+		check = getElementAt(e.getX(),e.getY());
+		System.out.println(toDrag);
+
+	}
+		
 	
 	
 	@Override
 	public void mouseDragged(MouseEvent e) {
-		if (toDrag != null) {
+		
+		if (toDrag == fullbattery || (toDrag == deadbattery)) {
 			double dx = e.getX() - lastx;
 			double dy = e.getY() - lasty;
 			toDrag.move(dx, dy);
@@ -79,10 +102,45 @@ public class MiniGun extends GraphicsProgram {
 	
 	@Override
 	public void mouseReleased(MouseEvent e) {
-		toDrag = null;
+		location = convertXYToLocation(e.getX(),e.getY());
+	if (check == fullbattery) {
+		if (location.equals(gunlocation)) {
+			if (loaded==false) {
+			loadedgun();
+			remove(fullbattery);
+			add(deadbattery);
+			
+			}
+			
+		}
+	}
+		else if (check == deadbattery) {
+			if ((location.equals(charginglocation))) {
+			remove(deadbattery);
+			add(fullbattery);
+		}
+		}
 	}
 	
 	
+//	 public void actionPerformed(ActionEvent e) {
+//		 add(deadbattery);
+//	 }
+	
+	
+
+	public void keyPressed(KeyEvent e) {
+		int key = e.getKeyCode();
+		if (loaded == true) {
+		switch (key) {
+			case KeyEvent.VK_SPACE:
+			loaded = false;
+//			someTimerVar.setInitialDelay(3000);
+//			someTimerVar.start(); 
+//			someTimerVar.stop(); 
+		}
+	}
+	}
 	private int convertX(double y) {
 		int Row = (int) (y/cellHeight());
 		return Row;
@@ -94,6 +152,8 @@ public class MiniGun extends GraphicsProgram {
 		return Col;
 		
 	}
+	
+	
 	
 	
 	
@@ -149,6 +209,19 @@ public class MiniGun extends GraphicsProgram {
 	private double cellHeight() {
 		
 		return getHeight()/5;
+	}
+	
+	public boolean loadedgun() {
+		if (check == deadbattery) {
+			loaded = false;
+			System.out.println(loaded);
+			
+		}
+		else {
+		loaded = true;	
+		System.out.println(loaded);
+		}
+		return loaded;
 	}
 	
 	

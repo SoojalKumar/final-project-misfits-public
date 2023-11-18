@@ -15,7 +15,7 @@ public class Obstacle extends GImage {
     private boolean isActive;
 
     public Obstacle(Main program, ShipSprite ship, double speed) {
-        super(getRandomObstacleImage(), program.PROGRAM_WIDTH / 2 + generateRandomX(program.PROGRAM_WIDTH / 2), -50);
+        super(getRandomObstacleImage(), Main.PROGRAM_WIDTH / 2 + generateRandomX(Main.PROGRAM_WIDTH / 2), -50);
         this.program = program;
         this.ship = ship;
         this.speed = speed;
@@ -41,7 +41,7 @@ public class Obstacle extends GImage {
         if (!isActive) return;
 
         this.move(0, speed); // Move downward
-        if (this.getY() > program.PROGRAM_HEIGHT) {
+        if (this.getY() > Main.PROGRAM_HEIGHT) {
             program.remove(this);
             isActive = false;
         }

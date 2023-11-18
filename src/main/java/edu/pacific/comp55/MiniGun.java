@@ -120,7 +120,7 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 			someTimerVar.setInitialDelay(3000);
 			someTimerVar.start();
 			Add_dead_battery = false;
-			 
+			  
 			
 
 		}

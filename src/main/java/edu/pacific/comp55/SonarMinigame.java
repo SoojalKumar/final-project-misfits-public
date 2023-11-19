@@ -8,6 +8,8 @@ import acm.graphics.*;
 import acm.program.*;
 import acm.util.RandomGenerator;
 import edu.pacific.comp55.starter.AudioPlayer;
+import javafx.application.Application;
+import javafx.embed.swing.JFXPanel;
 
 public class SonarMinigame extends GraphicsProgram {
 	
@@ -31,10 +33,15 @@ public class SonarMinigame extends GraphicsProgram {
 	private Color gray;
 	private Color red;
 	
+	// Initialize toolkit with help from StackOverflow
+	// https://stackoverflow.com/a/43277386
+	final JFXPanel fxPanel = new JFXPanel();
+	
 	
 	public void run() {
 		createObjects();
 		addMouseListeners();
+		Application.launch();
 	}
 	
 	@Override

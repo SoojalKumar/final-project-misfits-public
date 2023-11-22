@@ -21,7 +21,7 @@ public class ShipSprite extends GImage {
 	/**
 	 * Runs once the first time updateLocation is called.
 	 */
-	private void firstUpdate() {
+	private void setInitialTarget() {
 		// Set the ship's target location to it's initial position
 		GPoint target = offsetLocation(this.getLocation());
 		setTargetLocation(target);
@@ -40,7 +40,7 @@ public class ShipSprite extends GImage {
 		// Used to initialize the starting target location as the sprite's
 		// current location
 		if (initialUpdate) {
-			firstUpdate();
+			setInitialTarget();
 			initialUpdate = false;
 		}
 

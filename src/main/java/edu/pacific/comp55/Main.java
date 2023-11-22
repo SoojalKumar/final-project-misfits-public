@@ -59,7 +59,7 @@ public class Main extends GraphicsProgram {
         obstacleTimer.start();
         grid.draw();
         add(player);
-        add(ship, CENTER_X, CENTER_Y);
+        add(ship, PROGRAM_WIDTH * 3/4, CENTER_Y);
         ship.setSize(50, 50);
         add(new GLine(CENTER_X, 0, CENTER_X, PROGRAM_HEIGHT));
         grid.setPlayerPosition();

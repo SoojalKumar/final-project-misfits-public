@@ -18,7 +18,7 @@ public class GameplayMenu extends MenuClass {
         player = new PlayerSprite(program, grid);
         player.setLocation(250, 350);
 
-        ship = new ShipSprite(program, "images/SpaceShip/Main Ship - Base - Full health.png", 2.0d);
+        ship = new ShipSprite(program, 2.0d);
         ship.setSize(50, 50);
         ship.setLocation(Main.PROGRAM_WIDTH * 3/4, Main.CENTER_Y);
 

@@ -1,18 +1,21 @@
 package edu.pacific.comp55;
+import acm.graphics.GImage;
 import acm.graphics.GPoint;
 import java.lang.Math;
 
 public class ShipSprite extends CenteredImageClass {
 
+	private static final String IMAGE_STRING = "images/SpaceShip/Main Ship - Base - Full health.png";
 	private Main program;
     private double movementSpeed;
     private GPoint currentLocation;
 	private GPoint targetLocation;
 
 	private boolean initialUpdate = true;
+	private GImage image;
 
-    public ShipSprite(Main program, String image, double movementSpeed) {
-        super(image);
+    public ShipSprite(Main program, double movementSpeed) {
+        super(IMAGE_STRING);
 		this.program = program;
         this.movementSpeed = movementSpeed;
     }

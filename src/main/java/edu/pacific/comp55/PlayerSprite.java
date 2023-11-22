@@ -5,9 +5,10 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import acm.graphics.GImage;
 import acm.graphics.GPoint;
+import javafx.embed.swing.SwingFXUtils;
 
 @SuppressWarnings("unused")
-public class PlayerSprite extends GImage {
+public class PlayerSprite extends CenteredImageClass {
 	
 	// SpriteSheet Constants
 	private static final String SPRITE_SHEET = "images/Player/space man.png";
@@ -67,8 +68,8 @@ public class PlayerSprite extends GImage {
 		double y = this.getY();
 
 		GPoint gridLocation = new GPoint(
-			Math.floor((x + grid.getX() + this.getWidth()/2) / ShipGrid.GRID_SIZE), 
-			Math.floor((y + grid.getY() + this.getHeight()/2) / ShipGrid.GRID_SIZE)
+			Math.floor(x / ShipGrid.GRID_SIZE), 
+			Math.floor(y / ShipGrid.GRID_SIZE)
 		);
 		return gridLocation;
 	}
@@ -114,17 +115,5 @@ public class PlayerSprite extends GImage {
 				}
 				break;
 		}
-	}
-
-	/**
-	 * Moves the image to place the center of the image at its location (at the
-	 * top-left anchor)
-	 * 
-	 * TODO: Use GCompound
-	 */
-	public void offsetLocation() {
-		double x = this.getWidth();
-		double y = this.getHeight();
-		this.move(-x/2, -y/2);
 	}
 }

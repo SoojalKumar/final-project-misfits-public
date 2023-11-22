@@ -121,7 +121,6 @@ public class ShipGrid {
         pixelCoords = squareOffset(pixelCoords);
 
         player.setLocation(pixelCoords);
-        player.offsetLocation();
     }
 
     /**

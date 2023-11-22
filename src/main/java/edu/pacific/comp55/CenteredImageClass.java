@@ -1,9 +1,8 @@
 package edu.pacific.comp55;
 import java.awt.Image;
-
 import acm.graphics.GCompound;
+import acm.graphics.GDimension;
 import acm.graphics.GImage;
-import acm.graphics.GImageTools;
 
 /*
  * Class for creating a GCompound (a GObject) containing an image that is offset
@@ -15,16 +14,16 @@ public class CenteredImageClass extends GCompound {
 
     public CenteredImageClass(GImage image) {
         super();
-        setImage(image);
+        setCenteredImage(image);
     }
 
     public CenteredImageClass(String imageName) {
         super();
         GImage image = new GImage(imageName);
-        setImage(image);
+        setCenteredImage(image);
     }
 
-    public void setImage(GImage newImage) {
+    public void setCenteredImage(GImage newImage) {
         if (this.image != null) {
             remove(this.image);
         }
@@ -39,7 +38,14 @@ public class CenteredImageClass extends GCompound {
     // GImages)
     public void setImage(Image newImage) {
         GImage GNewImage = new GImage(newImage);
-        setImage(GNewImage);
+        setCenteredImage(GNewImage);
     }
 
+    public final void setSize(double width, double height) {
+        image.setSize(width, height);
+    }
+
+    public final void setSize(GDimension size) {
+        image.setSize(size.getWidth(), size.getHeight());
+    }
 }

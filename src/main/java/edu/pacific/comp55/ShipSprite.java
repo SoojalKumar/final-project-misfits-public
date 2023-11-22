@@ -1,9 +1,8 @@
 package edu.pacific.comp55;
-import acm.graphics.GImage;
 import acm.graphics.GPoint;
 import java.lang.Math;
 
-public class ShipSprite extends GImage {
+public class ShipSprite extends CenteredImageClass {
 
 	private Main program;
     private double movementSpeed;
@@ -23,16 +22,8 @@ public class ShipSprite extends GImage {
 	 */
 	private void setInitialTarget() {
 		// Set the ship's target location to it's initial position
-		GPoint target = offsetLocation(this.getLocation());
+		GPoint target = this.getLocation();
 		setTargetLocation(target);
-	}
-
-	private GPoint offsetLocation(GPoint location) {
-		double offsetX = this.getWidth() / 2;
-		double offsetY = this.getHeight() / 2;
-		double oldX = location.getX();
-		double oldY = location.getY();
-		return new GPoint(oldX + offsetX, oldY + offsetY);
 	}
 
     public void updateLocation() {
@@ -44,16 +35,13 @@ public class ShipSprite extends GImage {
 			initialUpdate = false;
 		}
 
-		double imageWidth = this.getHeight();
-		double imageHeight = this.getWidth();
         currentLocation = this.getLocation();
 
 		// Use trigonometry to move ship in a straight line at
 		// a constant speed towards the target location
 
-		// Offset the position so that the coordinates are centered to the image
-		double currentX = currentLocation.getX() + imageWidth / 2;
-		double currentY = currentLocation.getY() + imageHeight / 2;
+		double currentX = currentLocation.getX();
+		double currentY = currentLocation.getY();
 		double targetX = targetLocation.getX();
 		double targetY = targetLocation.getY();
 		double diffX = targetX - currentX;
@@ -68,8 +56,7 @@ public class ShipSprite extends GImage {
 		double moveX = Math.cos(angle) * this.movementSpeed;
 		double moveY = Math.sin(angle) * this.movementSpeed;
 
-		// Remove the offset
-		this.setLocation(currentX + moveX - imageWidth / 2, currentY + moveY - imageHeight / 2);
+		this.setLocation(currentX + moveX, currentY + moveY);
     }
 
 	public void setTargetLocation(GPoint location) {

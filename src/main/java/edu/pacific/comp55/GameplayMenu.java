@@ -1,7 +1,6 @@
 package edu.pacific.comp55;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-import javax.swing.Timer;
 
 import acm.graphics.GLine;
 import acm.graphics.GObject;
@@ -50,11 +49,13 @@ public class GameplayMenu extends MenuClass {
     public void mousePressed(MouseEvent e) {
         GPoint location = new GPoint(e.getX(), e.getY());
 		ship.setTargetLocation(location);
-        System.out.println(location);
     }
 
     @Override
     public void keyPressed(KeyEvent e) {
+
+		// This movement logic used this StackOverflow question
+		// https://stackoverflow.com/q/10907116
 		int key = e.getKeyCode();
 		switch (key) {
 			case KeyEvent.VK_W:

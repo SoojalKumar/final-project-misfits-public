@@ -51,9 +51,7 @@ public class Main extends GraphicsProgram {
         menuManager.loadGame();
     }
 
-    /**
-     * Function called by timer. Updates elements
-     */
+    // Pass events to be handled by the menuManager
     public void actionPerformed(ActionEvent e) {
         menuManager.update();
     //     if (e.getSource() == obstacleTimer) {
@@ -72,22 +70,8 @@ public class Main extends GraphicsProgram {
     }
 	
 	public void keyPressed(KeyEvent e) {
-		// This movement logic used this StackOverflow question
-		// https://stackoverflow.com/q/10907116
         menuManager.keyPressed(e);
 	}
-
-	/**
-	 * Processes when the user releases keys on the keyboard while the graphics program is in focus.
-	 * If the user un-focuses the window and releases a key, this function will not detect the key being released.
-	 */
-	public void keyReleased(KeyEvent e) {
-		// System.out.println(e);
-	}
-
-	/*
-	 * Passes a mouse click event to the menu manager to be handled
-	 */
 	@Override
 	public void mousePressed(MouseEvent e) {
 		menuManager.mousePressed(e);

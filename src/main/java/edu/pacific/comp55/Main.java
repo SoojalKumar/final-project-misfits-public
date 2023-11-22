@@ -77,6 +77,10 @@ public class Main extends GraphicsProgram {
 		menuManager.mousePressed(e);
 	}
 
+    public void mouseDragged(MouseEvent e) {
+        menuManager.mouseDragged(e);
+    }
+
     public static void main(String[] args) {
         new Main().start();
     }

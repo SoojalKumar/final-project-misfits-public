@@ -99,6 +99,7 @@ public abstract class MenuClass {
 
     // Placeholder events to be overridden
     public void mousePressed(MouseEvent e) { };
+    public void mouseDragged(MouseEvent e) { };
     public void keyPressed(KeyEvent e) { };
     public void update() { };
 }

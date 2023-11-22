@@ -9,10 +9,9 @@ import java.awt.event.MouseEvent;
 
 public class StartMenu extends MenuClass {
 
+    // Constants
     public static final String TITLE = "Zero-G Survival";
     private static final Font TITLE_FONT = new Font("Helvetica", Font.ITALIC, 50);
-
-    // Button constants
     private static final Font BUTTON_FONT = new Font("Verdana", Font.PLAIN, 32);
     private static final double BUTTON_WIDTH = 450;
     private static final double BUTTON_HEIGHT = 75;
@@ -60,16 +59,4 @@ public class StartMenu extends MenuClass {
             this.program.menuManager.loadGame();
         }
 	}
-
-    @Override
-    public void keyPressed(KeyEvent e) {
-        // TODO Auto-generated method stub
-        // throw new UnsupportedOperationException("Unimplemented method 'keyPressed'");
-    }
-
-    @Override
-    public void update() {
-        // TODO Auto-generated method stub
-        // throw new UnsupportedOperationException("Unimplemented method 'update'");
-    }
 }

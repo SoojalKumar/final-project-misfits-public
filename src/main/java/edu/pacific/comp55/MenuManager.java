@@ -38,6 +38,10 @@ public class MenuManager {
         currentMenu.mousePressed(e);
     }
 
+    public void mouseDragged(MouseEvent e) {
+        currentMenu.mouseDragged(e);
+    }
+
     public void keyPressed(KeyEvent e) {
         currentMenu.keyPressed(e);
     }

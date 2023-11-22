@@ -14,6 +14,7 @@ public class GameplayMenu extends MenuClass {
     private PlayerSprite player;
     private ShipSprite ship;
     private GLine centerLine;
+    private boolean isShipMoving = false;
 
     private GRect a;
     public GameplayMenu(Main program) {
@@ -56,8 +57,27 @@ public class GameplayMenu extends MenuClass {
         grid.setPlayerPosition();
     }
 
+    /*
+     * Set ship target on mouse click
+     */
     @Override
     public void mousePressed(MouseEvent e) {
+        // Enable ship movement on first mouse down of the menu
+        isShipMoving = true;
+        GPoint location = new GPoint(e.getX(), e.getY());
+		ship.setTargetLocation(location);
+    }
+
+
+    /*
+     * Constantly update target location to be the cursor's position when it is
+     * being dragged left-clicked
+     */
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        if (!isShipMoving) {
+            return;
+        }
         GPoint location = new GPoint(e.getX(), e.getY());
 		ship.setTargetLocation(location);
     }

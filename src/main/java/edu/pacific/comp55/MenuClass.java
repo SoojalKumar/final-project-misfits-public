@@ -68,25 +68,6 @@ public abstract class MenuClass {
         program.remove(object);
     }
 
-
-    /**
-     * Require classes that inherit this class to implement mouse handling
-     * @param e
-     */
-    public abstract void mousePressed(MouseEvent e);
-
-    /**
-     * Require classes that inherit this class to implement key handling
-     * @param e
-     */
-    public abstract void keyPressed(KeyEvent e);
-
-    /**
-     * Require classes that inherit this class to implement update handling
-     * @param e
-     */
-    public abstract void update();
-
     public GObject getUIElementAt(GPoint location) {
         GObject clickedOn = null;
         
@@ -116,4 +97,8 @@ public abstract class MenuClass {
         return getUIElementAt(new GPoint(x, y));
     }
 
+    // Placeholder events to be overridden
+    public void mousePressed(MouseEvent e) { };
+    public void keyPressed(KeyEvent e) { };
+    public void update() { };
 }

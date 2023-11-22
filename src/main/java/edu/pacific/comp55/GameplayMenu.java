@@ -1,16 +1,21 @@
 package edu.pacific.comp55;
+import java.awt.Color;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
 import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
+import acm.graphics.GRect;
+import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
     private ShipGrid grid;
     private PlayerSprite player;
     private ShipSprite ship;
+    private GLine centerLine;
 
+    private GRect a;
     public GameplayMenu(Main program) {
         super(program);
 
@@ -18,12 +23,18 @@ public class GameplayMenu extends MenuClass {
         player = new PlayerSprite(program, grid);
         player.setLocation(250, 350);
 
-        ship = new ShipSprite(program, 2.0d);
+        ship = new ShipSprite(program, 5.0d);
         ship.setSize(50, 50);
         ship.setLocation(Main.PROGRAM_WIDTH * 3/4, Main.CENTER_Y);
 
         grid = new ShipGrid(program, player);
         player.setGrid(grid);
+
+        this.centerLine = new GLine(Main.CENTER_X, 0, Main.CENTER_X, Main.PROGRAM_HEIGHT);
+
+        // Debugging for ShipSprite hitbox
+        a = new GRect(0, 0);
+        a.setColor(Color.RED);
 
         pushElements();
     }
@@ -31,8 +42,8 @@ public class GameplayMenu extends MenuClass {
     private void pushElements() {
         push(player);
         push(ship);
-        GLine centerLine = new GLine(Main.CENTER_X, 0, Main.CENTER_X, Main.PROGRAM_HEIGHT);
         push(centerLine);
+        push(a);
     }
 
     // Override the load function to additionally draw the grid image
@@ -80,7 +91,30 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void update() {
         player.animate();
+        a.setBounds(ship.getIntendedBounds());
+
+        // Stop ship movement if about to cross center line
+        if (ship.getIntendedBounds().intersects(centerLine.getBounds())) {
+            return;
+        }
+
         ship.updateLocation();
+    }
+
+    private boolean isColliding() {
+        GRectangle shipBounds = ship.getBounds();
+        for (GObject gObject : super.UIElements) {
+            GRectangle objBounds = gObject.getBounds();
+
+            // Exclude checking for collisions with itself
+            if (gObject == ship) {
+                continue;
+            }
+            if (shipBounds.intersects(objBounds)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

@@ -1,6 +1,7 @@
 package edu.pacific.comp55;
-import acm.graphics.GImage;
 import acm.graphics.GPoint;
+import acm.graphics.GRectangle;
+
 import java.lang.Math;
 
 public class ShipSprite extends CenteredImageClass {
@@ -8,11 +9,9 @@ public class ShipSprite extends CenteredImageClass {
 	private static final String IMAGE_STRING = "images/SpaceShip/Main Ship - Base - Full health.png";
 	private Main program;
     private double movementSpeed;
-    private GPoint currentLocation;
 	private GPoint targetLocation;
 
 	private boolean initialUpdate = true;
-	private GImage image;
 
     public ShipSprite(Main program, double movementSpeed) {
         super(IMAGE_STRING);
@@ -20,25 +19,18 @@ public class ShipSprite extends CenteredImageClass {
         this.movementSpeed = movementSpeed;
     }
 
-	/**
-	 * Runs once the first time updateLocation is called.
-	 */
-	private void setInitialTarget() {
-		// Set the ship's target location to it's initial position
-		GPoint target = this.getLocation();
-		setTargetLocation(target);
-	}
-
-    public void updateLocation() {
+	public GPoint getIntendedNextLocation() {
+        GPoint currentLocation = this.getLocation();
 
 		// Used to initialize the starting target location as the sprite's
 		// current location
 		if (initialUpdate) {
-			setInitialTarget();
+			GPoint target = this.getLocation();
+			setTargetLocation(target);
 			initialUpdate = false;
+			return currentLocation;
 		}
 
-        currentLocation = this.getLocation();
 
 		// Use trigonometry to move ship in a straight line at
 		// a constant speed towards the target location
@@ -52,14 +44,33 @@ public class ShipSprite extends CenteredImageClass {
 
 		// Do not change position if close enough to the target point
 		if (Math.sqrt(diffX * diffX + diffY * diffY) < (movementSpeed + 1)) {
-			return;
+			return currentLocation;
 		}
 
         double angle = Math.atan2(diffY, diffX);
 		double moveX = Math.cos(angle) * this.movementSpeed;
 		double moveY = Math.sin(angle) * this.movementSpeed;
 
-		this.setLocation(currentX + moveX, currentY + moveY);
+		return new GPoint(currentX + moveX, currentY + moveY);
+	}
+
+	public GRectangle getIntendedBounds() {
+		double width = this.getWidth();
+		double height = this.getHeight();
+		GPoint next = this.getIntendedNextLocation();
+		double nextX = next.getX();
+		double nextY = next.getY();
+
+		GRectangle bounds = new GRectangle(width, height);
+
+		// Center bounds
+		bounds.setLocation(nextX - width/2, nextY - height/2);
+
+		return bounds;
+	}
+
+    public void updateLocation() {
+		this.setLocation(getIntendedNextLocation());
     }
 
 	public void setTargetLocation(GPoint location) {

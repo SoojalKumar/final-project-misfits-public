@@ -1,5 +1,6 @@
 package edu.pacific.comp55;
 import java.awt.event.MouseEvent;
+import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
@@ -73,6 +74,18 @@ public abstract class MenuClass {
      * @param e
      */
     public abstract void mousePressed(MouseEvent e);
+
+    /**
+     * Require classes that inherit this class to implement key handling
+     * @param e
+     */
+    public abstract void keyPressed(KeyEvent e);
+
+    /**
+     * Require classes that inherit this class to implement update handling
+     * @param e
+     */
+    public abstract void update();
 
     public GObject getUIElementAt(GPoint location) {
         GObject clickedOn = null;

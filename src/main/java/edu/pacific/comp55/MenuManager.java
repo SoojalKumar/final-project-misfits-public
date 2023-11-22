@@ -1,4 +1,5 @@
 package edu.pacific.comp55;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
 public class MenuManager {
@@ -24,15 +25,24 @@ public class MenuManager {
     public void loadTitle() {
         currentMenu.unload();
         startMenu.load();
+        currentMenu = startMenu;
     }
 
     public void loadGame() {
         currentMenu.unload();
         gameplayMenu.load();
-        program.beginGame();
+        currentMenu = gameplayMenu;
     }
 
     public void mousePressed(MouseEvent e) {
         currentMenu.mousePressed(e);
+    }
+
+    public void keyPressed(KeyEvent e) {
+        currentMenu.keyPressed(e);
+    }
+    
+    public void update() {
+        currentMenu.update();
     }
 }

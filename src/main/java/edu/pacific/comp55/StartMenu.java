@@ -4,6 +4,7 @@ import acm.graphics.GObject;
 import edu.pacific.comp55.starter.GButton;
 
 import java.awt.Font;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
 public class StartMenu extends MenuClass {
@@ -50,6 +51,7 @@ public class StartMenu extends MenuClass {
         this.push(title);
     }
 
+    @Override
 	public void mousePressed(MouseEvent e) {
         GObject clickedOn = getUIElementAt(e);
         
@@ -58,4 +60,16 @@ public class StartMenu extends MenuClass {
             this.program.menuManager.loadGame();
         }
 	}
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        // TODO Auto-generated method stub
+        // throw new UnsupportedOperationException("Unimplemented method 'keyPressed'");
+    }
+
+    @Override
+    public void update() {
+        // TODO Auto-generated method stub
+        // throw new UnsupportedOperationException("Unimplemented method 'update'");
+    }
 }

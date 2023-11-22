@@ -19,11 +19,13 @@ public class PlayerSprite extends GImage {
 	private int animation = 0;
 	private float movementAmount; // Movement amount in pixels
 	private GPoint gridLocation;
+	private ShipGrid grid;
 
     public PlayerSprite(Main program, ShipGrid grid) {
         super(SPRITE_SHEET);
 		this.program = program;
         this.movementAmount = ShipGrid.GRID_SIZE;
+		this.grid = grid;
 
 		try {
 			this.spriteSheet = ImageIO.read(new File(SPRITE_SHEET));
@@ -60,8 +62,7 @@ public class PlayerSprite extends GImage {
 		return image;
 	}
 
-	private GPoint getGridLocation() {
-		ShipGrid grid = program.grid;
+	public GPoint getGridLocation() {
 		double x = this.getX();
 		double y = this.getY();
 
@@ -70,6 +71,10 @@ public class PlayerSprite extends GImage {
 			Math.floor((y + grid.getY() + this.getHeight()/2) / ShipGrid.GRID_SIZE)
 		);
 		return gridLocation;
+	}
+
+	public void setGrid(ShipGrid grid) {
+		this.grid = grid;
 	}
 
 	// Movement functions
@@ -87,7 +92,6 @@ public class PlayerSprite extends GImage {
 	}
 	public void moveDir(Direction dir) {
 		GPoint loc = getGridLocation();
-		ShipGrid grid = program.grid;
 		switch (dir) {
 			case LEFT:
 				if (!grid.getLeftWall(loc)) {

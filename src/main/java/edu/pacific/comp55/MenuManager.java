@@ -4,16 +4,11 @@ import java.awt.event.MouseEvent;
 
 public class MenuManager {
 
-    private Main program;
     private MenuClass currentMenu;
     private StartMenu startMenu;
     private GameplayMenu gameplayMenu;
 
     MenuManager(Main program) {
-        // Keep a reference to the graphics program so that we can add/remove
-        // elements.
-        this.program = program;
-
         // Initialize menus
         startMenu = new StartMenu(program);
         gameplayMenu = new GameplayMenu(program);

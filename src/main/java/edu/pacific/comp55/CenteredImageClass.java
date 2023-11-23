@@ -23,6 +23,19 @@ public class CenteredImageClass extends GCompound {
         setCenteredImage(image);
     }
 
+    public CenteredImageClass(GImage image, double x, double y) {
+        super();
+        setCenteredImage(image);
+        this.setLocation(x, y);
+    }
+
+    public CenteredImageClass(String imageName, double x, double y) {
+        super();
+        GImage image = new GImage(imageName);
+        setCenteredImage(image);
+        this.setLocation(x, y);
+    }
+
     public void setCenteredImage(GImage newImage) {
         if (this.image != null) {
             remove(this.image);

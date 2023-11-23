@@ -51,21 +51,30 @@ public abstract class MenuClass {
     }
 
     /**
+     * Instantly push and load singular object into menu
+     * @param object
+     */
+    public void add(GObject object) {
+        push(object);
+        program.add(object);
+    }
+
+    /**
+     * Instantly pop and remove singular object in menu
+     * @param object
+     */
+    public void remove(GObject object) {
+        pop(object);
+        program.remove(object);
+    }
+
+    /**
      * Remove a GObject to the menu's array of UI elements
      * Remember to remove objects beforehand with remove() if needed
      * @param object
      */
     public void pop(GObject object) {
         UIElements.remove(object);
-    }
-
-    /**
-     * Remove a GObject from the screen
-     * Does not remove object from internal list. Use pop() instead
-     * @param object
-     */
-    public void remove(GObject object) {
-        program.remove(object);
     }
 
     public GObject getUIElementAt(GPoint location) {

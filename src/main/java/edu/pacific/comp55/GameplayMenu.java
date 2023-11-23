@@ -2,6 +2,7 @@ package edu.pacific.comp55;
 import java.awt.Color;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 
 import acm.graphics.GLine;
 import acm.graphics.GObject;
@@ -10,11 +11,14 @@ import acm.graphics.GRect;
 import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
+
     private ShipGrid grid;
     private PlayerSprite player;
     private ShipSprite ship;
     private GLine centerLine;
-    private boolean isShipMoving = false;
+    private boolean isShipAllowedMoving = false;
+    private ArrayList<Obstacle> obstacles;
+    private int obstacleCounter = 100;
 
     private GRect a;
     public GameplayMenu(Main program) {
@@ -32,6 +36,8 @@ public class GameplayMenu extends MenuClass {
         player.setGrid(grid);
 
         this.centerLine = new GLine(Main.CENTER_X, 0, Main.CENTER_X, Main.PROGRAM_HEIGHT);
+
+        obstacles = new ArrayList<Obstacle>();
 
         // Debugging for ShipSprite hitbox
         a = new GRect(0, 0);
@@ -63,7 +69,7 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void mousePressed(MouseEvent e) {
         // Enable ship movement on first mouse down of the menu
-        isShipMoving = true;
+        isShipAllowedMoving = true;
         GPoint location = new GPoint(e.getX(), e.getY());
 		ship.setTargetLocation(location);
     }
@@ -75,7 +81,7 @@ public class GameplayMenu extends MenuClass {
      */
     @Override
     public void mouseDragged(MouseEvent e) {
-        if (!isShipMoving) {
+        if (!isShipAllowedMoving) {
             return;
         }
         GPoint location = new GPoint(e.getX(), e.getY());
@@ -118,7 +124,32 @@ public class GameplayMenu extends MenuClass {
             return;
         }
 
+        // Create a new obstacle only if the number of existing obstacles is below a certain threshold
+        if (obstacles.size() < 5 && obstacleCounter > 100) { // Example: maximum of 5 obstacles
+            Obstacle newObstacle = new Obstacle(this, ship, 1.0d); // Adjust speed as needed
+            obstacles.add(newObstacle);
+            obstacleCounter = 0;
+        }
+
+        // Patch solution for not being able to remove objects while iterating
+        // through the same array
+        ArrayList<Obstacle> toBeRemoved = new ArrayList<Obstacle>();
+
+        for (Obstacle obstacle : obstacles) {
+            obstacle.update();
+            if (obstacle.isCollidingShip()) {
+                this.remove(obstacle);
+                toBeRemoved.add(obstacle);
+            }
+        }
+        for (Obstacle obstacle : toBeRemoved) {
+            obstacles.remove(obstacle);
+        }
+
         ship.updateLocation();
+
+        System.out.println(obstacleCounter);
+        obstacleCounter++;
     }
 
     private boolean isColliding() {

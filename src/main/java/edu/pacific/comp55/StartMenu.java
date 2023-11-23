@@ -4,7 +4,6 @@ import acm.graphics.GObject;
 import edu.pacific.comp55.starter.GButton;
 
 import java.awt.Font;
-import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
 public class StartMenu extends MenuClass {

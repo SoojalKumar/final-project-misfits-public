@@ -25,7 +25,7 @@ public class PlayerSprite extends CenteredImageClass {
     public PlayerSprite(Main program, ShipGrid grid) {
         super(SPRITE_SHEET);
 		this.program = program;
-        this.movementAmount = ShipGrid.GRID_SIZE;
+        this.movementAmount = ShipGrid.SQUARE_SIZE;
 		this.grid = grid;
 
 		try {

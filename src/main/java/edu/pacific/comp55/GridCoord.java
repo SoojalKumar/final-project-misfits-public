@@ -20,8 +20,8 @@ public class GridCoord extends GPoint {
     }
 
     public GridCoord(double x, double y) {
-        this.x = x;
-        this.y = y;
+        setX(x);
+        setY(y);
     }
 
     public GridCoord(GPoint p) {
@@ -41,7 +41,21 @@ public class GridCoord extends GPoint {
     }
 
     public void setLocation(double x, double y) {
+        setX(x);
+        setY(y);
+    }
+
+    private void setX(double x) {
+        if (x > ShipGrid.X_SQUARES || x < 0) {
+            System.out.println("GRID X COORDINATE OUTSIDE GRID!");
+        }
         this.x = x;
+    }
+
+    private void setY(double y) {
+        if (y > ShipGrid.Y_SQUARES || y < 0) {
+            System.out.println("GRID Y COORDINATE OUTSIDE GRID!");
+        }
         this.y = y;
     }
 
@@ -66,6 +80,7 @@ public class GridCoord extends GPoint {
     // return "GPoint(" + GObject.dts(this.x) + ", " + GObject.dts(this.y) + ")";
     // }
 
+    @Deprecated
     public int hashCode() {
         return (new Float((float) this.x)).hashCode() ^ 37 * (new Float((float) this.y)).hashCode();
     }

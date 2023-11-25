@@ -8,7 +8,9 @@ public class ShipGrid {
     // Constants
 	public static final String GRID_IMAGE = "images/Player/ship_layout.png";
 	public static final GPoint PLAYER_START = new GPoint(4, 6);
-	public static final int GRID_SIZE = 64;
+	public static final int SQUARE_SIZE = 64;
+	public static final int X_SQUARES = 7;
+	public static final int Y_SQUARES = 10;
 
     // Define playable space with walls
     // Defining constants with help from StackOverflow
@@ -111,11 +113,11 @@ public class ShipGrid {
         // Calculate pixel offset based on current location of image
         // The grid image will likely not be at (0, 0) pixels of the window
         centerImage();
-        double offsetX = GRID_SIZE - img.getX();
-        double offsetY = GRID_SIZE - img.getY();
+        double offsetX = SQUARE_SIZE - img.getX();
+        double offsetY = SQUARE_SIZE - img.getY();
 
         // Convert the coordinate location into pixels and apply pixel offset
-        GPoint pixelCoords = new GPoint(x * GRID_SIZE - offsetX, y * GRID_SIZE - offsetY);
+        GPoint pixelCoords = new GPoint(x * SQUARE_SIZE - offsetX, y * SQUARE_SIZE - offsetY);
 
         // Move pixels to be centered on the grid square
         pixelCoords = squareOffset(pixelCoords);
@@ -146,8 +148,8 @@ public class ShipGrid {
 		double y = pixelLocation.getY();
 
 		GridCoord gridLocation = new GridCoord(
-			Math.floor(x / ShipGrid.GRID_SIZE), 
-			Math.floor(y / ShipGrid.GRID_SIZE)
+			Math.floor(x / ShipGrid.SQUARE_SIZE), 
+			Math.floor(y / ShipGrid.SQUARE_SIZE)
 		);
 		return gridLocation;
     }
@@ -244,7 +246,7 @@ public class ShipGrid {
      * @return GPoint
      */
     private GPoint squareOffset(GPoint pixelPoint) {
-        pixelPoint.translate(GRID_SIZE / 2, GRID_SIZE / 2);
+        pixelPoint.translate(SQUARE_SIZE / 2, SQUARE_SIZE / 2);
         return pixelPoint;
     }
 

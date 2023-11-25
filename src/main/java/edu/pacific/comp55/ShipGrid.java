@@ -127,7 +127,7 @@ public class ShipGrid {
      * Returns the grid location of the player
 	 * @return GridCoords
 	 */
-	public GPoint getPlayerGridLocation() {
+	public GridCoord getPlayerGridLocation() {
         GPoint playerPixelLocation = player.getLocation();
         return convertPixelToGrid(playerPixelLocation);
 	}
@@ -141,11 +141,11 @@ public class ShipGrid {
      * @param pixelLocation
      * @return
      */
-    public GPoint convertPixelToGrid(GPoint pixelLocation) {
+    public GridCoord convertPixelToGrid(GPoint pixelLocation) {
 		double x = pixelLocation.getX();
 		double y = pixelLocation.getY();
 
-		GPoint gridLocation = new GPoint(
+		GridCoord gridLocation = new GridCoord(
 			Math.floor(x / ShipGrid.GRID_SIZE), 
 			Math.floor(y / ShipGrid.GRID_SIZE)
 		);
@@ -153,15 +153,14 @@ public class ShipGrid {
     }
 
     /**
-     * Given a GPoint representing an object's location and an intended movement
-     * direction, returns a boolean representing if a movement could occur
-     * without bumping into a wall of the ship grid
-     * @param pixelLocation
+     * Given a GridCoordinate representing an object's grid location and an intended
+     * movement direction, returns a boolean representing if a movement could
+     * occur without bumping into a wall of the ship grid
+     * @param gridLocation
      * @param dir
      * @return
      */
-    public boolean canObjectMove(GPoint pixelLocation, Direction dir) {
-        GPoint gridLocation = getPlayerGridLocation();
+    public boolean canObjectMove(GridCoord gridLocation, Direction dir) {
         switch (dir) {
             case DOWN:
                 return !getDownWall(gridLocation);
@@ -174,6 +173,19 @@ public class ShipGrid {
             default:
                 return false;
         }
+    }
+
+    /**
+     * Given a GPoint representing an object's pixel location and an intended
+     * movement direction, returns a boolean representing if a movement could
+     * occur without bumping into a wall of the ship grid
+     * @param pixelLocation
+     * @param dir
+     * @return
+     */
+    public boolean canObjectMove(GPoint pixelLocation, Direction dir) {
+        GridCoord gridLocation = getPlayerGridLocation();
+        return canObjectMove(gridLocation, dir);
     }
 
     /**

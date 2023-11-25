@@ -123,6 +123,59 @@ public class ShipGrid {
         player.setLocation(pixelCoords);
     }
 
+	/**
+     * Returns the grid location of the player
+	 * @return GridCoords
+	 */
+	public GPoint getPlayerGridLocation() {
+        GPoint playerPixelLocation = player.getLocation();
+        return convertPixelToGrid(playerPixelLocation);
+	}
+
+    /**
+     * Given a GPoint representing a pixel location, returns a GPoint describing
+     * the location within the ship grid
+     * 
+     * One-indexed
+     * (1, 1) is the top left most space within the grid
+     * @param pixelLocation
+     * @return
+     */
+    public GPoint convertPixelToGrid(GPoint pixelLocation) {
+		double x = pixelLocation.getX();
+		double y = pixelLocation.getY();
+
+		GPoint gridLocation = new GPoint(
+			Math.floor(x / ShipGrid.GRID_SIZE), 
+			Math.floor(y / ShipGrid.GRID_SIZE)
+		);
+		return gridLocation;
+    }
+
+    /**
+     * Given a GPoint representing an object's location and an intended movement
+     * direction, returns a boolean representing if a movement could occur
+     * without bumping into a wall of the ship grid
+     * @param pixelLocation
+     * @param dir
+     * @return
+     */
+    public boolean canObjectMove(GPoint pixelLocation, Direction dir) {
+        GPoint gridLocation = getPlayerGridLocation();
+        switch (dir) {
+            case DOWN:
+                return !getDownWall(gridLocation);
+            case LEFT:
+                return !getLeftWall(gridLocation);
+            case RIGHT:
+                return !getRightWall(gridLocation);
+            case UP:
+                return !getUpWall(gridLocation);
+            default:
+                return false;
+        }
+    }
+
     /**
      * Given a location in the form of a GPoint and a boolean that represents if
      * an object wants to move left or not move left (right), returns a boolean

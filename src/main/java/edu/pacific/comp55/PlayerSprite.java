@@ -63,17 +63,6 @@ public class PlayerSprite extends CenteredImageClass {
 		return image;
 	}
 
-	public GPoint getGridLocation() {
-		double x = this.getX();
-		double y = this.getY();
-
-		GPoint gridLocation = new GPoint(
-			Math.floor(x / ShipGrid.GRID_SIZE), 
-			Math.floor(y / ShipGrid.GRID_SIZE)
-		);
-		return gridLocation;
-	}
-
 	public void setGrid(ShipGrid grid) {
 		this.grid = grid;
 	}
@@ -92,28 +81,21 @@ public class PlayerSprite extends CenteredImageClass {
 		moveDir(Direction.UP);
 	}
 	public void moveDir(Direction dir) {
-		GPoint loc = getGridLocation();
-		switch (dir) {
-			case LEFT:
-				if (!grid.getLeftWall(loc)) {
+		if (grid.canObjectMove(this.getLocation(), dir)) {
+			switch (dir) {
+				case LEFT:
 					this.move(-movementAmount, 0);
-				}
-				break;
-			case DOWN:
-				if (!grid.getDownWall(this.getGridLocation())) {
+					break;
+				case DOWN:
 					this.move(0, movementAmount);
-				}
-				break;
-			case UP:
-				if (!grid.getUpWall(loc)) {
+					break;
+				case UP:
 					this.move(0, -movementAmount);
-				}
-				break;
-			case RIGHT:
-				if (!grid.getRightWall(loc)) {
+					break;
+				case RIGHT:
 					this.move(movementAmount, 0);
-				}
-				break;
+					break;
+			}
 		}
 	}
 }

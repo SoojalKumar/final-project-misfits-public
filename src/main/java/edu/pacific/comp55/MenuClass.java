@@ -2,6 +2,9 @@ package edu.pacific.comp55;
 import java.awt.event.MouseEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
+
+import com.sun.glass.ui.Menu;
+
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 
@@ -57,6 +60,17 @@ public abstract class MenuClass {
     public void add(GObject object) {
         push(object);
         program.add(object);
+
+        // If the currently loaded menu is not this, ensure that newly added
+        // objects are sent backwards enough layers to be below the currently
+        // loaded menu
+        MenuClass curr = program.menuManager.currentMenu;
+        if (curr != this) {
+            int layers = curr.getElementCount();
+            for (int i = 0; i < layers; i++) {
+                object.sendBackward();
+            }
+        }
     }
 
     /**
@@ -106,9 +120,14 @@ public abstract class MenuClass {
         return getUIElementAt(new GPoint(x, y));
     }
 
+    public int getElementCount() {
+        return UIElements.size();
+    }
+
     // Placeholder events to be overridden
     public void mousePressed(MouseEvent e) { };
     public void mouseDragged(MouseEvent e) { };
+    public void mouseReleased(MouseEvent e) { };
     public void keyPressed(KeyEvent e) { };
     public void update() { };
 }

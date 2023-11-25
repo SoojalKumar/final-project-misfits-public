@@ -51,16 +51,24 @@ public class Main extends GraphicsProgram {
         menuManager.update();
     }
 	
+    @Override
 	public void keyPressed(KeyEvent e) {
         menuManager.keyPressed(e);
 	}
-	@Override
+
+    @Override
 	public void mousePressed(MouseEvent e) {
 		menuManager.mousePressed(e);
 	}
 
+    @Override
     public void mouseDragged(MouseEvent e) {
         menuManager.mouseDragged(e);
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        menuManager.mouseReleased(e);
     }
 
     public static void main(String[] args) {

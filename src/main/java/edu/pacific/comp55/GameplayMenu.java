@@ -148,7 +148,7 @@ public class GameplayMenu extends MenuClass {
 
         ship.updateLocation();
 
-        System.out.println(obstacleCounter);
+        // System.out.println(obstacleCounter);
         obstacleCounter++;
     }
 

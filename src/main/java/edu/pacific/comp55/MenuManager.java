@@ -4,14 +4,19 @@ import java.awt.event.MouseEvent;
 
 public class MenuManager {
 
-    private MenuClass currentMenu;
+    public MenuClass currentMenu;
+    private MenuClass previousMenu;
     private StartMenu startMenu;
     private GameplayMenu gameplayMenu;
+    private ReactorMinigame reactorMini;
 
     MenuManager(Main program) {
         // Initialize menus
         startMenu = new StartMenu(program);
         gameplayMenu = new GameplayMenu(program);
+
+        // Initialize minigames
+        reactorMini = new ReactorMinigame(program);
 
         startMenu.load();
         currentMenu = startMenu;
@@ -29,6 +34,17 @@ public class MenuManager {
         currentMenu = gameplayMenu;
     }
 
+    public void loadReactor() {
+        previousMenu = currentMenu;
+        reactorMini.load();
+        currentMenu = reactorMini;
+    }
+
+    public void unloadReactor() {
+        reactorMini.unload();
+        currentMenu = previousMenu;
+    }
+
     public void mousePressed(MouseEvent e) {
         currentMenu.mousePressed(e);
     }
@@ -37,11 +53,20 @@ public class MenuManager {
         currentMenu.mouseDragged(e);
     }
 
+    public void mouseReleased(MouseEvent e) {
+        currentMenu.mouseReleased(e);
+    }
+
     public void keyPressed(KeyEvent e) {
         currentMenu.keyPressed(e);
     }
     
     public void update() {
         currentMenu.update();
+        
+        // Continue updating the game if the current menu is a Minigame
+        if (currentMenu instanceof MinigameClass) {
+            gameplayMenu.update();
+        }
     }
 }

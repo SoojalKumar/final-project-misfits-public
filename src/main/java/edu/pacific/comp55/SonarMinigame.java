@@ -54,8 +54,6 @@ public class SonarMinigame extends GraphicsProgram {
 	@Override
 	public void mouseReleased(MouseEvent e) {
 		mousePressed = false;
-		player.stopSound("sounds", "r2d2.mp3");
-		player.playSound("sounds", "r2d2.mp3");
 	}
 	
 	@Override
@@ -92,6 +90,8 @@ public class SonarMinigame extends GraphicsProgram {
 	public void rotation() { 
 		// rotates the dial and plays a sound
 		System.out.println(currentVal); 
+		player.stopSound("sounds", "SonarLockClick.wav");
+		player.playSound("sounds", "SonarLockClick.wav");
 		dial.rotate(ROTATION_SPEED);
 	}
 	

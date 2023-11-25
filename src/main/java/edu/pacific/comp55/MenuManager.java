@@ -45,6 +45,14 @@ public class MenuManager {
         currentMenu = previousMenu;
     }
 
+    public void toggleReactor() {
+        if (currentMenu == reactorMini) {
+            unloadReactor();
+        } else {
+            loadReactor();
+        }
+    }
+
     public void mousePressed(MouseEvent e) {
         currentMenu.mousePressed(e);
     }
@@ -59,11 +67,17 @@ public class MenuManager {
 
     public void keyPressed(KeyEvent e) {
         currentMenu.keyPressed(e);
+
+        switch (e.getKeyCode()) {
+            case KeyEvent.VK_E:
+                currentMenu.interact();
+                break;
+        }
     }
-    
+
     public void update() {
         currentMenu.update();
-        
+
         // Continue updating the game if the current menu is a Minigame
         if (currentMenu instanceof MinigameClass) {
             gameplayMenu.update();

@@ -1,16 +1,18 @@
 package edu.pacific.comp55;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import acm.graphics.GImage;
 import acm.graphics.GPoint;
 
 public class ShipGrid {
     // Constants
-	public static final String GRID_IMAGE = "images/Player/ship_layout.png";
-	public static final GPoint PLAYER_START = new GPoint(4, 6);
-	public static final int SQUARE_SIZE = 64;
-	public static final int X_SQUARES = 7;
-	public static final int Y_SQUARES = 10;
+    public static final String GRID_IMAGE = "images/Player/ship_layout.png";
+    public static final GPoint PLAYER_START = new GPoint(4, 6);
+    public static final int SQUARE_SIZE = 64;
+    public static final int X_SQUARES = 7;
+    public static final int Y_SQUARES = 10;
 
     // Define playable space with walls
     // Defining constants with help from StackOverflow
@@ -87,13 +89,26 @@ public class ShipGrid {
         }
     };
 
+    // Static HashMap initialization found online
+    // https://www.baeldung.com/java-initialize-hashmap
+    public static final HashMap<GridCoord, ShipSystem> SYSTEM_LOCATIONS;
+    static {
+        SYSTEM_LOCATIONS = new HashMap<GridCoord, ShipSystem>();
+        SYSTEM_LOCATIONS.put(new GridCoord(4, 5), ShipSystem.REACTOR);
+        SYSTEM_LOCATIONS.put(new GridCoord(4, 2), ShipSystem.HELM);
+        SYSTEM_LOCATIONS.put(new GridCoord(5, 4), ShipSystem.OXYGEN);
+        SYSTEM_LOCATIONS.put(new GridCoord(6, 9), ShipSystem.ENGINE_R);
+        SYSTEM_LOCATIONS.put(new GridCoord(2, 9), ShipSystem.ENGINE_L);
+        SYSTEM_LOCATIONS.put(new GridCoord(6, 7), ShipSystem.RADAR);
+        SYSTEM_LOCATIONS.put(new GridCoord(2, 7), ShipSystem.AIRLOCK);
+    }
+
     private Main program;
     private GImage img;
     private PlayerSprite player;
 
-    public ShipGrid(Main program, PlayerSprite player) {
+    public ShipGrid(Main program) {
         this.program = program;
-        this.player = player;
         this.img = new GImage(GRID_IMAGE);
     }
 
@@ -125,14 +140,19 @@ public class ShipGrid {
         player.setLocation(pixelCoords);
     }
 
-	/**
+    public void setPlayer(PlayerSprite player) {
+        this.player = player;
+    }
+
+    /**
      * Returns the grid location of the player
-	 * @return GridCoords
-	 */
-	public GridCoord getPlayerGridLocation() {
+     * 
+     * @return GridCoords
+     */
+    public GridCoord getPlayerGridLocation() {
         GPoint playerPixelLocation = player.getLocation();
         return convertPixelToGrid(playerPixelLocation);
-	}
+    }
 
     /**
      * Given a GPoint representing a pixel location, returns a GPoint describing
@@ -140,24 +160,25 @@ public class ShipGrid {
      * 
      * One-indexed
      * (1, 1) is the top left most space within the grid
+     * 
      * @param pixelLocation
      * @return
      */
     public GridCoord convertPixelToGrid(GPoint pixelLocation) {
-		double x = pixelLocation.getX();
-		double y = pixelLocation.getY();
+        double x = pixelLocation.getX();
+        double y = pixelLocation.getY();
 
-		GridCoord gridLocation = new GridCoord(
-			Math.floor(x / ShipGrid.SQUARE_SIZE), 
-			Math.floor(y / ShipGrid.SQUARE_SIZE)
-		);
-		return gridLocation;
+        GridCoord gridLocation = new GridCoord(
+                Math.floor(x / ShipGrid.SQUARE_SIZE),
+                Math.floor(y / ShipGrid.SQUARE_SIZE));
+        return gridLocation;
     }
 
     /**
      * Given a GridCoordinate representing an object's grid location and an intended
      * movement direction, returns a boolean representing if a movement could
      * occur without bumping into a wall of the ship grid
+     * 
      * @param gridLocation
      * @param dir
      * @return
@@ -181,6 +202,7 @@ public class ShipGrid {
      * Given a GPoint representing an object's pixel location and an intended
      * movement direction, returns a boolean representing if a movement could
      * occur without bumping into a wall of the ship grid
+     * 
      * @param pixelLocation
      * @param dir
      * @return
@@ -219,12 +241,15 @@ public class ShipGrid {
     public boolean getLeftWall(GPoint location) {
         return VERTICAL_WALLS.contains(location);
     }
+
     public boolean getRightWall(GPoint location) {
         return VERTICAL_WALLS.contains(new GPoint(location.getX() + 1, location.getY()));
     }
+
     public boolean getUpWall(GPoint location) {
         return HORIZONTAL_WALLS.contains(location);
     }
+
     public boolean getDownWall(GPoint location) {
         return HORIZONTAL_WALLS.contains(new GPoint(location.getX(), location.getY() + 1));
     }
@@ -258,10 +283,19 @@ public class ShipGrid {
         double leftWidthX = Main.PROGRAM_WIDTH / 2;
         double leftHeightY = Main.PROGRAM_HEIGHT;
 
-        double x = (leftWidthX - img.getWidth())/2;
-        double y = (leftHeightY - img.getHeight())/2;
+        double x = (leftWidthX - img.getWidth()) / 2;
+        double y = (leftHeightY - img.getHeight()) / 2;
 
         img.setLocation(x, y);
+    }
+
+    public ShipSystem getSystemAt(GridCoord coord) {
+        return SYSTEM_LOCATIONS.get(coord);
+    }
+
+    public ShipSystem getSystemAtPlayer() {
+        System.out.println(getSystemAt(getPlayerGridLocation()));
+        return getSystemAt(getPlayerGridLocation());
     }
 
     // Testing function

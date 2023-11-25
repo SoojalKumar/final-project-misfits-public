@@ -22,11 +22,10 @@ public class PlayerSprite extends CenteredImageClass {
 	private GPoint gridLocation;
 	private ShipGrid grid;
 
-    public PlayerSprite(Main program, ShipGrid grid) {
+    public PlayerSprite(Main program) {
         super(SPRITE_SHEET);
 		this.program = program;
         this.movementAmount = ShipGrid.SQUARE_SIZE;
-		this.grid = grid;
 
 		try {
 			this.spriteSheet = ImageIO.read(new File(SPRITE_SHEET));

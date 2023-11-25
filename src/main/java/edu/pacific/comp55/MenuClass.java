@@ -3,8 +3,6 @@ import java.awt.event.MouseEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
-import com.sun.glass.ui.Menu;
-
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 
@@ -15,6 +13,14 @@ public abstract class MenuClass {
 
     protected ArrayList<GObject> UIElements;
     protected Main program;
+
+    // Placeholder events to be overridden
+    public void mousePressed(MouseEvent e) { };
+    public void mouseDragged(MouseEvent e) { };
+    public void mouseReleased(MouseEvent e) { };
+    public void keyPressed(KeyEvent e) { };
+    public void update() { };
+    public void interact() { };
 
     /**
      * Reference to graphics program required for adding and removing GObjects
@@ -28,20 +34,17 @@ public abstract class MenuClass {
 
     public void load() {
         for (GObject element : UIElements) {
+            // Add elements to the program if not added already
             program.add(element);
+            element.setVisible(true);
         }
     }
 
     public void unload() {
         for (GObject element : UIElements) {
-            program.remove(element);
+            // Simply hide elements to allow toggling them on again
+            element.setVisible(false);
         }
-        // We use removeAll. Removing elements individually in a for loop will
-        // cause an java.util.ConcurrentModificationException error. This is
-        // because the for loop is already looking at the array, hence we cannot
-        // remove elements from it. Luckily removeAll() is a function for
-        // ArrayLists.
-        UIElements.removeAll(UIElements);
     }
 
     /**
@@ -123,11 +126,4 @@ public abstract class MenuClass {
     public int getElementCount() {
         return UIElements.size();
     }
-
-    // Placeholder events to be overridden
-    public void mousePressed(MouseEvent e) { };
-    public void mouseDragged(MouseEvent e) { };
-    public void mouseReleased(MouseEvent e) { };
-    public void keyPressed(KeyEvent e) { };
-    public void update() { };
 }

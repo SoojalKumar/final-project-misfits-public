@@ -4,6 +4,9 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
+import org.checkerframework.checker.units.qual.s;
+import org.checkerframework.framework.qual.Unused;
+
 import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
@@ -20,28 +23,28 @@ public class GameplayMenu extends MenuClass {
     private ArrayList<Obstacle> obstacles;
     private int obstacleCounter = 100;
 
-    private GRect a;
+    private GRect shipSpriteCollision;
     public GameplayMenu(Main program) {
         super(program);
 
         // Initialize elements
-        player = new PlayerSprite(program, grid);
-        player.setLocation(250, 350);
-
+        player = new PlayerSprite(program);
         ship = new ShipSprite(program, 5.0d);
+        grid = new ShipGrid(program);
+
+        player.setLocation(250, 350);
         ship.setSize(50, 50);
         ship.setLocation(Main.PROGRAM_WIDTH * 3/4, Main.CENTER_Y);
-
-        grid = new ShipGrid(program, player);
         player.setGrid(grid);
+        grid.setPlayer(player);
 
         this.centerLine = new GLine(Main.CENTER_X, 0, Main.CENTER_X, Main.PROGRAM_HEIGHT);
 
         obstacles = new ArrayList<Obstacle>();
 
         // Debugging for ShipSprite hitbox
-        a = new GRect(0, 0);
-        a.setColor(Color.RED);
+        shipSpriteCollision = new GRect(0, 0);
+        shipSpriteCollision.setColor(Color.RED);
 
         pushElements();
     }
@@ -50,7 +53,7 @@ public class GameplayMenu extends MenuClass {
         push(player);
         push(ship);
         push(centerLine);
-        push(a);
+        push(shipSpriteCollision);
     }
 
     // Override the load function to additionally draw the grid image
@@ -117,7 +120,7 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void update() {
         player.animate();
-        a.setBounds(ship.getIntendedBounds());
+        shipSpriteCollision.setBounds(ship.getIntendedBounds());
 
         // Stop ship movement if about to cross center line
         if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {
@@ -150,20 +153,39 @@ public class GameplayMenu extends MenuClass {
         obstacleCounter++;
     }
 
-    private boolean isColliding() {
-        GRectangle shipBounds = ship.getBounds();
-        for (GObject gObject : super.UIElements) {
-            GRectangle objBounds = gObject.getBounds();
+    @Override
+    public void interact() {
+        ShipSystem system = grid.getSystemAtPlayer();
 
-            // Exclude checking for collisions with itself
-            if (gObject == ship) {
-                continue;
-            }
-            if (shipBounds.intersects(objBounds)) {
-                return true;
-            }
+        if (system == null) {
+            return;
         }
-        return false;
+
+        switch (system) {
+            case REACTOR:
+                program.menuManager.loadReactor();
+                // Unloading handled within the minigame
+                break;
+
+            default:
+                break;
+        }
     }
+
+    // private boolean isColliding() {
+    //     GRectangle shipBounds = ship.getBounds();
+    //     for (GObject gObject : super.UIElements) {
+    //         GRectangle objBounds = gObject.getBounds();
+
+    //         // Exclude checking for collisions with itself
+    //         if (gObject == ship) {
+    //             continue;
+    //         }
+    //         if (shipBounds.intersects(objBounds)) {
+    //             return true;
+    //         }
+    //     }
+    //     return false;
+    // }
 
 }

@@ -76,9 +76,9 @@ public class GridCoord extends GPoint {
         return new Point(GMath.round(this.x), GMath.round(this.y));
     }
 
-    // public String toString() {
-    // return "GPoint(" + GObject.dts(this.x) + ", " + GObject.dts(this.y) + ")";
-    // }
+    public String toString() {
+        return "GridCoord(" + this.x + ", " + this.y + ")";
+    }
 
     @Deprecated
     public int hashCode() {

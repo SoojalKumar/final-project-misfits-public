@@ -120,8 +120,8 @@ public class GameplayMenu extends MenuClass {
         a.setBounds(ship.getIntendedBounds());
 
         // Stop ship movement if about to cross center line
-        if (ship.getIntendedBounds().intersects(centerLine.getBounds())) {
-            return;
+        if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {
+            ship.updateLocation();
         }
 
         // Create a new obstacle only if the number of existing obstacles is below a certain threshold
@@ -145,8 +145,6 @@ public class GameplayMenu extends MenuClass {
         for (Obstacle obstacle : toBeRemoved) {
             obstacles.remove(obstacle);
         }
-
-        ship.updateLocation();
 
         // System.out.println(obstacleCounter);
         obstacleCounter++;

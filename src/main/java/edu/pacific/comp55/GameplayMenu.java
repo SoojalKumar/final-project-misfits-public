@@ -166,7 +166,9 @@ public class GameplayMenu extends MenuClass {
                 program.menuManager.loadReactor();
                 // Unloading handled within the minigame
                 break;
-
+            case AIRLOCK:
+                program.menuManager.loadAirlock();
+                break;
             default:
                 break;
         }

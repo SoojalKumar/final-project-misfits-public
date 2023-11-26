@@ -8,7 +8,8 @@ public class MenuManager {
     private MenuClass previousMenu;
     private StartMenu startMenu;
     private GameplayMenu gameplayMenu;
-    private ReactorMinigame reactorMini;
+    private ReactorMinigame reactor;
+    private AirlockMinigame airlock;
 
     MenuManager(Main program) {
         // Initialize menus
@@ -16,7 +17,8 @@ public class MenuManager {
         gameplayMenu = new GameplayMenu(program);
 
         // Initialize minigames
-        reactorMini = new ReactorMinigame(program);
+        reactor = new ReactorMinigame(program);
+        airlock = new AirlockMinigame(program);
 
         startMenu.load();
         currentMenu = startMenu;
@@ -36,21 +38,24 @@ public class MenuManager {
 
     public void loadReactor() {
         previousMenu = currentMenu;
-        reactorMini.load();
-        currentMenu = reactorMini;
+        reactor.load();
+        currentMenu = reactor;
     }
 
     public void unloadReactor() {
-        reactorMini.unload();
+        reactor.unload();
         currentMenu = previousMenu;
     }
 
-    public void toggleReactor() {
-        if (currentMenu == reactorMini) {
-            unloadReactor();
-        } else {
-            loadReactor();
-        }
+    public void loadAirlock() {
+        previousMenu = currentMenu;
+        airlock.load();
+        currentMenu = airlock;
+    }
+
+    public void unloadAirlock() {
+        airlock.unload();
+        currentMenu = previousMenu;
     }
 
     public void mousePressed(MouseEvent e) {

@@ -121,7 +121,6 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 			someTimerVar.setInitialDelay(2000);
 			someTimerVar.start();
 			if (Add_dead_battery == false) {
-				
 			add(fullbattery);
 			Add_dead_battery  = true;
 			}
@@ -132,7 +131,7 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 	}
 	
 	
-	 public void actionPerformed(ActionEvent e) { 
+	 public void actionPerformed(ActionEvent e) {
 		if (loaded = true) {
 		
 		if (Add_dead_battery) {

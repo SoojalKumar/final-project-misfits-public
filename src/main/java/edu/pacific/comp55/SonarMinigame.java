@@ -13,10 +13,10 @@ import javafx.embed.swing.JFXPanel;
 
 public class SonarMinigame extends GraphicsProgram {
 	
-	public static final int PROGRAM_WIDTH = 800;
-	public static final int PROGRAM_HEIGHT = 600;
-	public static final int MS = 20;
-	public static final double ROTATION_SPEED = -3.0; //adjust as needed
+	private static final int PROGRAM_WIDTH = 800;
+	private static final int PROGRAM_HEIGHT = 600;
+	private static final int MS = 20;
+	private static final double ROTATION_SPEED = -3.0; //adjust as needed
 	
 	private RandomGenerator rgen;
 	private AudioPlayer player;

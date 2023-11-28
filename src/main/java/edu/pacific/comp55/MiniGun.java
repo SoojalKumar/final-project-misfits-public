@@ -117,30 +117,34 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 		else if (check == deadbattery) {
 			if ((location.equals(charginglocation))) {
 			remove(deadbattery);
-			someTimerVar.setInitialDelay(3000);
-			someTimerVar.start();
-			Add_dead_battery = false;
-			  
 			
+			someTimerVar.setInitialDelay(2000);
+			someTimerVar.start();
+			if (Add_dead_battery == false) {
+			add(fullbattery);
+			Add_dead_battery  = true;
+			}
 
 		}
+			someTimerVar.stop(); 
 		}
 	}
 	
 	
-	 public void actionPerformed(ActionEvent e) { 
-		 if (loaded = true) {
+	 public void actionPerformed(ActionEvent e) {
+		if (loaded = true) {
 		
 		if (Add_dead_battery) {
 		 add(deadbattery);
+		 Add_dead_battery = false;
 		}
 		 loaded = false;
 		 someTimerVar.stop(); 
 		 }
-		 if (Add_full_battery)
-		 {
-			 add(fullbattery);
-		 }
+//		 if (Add_full_battery)
+//		 {
+//			 add(fullbattery);
+//		 }
 		 
 		 
 	 }
@@ -154,7 +158,7 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 			case KeyEvent.VK_SPACE:
 			loaded = false;
 			Add_dead_battery  = true;
-			someTimerVar.setInitialDelay(3000);
+			someTimerVar.setInitialDelay(2000);
 			someTimerVar.start(); 
 		}
 	}

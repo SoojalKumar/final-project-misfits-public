@@ -36,6 +36,7 @@ public class Main extends GraphicsProgram {
         // Initialize core timer
         clock = new Timer(1000 / TICKS_PER_SECOND, this);
         clock.start();
+
     }
 
     public void run() {

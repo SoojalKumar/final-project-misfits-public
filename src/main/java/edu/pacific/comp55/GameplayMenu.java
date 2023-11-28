@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import org.checkerframework.checker.units.qual.s;
 import org.checkerframework.framework.qual.Unused;
 
+import acm.graphics.GImage;
 import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
@@ -22,6 +23,8 @@ public class GameplayMenu extends MenuClass {
     private boolean isShipAllowedMoving = false;
     private ArrayList<Obstacle> obstacles;
     private int obstacleCounter = 100;
+    private GImage bg;
+    private GRect bg2;
 
     private GRect shipSpriteCollision;
     public GameplayMenu(Main program) {
@@ -47,6 +50,14 @@ public class GameplayMenu extends MenuClass {
         shipSpriteCollision.setColor(Color.RED);
 
         pushElements();
+
+        bg = new GImage("images//spr_background_space.png");
+        push(bg);
+        bg.setLocation(Main.CENTER_X, 0);
+
+        bg2 = new GRect(Main.PROGRAM_WIDTH / 2, Main.PROGRAM_HEIGHT);
+        push(bg2);
+        bg2.setFilled(true);
     }
 
     private void pushElements() {
@@ -121,6 +132,8 @@ public class GameplayMenu extends MenuClass {
     public void update() {
         player.animate();
         shipSpriteCollision.setBounds(ship.getIntendedBounds());
+        bg.sendToBack();
+        bg2.sendToBack();
 
         // Stop ship movement if about to cross center line
         if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {

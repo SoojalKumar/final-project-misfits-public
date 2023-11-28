@@ -16,7 +16,7 @@ public class SonarMinigame extends GraphicsProgram {
 	private static final int PROGRAM_WIDTH = 800;
 	private static final int PROGRAM_HEIGHT = 600;
 	private static final int MS = 20;
-	private static final double ROTATION_SPEED = -3.0; //adjust as needed
+	private static final double ROTATION_SPEED = -3; //adjust as needed
 	
 	private RandomGenerator rgen;
 	private AudioPlayer player;
@@ -72,6 +72,7 @@ public class SonarMinigame extends GraphicsProgram {
 			else {
 				currentVal++;
 			}
+			player.playSound("sounds/sonarSounds", "SonarLockClick.wav");
 			rotation();
 		}
 	}
@@ -79,19 +80,21 @@ public class SonarMinigame extends GraphicsProgram {
 	public void checkCompletion() {
 		//checks to make sure players mouse is on the button and the correct dial option is selected
 		if (currentVal == completionVal) {
+			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");
+			player.playSound("sounds/sonarSounds", "SonarCompletion.mp3");
 			System.out.println("Minigame Completed!");
 			System.exit(0);
 		}
 		else {
 			System.out.println("Wrong dial value");
+			player.stopSound("sounds/sonarSounds", "SonarFailure.mp3");
+			player.playSound("sounds/sonarSounds", "SonarFailure.mp3");
 		}
 	}
 	
 	public void rotation() { 
 		// rotates the dial and plays a sound
 		System.out.println(currentVal); 
-		player.stopSound("sounds", "SonarLockClick.wav");
-		player.playSound("sounds", "SonarLockClick.wav");
 		dial.rotate(ROTATION_SPEED);
 	}
 	

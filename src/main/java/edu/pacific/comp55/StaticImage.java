@@ -9,52 +9,56 @@ import java.util.Random;
 import javax.imageio.ImageIO;
 
 import acm.graphics.GCompound;
+import acm.graphics.GImage;
 
 public class StaticImage extends GCompound {
-    public static final String FILENAME = "images/Player/space man.png";
+
     private BufferedImage buffer;
     private CenteredImageClass image;
     private Random randGen = new Random();
+    private String file;
 
-    // public StaticImage() {
-    //     try {
-    //         this.buffer = ImageIO.read(new File(FILENAME));
-    //     } catch (IOException e) {
-    //         e.printStackTrace();
-    //         System.out.println("Failed to read image!");
-    //     }
-
-    //     add(image);
-    //     image.scale(0.8);
-    // }
-
+    public StaticImage(String file) {
+        this.file = file;
+        setBuffer();
+        this.image = new CenteredImageClass(file);
+        this.add(image);
+    }
 
     public StaticImage(String file, double x, double y) {
-        try {
-            this.buffer = ImageIO.read(new File(file));
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.out.println("Failed to read image!");
-        }
+        this.file = file;
+        setBuffer();
         this.image = new CenteredImageClass(file);
-        add(image);
+        this.add(image);
         image.setLocation(x, y);
     }
 
-    public void update() {
+    public void createRandomPixel() {
         int width = buffer.getWidth();
         int height = buffer.getHeight();
 
         int x = randGen.nextInt(width);
         int y = randGen.nextInt(height);
 
-        float r = randGen.nextFloat();
-        int rgb = Color.HSBtoRGB(r, 1.0f, 1.0f);
-
-        // System.out.println(x);
-        // System.out.println(y);
+        float r = randGen.nextFloat(0.7f);
+        int rgb = Color.HSBtoRGB(0, 0.0f, r);
 
         buffer.setRGB(x, y, rgb);
         this.image.setImage(buffer);
+    }
+
+    public void createRandomPixel(int count) {
+        for (int i = 0; i < count; i++) {
+            this.createRandomPixel();
+        }
+    }
+
+    public void setBuffer() {
+        try {
+            this.buffer = ImageIO.read(new File(file));
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Failed to read image!");
+        }
     }
 }

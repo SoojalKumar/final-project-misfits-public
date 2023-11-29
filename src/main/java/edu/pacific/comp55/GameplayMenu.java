@@ -20,8 +20,8 @@ public class GameplayMenu extends MenuClass {
     private boolean isShipAllowedMoving = false;
     private ArrayList<Obstacle> obstacles;
     private int obstacleCounter = 100;
-    private GImage bg;
-    private GRect bg2;
+    private StaticImage spaceBackground;
+    private GRect blackBackground;
 
     private GRect shipSpriteCollision;
     public GameplayMenu(Main program) {
@@ -48,13 +48,13 @@ public class GameplayMenu extends MenuClass {
 
         pushElements();
 
-        bg = new GImage("images//spr_background_space.png");
-        push(bg);
-        bg.setLocation(Main.CENTER_X, 0);
+        spaceBackground = new StaticImage("images//spr_background_space.png");
+        push(spaceBackground);
+        spaceBackground.setLocation(Main.CENTER_X * 1.5, Main.CENTER_Y);
 
-        bg2 = new GRect(Main.PROGRAM_WIDTH / 2, Main.PROGRAM_HEIGHT);
-        push(bg2);
-        bg2.setFilled(true);
+        blackBackground = new GRect(Main.PROGRAM_WIDTH / 2, Main.PROGRAM_HEIGHT);
+        push(blackBackground);
+        blackBackground.setFilled(true);
     }
 
     private void pushElements() {
@@ -129,8 +129,10 @@ public class GameplayMenu extends MenuClass {
     public void update() {
         player.animate();
         shipSpriteCollision.setBounds(ship.getIntendedBounds());
-        bg.sendToBack();
-        bg2.sendToBack();
+        blackBackground.sendToBack();
+
+        spaceBackground.sendToBack();
+        spaceBackground.createRandomPixel(10000);
 
         // Stop ship movement if about to cross center line
         if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {
@@ -149,7 +151,7 @@ public class GameplayMenu extends MenuClass {
         ArrayList<Obstacle> toBeRemoved = new ArrayList<Obstacle>();
 
         for (Obstacle obstacle : obstacles) {
-            obstacle.update();
+            obstacle.createRandomPixel();
             if (obstacle.isCollidingShip()) {
                 this.remove(obstacle);
                 toBeRemoved.add(obstacle);
@@ -167,6 +169,8 @@ public class GameplayMenu extends MenuClass {
     public void interact() {
         ShipSystem system = grid.getSystemAtPlayer();
 
+        spaceBackground.setBuffer();
+
         if (system == null) {
             return;
         }
@@ -183,21 +187,4 @@ public class GameplayMenu extends MenuClass {
                 break;
         }
     }
-
-    // private boolean isColliding() {
-    //     GRectangle shipBounds = ship.getBounds();
-    //     for (GObject gObject : super.UIElements) {
-    //         GRectangle objBounds = gObject.getBounds();
-
-    //         // Exclude checking for collisions with itself
-    //         if (gObject == ship) {
-    //             continue;
-    //         }
-    //         if (shipBounds.intersects(objBounds)) {
-    //             return true;
-    //         }
-    //     }
-    //     return false;
-    // }
-
 }

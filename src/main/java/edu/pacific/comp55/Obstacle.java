@@ -1,9 +1,12 @@
 package edu.pacific.comp55;
+
 import java.util.Random;
 
-public class Obstacle extends StaticImage {
+import acm.graphics.GImage;
+
+public class Obstacle extends GImage {
     private static final String[] OBSTACLE_IMAGES = {
-        "images/obstacles/spr_big_meteor.png", 
+        "images/obstacles/spr_big_meteor.png",
         "images/obstacles/spr_meteor_small.png"
     };
 
@@ -35,11 +38,9 @@ public class Obstacle extends StaticImage {
         return rand.nextDouble() * maxWidth;
     }
 
-    public void update() {
-        for (int i = 0; i < 20; i++) {
-            super.update();
-        }
-        if (!isActive) return;
+    public void createRandomPixel() {
+        if (!isActive)
+            return;
 
         this.move(0, speed); // Move downward
         if (this.getY() > Main.PROGRAM_HEIGHT) {

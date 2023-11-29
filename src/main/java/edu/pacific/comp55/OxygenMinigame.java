@@ -1,14 +1,11 @@
 package edu.pacific.comp55;
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
-import java.util.Map.Entry;
 
 import acm.graphics.*;
 import acm.program.*;
-import edu.pacific.comp55.hashmaps.Playable;
 
 public class OxygenMinigame extends GraphicsProgram {
 	
@@ -32,8 +29,11 @@ public class OxygenMinigame extends GraphicsProgram {
 	private Color gray;
 	private Color metallicBlue;
 	
+	private boolean unScrewed;
+	
 	//creates the "Screws" that will be manipulated throughout this minigame
 	public ArrayList<GOval> createScrews() {
+		unScrewed = false;
         ArrayList<GOval> screws = new ArrayList<GOval>() {{
             add(new GOval(SCREW_LEFT_Y, SCREW_TOP_X, CIRC_SIZE, CIRC_SIZE));
             add(new GOval(SCREW_LEFT_Y, SCREW_BOT_X, CIRC_SIZE, CIRC_SIZE));
@@ -47,8 +47,8 @@ public class OxygenMinigame extends GraphicsProgram {
         return screws;
     }
 	
-	//checks on the position of the screws
-	public void screwStatus(GObject elem) {
+	//checks to see if the cursor is on a screw, and begins to unscrew if it is
+	public void openVent(GObject elem) {
 		if (elem instanceof GOval) {
 			for (int i = 0; i < NUM_SCREWS; i++) {
 				if (elem == screws.get(i)) {
@@ -88,7 +88,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	@Override
 	public void mousePressed(MouseEvent e) {
 		GObject elem = getElementAt(e.getX(), e.getY());
-		screwStatus(elem);
+		openVent(elem);
 	}
 	
 	public static void main(String[] args) {

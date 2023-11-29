@@ -10,6 +10,7 @@ import acm.util.RandomGenerator;
 import edu.pacific.comp55.starter.AudioPlayer;
 import javafx.application.Application;
 import javafx.embed.swing.JFXPanel;
+import java.util.concurrent.TimeUnit;
 
 public class SonarMinigame extends GraphicsProgram {
 	
@@ -81,6 +82,14 @@ public class SonarMinigame extends GraphicsProgram {
 			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");
 			player.playSound("sounds/sonarSounds", "SonarCompletion.mp3");
 			System.out.println("Minigame Completed!");
+			
+			//has the program sleep for a second to play completion sound
+			//https://stackoverflow.com/questions/24104313/how-do-i-make-a-delay-in-java
+			try { 
+				TimeUnit.SECONDS.sleep(1);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
 			System.exit(0);
 		}
 		else {
@@ -91,7 +100,7 @@ public class SonarMinigame extends GraphicsProgram {
 	}
 	
 	public void rotation() { 
-		// rotates the dial and plays a sound
+		// rotates the dial
 		System.out.println(currentVal); 
 		dial.rotate(ROTATION_SPEED);
 	}

@@ -14,6 +14,8 @@ public class AirlockMinigame extends MinigameClass {
     private ArrayList<CenteredGRect> buttons;
 
     private boolean isRightOpen = true;
+
+    @SuppressWarnings("unused")
     private boolean isPressurized = false;
     private boolean isLeftOpen = false;
 

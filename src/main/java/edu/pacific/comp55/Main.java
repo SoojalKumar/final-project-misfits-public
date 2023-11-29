@@ -1,10 +1,8 @@
 package edu.pacific.comp55;
-import acm.graphics.*;
 import acm.program.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 import javax.swing.Timer;
 
 public class Main extends GraphicsProgram {

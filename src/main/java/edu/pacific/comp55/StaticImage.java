@@ -9,7 +9,6 @@ import java.util.Random;
 import javax.imageio.ImageIO;
 
 import acm.graphics.GCompound;
-import acm.graphics.GImage;
 
 public class StaticImage extends GCompound {
     public static final String FILENAME = "images/Player/space man.png";

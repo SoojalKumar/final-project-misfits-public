@@ -4,15 +4,12 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
-import org.checkerframework.checker.units.qual.s;
-import org.checkerframework.framework.qual.Unused;
 
 import acm.graphics.GImage;
 import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 import acm.graphics.GRect;
-import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
 

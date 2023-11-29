@@ -1,5 +1,4 @@
 package edu.pacific.comp55;
-import java.awt.Menu;
 import java.util.Random;
 
 public class Obstacle extends StaticImage {
@@ -56,6 +55,7 @@ public class Obstacle extends StaticImage {
         return false;
     }
 
+    @SuppressWarnings("unused")
     private void handleCollision() {
         System.out.println("Collision with ship detected!");
         isActive = false;

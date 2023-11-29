@@ -15,15 +15,10 @@ public abstract class MinigameClass extends MenuClass {
     private static final String IMAGE_STRING = "images/transparent.png";
 
     private GImage overlay;
-    private double width;
-    private double height;
     public GRect container;
 
     public MinigameClass(Main program, double width, double height) {
         super(program);
-        this.width = width;
-        this.height = height;
-
         overlay = new GImage(IMAGE_STRING);
         push(overlay);
         pushCenteredRect(width, height);

@@ -65,7 +65,7 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	public void actionPerformed(ActionEvent e) {
 		if (mousePressed == true) { //rotates the dial
-			if (currentVal >= 50) { //modulus 25 for the dial value
+			if (currentVal >= 50) { //modulus 50 for the dial value
 				currentVal = 0;
 			}
 			else {

@@ -29,6 +29,8 @@ public class OxygenMinigame extends GraphicsProgram {
 	private GRect filter;
 	private ArrayList<GOval> screws; //change to CenteredImage when updating models
 	
+	private boolean isVentOff;
+	
 	private int screwCount;
 	
 	// Initialize toolkit with help from StackOverflow
@@ -67,11 +69,21 @@ public class OxygenMinigame extends GraphicsProgram {
 		}
 	}
 	
-	public void openVent(GObject elem) {
+	//operates the opening and closing of the vent exterior panel
+	public void vent(GObject elem) {
 		if (elem == ventExterior) {
-			ventExterior.move(elem.getX(), elem.getY());
-			player.stopSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
-			player.playSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
+			if (isVentOff == false) {
+				ventExterior.setLocation(PROGRAM_WIDTH/4, 500);
+				player.stopSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
+				player.playSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
+				isVentOff = true;
+			}
+			else {
+				ventExterior.setLocation(PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4);
+				player.stopSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
+				player.playSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
+				isVentOff = false;
+			}
 		}
 	}
 	
@@ -109,7 +121,7 @@ public class OxygenMinigame extends GraphicsProgram {
 		unscrewVent(elem);
 		
 		if (screwCount == 0) {
-			openVent(elem);
+			vent(elem);
 		}
 	}
 	

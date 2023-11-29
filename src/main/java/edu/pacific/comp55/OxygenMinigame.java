@@ -3,6 +3,7 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
 
 import acm.graphics.*;
 import acm.program.*;
@@ -30,8 +31,9 @@ public class OxygenMinigame extends GraphicsProgram {
 	private ArrayList<GOval> screws; //change to CenteredImage when updating models
 	
 	private boolean isVentOff;
-	
+	private boolean isVentClean;
 	private int screwCount;
+	private int cleanCounter;
 	
 	// Initialize toolkit with help from StackOverflow
 		// https://stackoverflow.com/a/43277386
@@ -64,6 +66,13 @@ public class OxygenMinigame extends GraphicsProgram {
 					player.playSound("sounds/oxygenSounds", "OxygenUnscrew.wav");
 					
 					System.out.println(screws.get(i));
+					
+					try { 
+						TimeUnit.SECONDS.sleep(2);
+					} catch (InterruptedException e1) {
+						e1.printStackTrace();
+					}
+					
 					if (screws.get(i).isVisible() == true) {
 						screws.get(i).setVisible(false);
 						screwCount--;
@@ -71,6 +80,8 @@ public class OxygenMinigame extends GraphicsProgram {
 					else {
 						screws.get(i).setVisible(true);
 						screwCount++;
+						//checks completion here because putting the screws back on is the last step
+						checkCompletion();
 					}
 				}
 			}
@@ -78,7 +89,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	}
 	
 	//operates the opening and closing of the vent exterior panel
-	public void vent(GObject elem) {
+	public void allowVentMovement(GObject elem) {
 		if (elem == ventExterior) {
 			if (isVentOff == false) {
 				ventExterior.setLocation(PROGRAM_WIDTH/4, 500);
@@ -95,7 +106,42 @@ public class OxygenMinigame extends GraphicsProgram {
 		}
 	}
 	
+	//handles the cleaning process of the vent filter, using a integer value that increases based on time dragged to determine
+	//if the filter has been cleaned enough
+	public void cleanFilter(GObject elem) {
+		if ((elem == filter) && (isVentOff == true)) {
+			if (cleanCounter > 1500) {
+				isVentClean = true;
+			}
+			else {
+				cleanCounter++;
+			}
+			System.out.println(cleanCounter);
+		}
+	}
+	
+	//checks completion of minigame
+	public void checkCompletion() {
+		if ((screwCount == 4) && (isVentClean == true)) {
+			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");
+			player.playSound("sounds/sonarSounds", "SonarCompletion.mp3");
+			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");
+			player.playSound("sounds/sonarSounds", "SonarCompletion.mp3");
+			System.out.println("Minigame Completed!");
+				
+			try { 
+				TimeUnit.SECONDS.sleep(1);
+			} catch (InterruptedException e1) {
+				e1.printStackTrace();
+			}
+			System.exit(0);
+		}
+	}
+	
 	public void createShapes() {
+		//initialize completion conditions
+		isVentClean = false;
+		
 		Color gray = new Color(128, 128, 128);
 		Color metallicBlue = new Color(50, 82, 123);
 		
@@ -113,6 +159,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	
 	public void createObjects() {
 		player = AudioPlayer.getInstance();
+		
 		createShapes();
 		screws = createScrews();
 	}
@@ -129,13 +176,14 @@ public class OxygenMinigame extends GraphicsProgram {
 		unscrewVent(elem);
 		
 		if (screwCount == 0) {
-			vent(elem);
+			allowVentMovement(elem);
 		}
 	}
 	
 	@Override
-	public void actionPerformed(ActionEvent e) {
-		
+	public void mouseDragged(MouseEvent e) {
+		GObject elem = getElementAt(e.getX(), e.getY());
+		cleanFilter(elem);
 	}
 	
 	public static void main(String[] args) {

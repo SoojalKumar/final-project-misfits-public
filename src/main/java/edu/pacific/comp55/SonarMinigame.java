@@ -16,7 +16,7 @@ public class SonarMinigame extends GraphicsProgram {
 	private static final int PROGRAM_WIDTH = 800;
 	private static final int PROGRAM_HEIGHT = 600;
 	private static final int MS = 20;
-	private static final double ROTATION_SPEED = -3; //adjust as needed
+	private static final double ROTATION_SPEED = -7.07; //adjust as needed
 	
 	private RandomGenerator rgen;
 	private AudioPlayer player;
@@ -66,7 +66,7 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	public void actionPerformed(ActionEvent e) {
 		if (mousePressed == true) { //rotates the dial
-			if (currentVal >= 25) { //modulus 25 for the dial value
+			if (currentVal >= 50) { //modulus 25 for the dial value
 				currentVal = 0;
 			}
 			else {
@@ -78,8 +78,8 @@ public class SonarMinigame extends GraphicsProgram {
 	}
 	
 	public void checkCompletion() {
-		//checks to make sure players mouse is on the button and the correct dial option is selected
-		if (currentVal == completionVal) {
+		//checks to make sure players mouse is on the button and the correct dial range option is selected
+		if ((currentVal > completionVal - 3) && (currentVal < completionVal + 3)) {
 			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");
 			player.playSound("sounds/sonarSounds", "SonarCompletion.mp3");
 			System.out.println("Minigame Completed!");
@@ -114,9 +114,12 @@ public class SonarMinigame extends GraphicsProgram {
 		gray = new Color(128, 128, 128);
 		red = new Color(255, 0, 0);
 		
-		//random number generator for dial completion value
+		//random number generator for dial completion value divisible by 5
 		rgen = RandomGenerator.getInstance();
-		completionVal = rgen.nextInt(25);
+		completionVal = rgen.nextInt(50);
+		while (completionVal % 5 != 0) {
+			completionVal = rgen.nextInt(50);
+		}
 		
 		//Display the required number to find
 		codeNum = new GLabel("" + completionVal, 220, 135);

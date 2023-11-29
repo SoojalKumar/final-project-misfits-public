@@ -133,6 +133,11 @@ public class OxygenMinigame extends GraphicsProgram {
 		}
 	}
 	
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		
+	}
+	
 	public static void main(String[] args) {
 		new OxygenMinigame().start();
 	}

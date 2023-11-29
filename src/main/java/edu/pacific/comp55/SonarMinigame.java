@@ -43,6 +43,8 @@ public class SonarMinigame extends GraphicsProgram {
 		Application.launch();
 	}
 	
+	
+	//mousePressed and Released simply handle boolean values for ActionPerformed to use
 	@Override
 	public void mousePressed(MouseEvent e) {
 		if (getElementAt(e.getX(), e.getY()) == outline) {
@@ -55,6 +57,7 @@ public class SonarMinigame extends GraphicsProgram {
 		mousePressed = false;
 	}
 	
+	//mouseClicked is only used when players click on the big red button to test completion
 	@Override
 	public void mouseClicked(MouseEvent e) {
 		if (getElementAt(e.getX(), e.getY()) == completionButton) { 
@@ -62,9 +65,9 @@ public class SonarMinigame extends GraphicsProgram {
 		}
 	}
 	
-	
+	//actionPerformed handles the dial roation and keeps track of the dial location via an integer value
 	public void actionPerformed(ActionEvent e) {
-		if (mousePressed == true) { //rotates the dial
+		if (mousePressed == true) { 
 			if (currentVal >= 50) { //modulus 50 for the dial value
 				currentVal = 0;
 			}
@@ -92,7 +95,7 @@ public class SonarMinigame extends GraphicsProgram {
 			}
 			System.exit(0);
 		}
-		else {
+		else { //if the dial is on the wrong value
 			System.out.println("Wrong dial value");
 			player.stopSound("sounds/sonarSounds", "SonarFailure.mp3");
 			player.playSound("sounds/sonarSounds", "SonarFailure.mp3");

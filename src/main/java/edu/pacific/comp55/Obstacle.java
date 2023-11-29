@@ -2,7 +2,7 @@ package edu.pacific.comp55;
 import java.awt.Menu;
 import java.util.Random;
 
-public class Obstacle extends CenteredImageClass {
+public class Obstacle extends StaticImage {
     private static final String[] OBSTACLE_IMAGES = {
         "images/obstacles/spr_big_meteor.png", 
         "images/obstacles/spr_meteor_small.png"
@@ -37,6 +37,9 @@ public class Obstacle extends CenteredImageClass {
     }
 
     public void update() {
+        for (int i = 0; i < 20; i++) {
+            super.update();
+        }
         if (!isActive) return;
 
         this.move(0, speed); // Move downward

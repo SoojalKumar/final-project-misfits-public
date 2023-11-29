@@ -17,27 +17,15 @@ public class StartMenu extends MenuClass {
 
     private GButton startButton;
 
-    // Testing
-    // private StaticImage a = new StaticImage();
 
     public StartMenu(Main program) {
         super(program);
 
         createTitle();
         createStartButton();
-        // push(a);
-    }
-
-    @Override
-    public void update() {
-        for (int i = 0; i < 10000; i++) {
-            // a.update();
-        }
     }
 
     private void createStartButton() {
-        // GRect button = new GRect(BUTTON_WIDTH, BUTTON_HEIGHT);
-        // button.setLocation(Main.CENTER_X - BUTTON_WIDTH / 2, Main.CENTER_Y);
         double x = Main.CENTER_X - BUTTON_WIDTH / 2;
         double y = Main.CENTER_Y;
 

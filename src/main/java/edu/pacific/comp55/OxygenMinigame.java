@@ -53,17 +53,25 @@ public class OxygenMinigame extends GraphicsProgram {
         return screws;
     }
 	
-	//checks to see if the cursor is on a screw, and begins to unscrew if it is
+	//checks to see if the cursor is on a screw, and begins to unscrew/screw if it is
+	//unscrewed screws are set to be invisible, and screwed screws are set to be visible
+	//screwCount keeps a count of total visible screws to check completion of minigame
 	public void unscrewVent(GObject elem) {
-		if (elem instanceof GOval) {
+		if ((elem instanceof GOval) && (isVentOff == false)) {
 			for (int i = 0; i < MAX_SCREWS; i++) {
 				if (elem == screws.get(i)) {
 					player.stopSound("sounds/oxygenSounds", "OxygenUnscrew.wav");
 					player.playSound("sounds/oxygenSounds", "OxygenUnscrew.wav");
 					
 					System.out.println(screws.get(i));
-					remove(screws.get(i));
-					screwCount--;
+					if (screws.get(i).isVisible() == true) {
+						screws.get(i).setVisible(false);
+						screwCount--;
+					}
+					else {
+						screws.get(i).setVisible(true);
+						screwCount++;
+					}
 				}
 			}
 		}

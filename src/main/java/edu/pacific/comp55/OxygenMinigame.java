@@ -6,6 +6,8 @@ import java.util.ArrayList;
 
 import acm.graphics.*;
 import acm.program.*;
+import edu.pacific.comp55.starter.AudioPlayer;
+import javafx.embed.swing.JFXPanel;
 
 public class OxygenMinigame extends GraphicsProgram {
 	
@@ -14,7 +16,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	private static final int PROGRAM_WIDTH = 800;
 	private static final int PROGRAM_HEIGHT = 600;
 	private static final int CIRC_SIZE = 15;
-	private static final int NUM_SCREWS = 4;
+	private static final int MAX_SCREWS = 4;
 	
 	private static final int SCREW_TOP_X = 165;
 	private static final int SCREW_BOT_X = 425;
@@ -22,45 +24,60 @@ public class OxygenMinigame extends GraphicsProgram {
 	private static final int SCREW_RIGHT_Y = 575;
 	
 	//private variables
+	private AudioPlayer player;
 	private GRect ventExterior;
 	private GRect filter;
 	private ArrayList<GOval> screws; //change to CenteredImage when updating models
 	
-	private Color gray;
-	private Color metallicBlue;
+	private int screwCount;
 	
-	private boolean unScrewed;
+	// Initialize toolkit with help from StackOverflow
+		// https://stackoverflow.com/a/43277386
+	final JFXPanel fxPanel = new JFXPanel();
 	
 	//creates the "Screws" that will be manipulated throughout this minigame
 	public ArrayList<GOval> createScrews() {
-		unScrewed = false;
         ArrayList<GOval> screws = new ArrayList<GOval>() {{
             add(new GOval(SCREW_LEFT_Y, SCREW_TOP_X, CIRC_SIZE, CIRC_SIZE));
             add(new GOval(SCREW_LEFT_Y, SCREW_BOT_X, CIRC_SIZE, CIRC_SIZE));
             add(new GOval(SCREW_RIGHT_Y, SCREW_TOP_X, CIRC_SIZE, CIRC_SIZE));
             add(new GOval(SCREW_RIGHT_Y, SCREW_BOT_X, CIRC_SIZE, CIRC_SIZE));
         }};
-        for (int i = 0; i < NUM_SCREWS; i++) {
+        for (int i = 0; i < MAX_SCREWS; i++) {
             screws.get(i).setFilled(true);
             add(screws.get(i));
         }
+        screwCount = 4;
         return screws;
     }
 	
 	//checks to see if the cursor is on a screw, and begins to unscrew if it is
-	public void openVent(GObject elem) {
+	public void unscrewVent(GObject elem) {
 		if (elem instanceof GOval) {
-			for (int i = 0; i < NUM_SCREWS; i++) {
+			for (int i = 0; i < MAX_SCREWS; i++) {
 				if (elem == screws.get(i)) {
+					player.stopSound("sounds/oxygenSounds", "OxygenUnscrew.wav");
+					player.playSound("sounds/oxygenSounds", "OxygenUnscrew.wav");
+					
 					System.out.println(screws.get(i));
+					remove(screws.get(i));
+					screwCount--;
 				}
 			}
 		}
 	}
 	
+	public void openVent(GObject elem) {
+		if (elem == ventExterior) {
+			ventExterior.move(elem.getX(), elem.getY());
+			player.stopSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
+			player.playSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
+		}
+	}
+	
 	public void createShapes() {
-		gray = new Color(128, 128, 128);
-		metallicBlue = new Color(50, 82, 123);
+		Color gray = new Color(128, 128, 128);
+		Color metallicBlue = new Color(50, 82, 123);
 		
 		filter = new GRect(PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4, PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
 		filter.setFilled(true);
@@ -75,6 +92,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	}
 	
 	public void createObjects() {
+		player = AudioPlayer.getInstance();
 		createShapes();
 		screws = createScrews();
 	}
@@ -88,7 +106,11 @@ public class OxygenMinigame extends GraphicsProgram {
 	@Override
 	public void mousePressed(MouseEvent e) {
 		GObject elem = getElementAt(e.getX(), e.getY());
-		openVent(elem);
+		unscrewVent(elem);
+		
+		if (screwCount == 0) {
+			openVent(elem);
+		}
 	}
 	
 	public static void main(String[] args) {

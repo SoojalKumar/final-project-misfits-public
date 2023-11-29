@@ -30,8 +30,6 @@ public class SonarMinigame extends GraphicsProgram {
 	private GImage dial;
 	private GOval completionButton;
 	private GLabel codeNum;
-	private Color gray;
-	private Color red;
 	
 	// Initialize toolkit with help from StackOverflow
 	// https://stackoverflow.com/a/43277386
@@ -111,8 +109,8 @@ public class SonarMinigame extends GraphicsProgram {
 		player = AudioPlayer.getInstance();
 		
 		//Colors for GImages, will be deleted when GImages are found
-		gray = new Color(128, 128, 128);
-		red = new Color(255, 0, 0);
+		Color gray = new Color(128, 128, 128);
+		Color red = new Color(255, 0, 0);
 		
 		//random number generator for dial completion value divisible by 5
 		rgen = RandomGenerator.getInstance();

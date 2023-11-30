@@ -146,6 +146,12 @@ public class MiniGun extends MinigameClass{
 	 }
 	
 	
+	
+	 @Override
+	    public void interact() {
+	        program.menuManager.unloadMiniGun();
+	    }
+	 
 
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();

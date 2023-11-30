@@ -247,7 +247,7 @@ public class MiniGun extends MinigameClass implements ActionListener{
 	}
 	
 	
-	public static void main(String[] args) {
-		new MiniGun().start();
-	}
+//	public static void main(String[] args) {
+//		new MiniGun().start();
+//	}
 }

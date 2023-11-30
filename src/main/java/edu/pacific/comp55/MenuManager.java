@@ -63,7 +63,7 @@ public class MenuManager {
     
     public void loadMiniGun() {
     	previousMenu = currentMenu;
-        reactor.load();
+        minigun.load();
         currentMenu = reactor;
     }
     

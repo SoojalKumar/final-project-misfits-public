@@ -183,6 +183,9 @@ public class GameplayMenu extends MenuClass {
             case AIRLOCK:
                 program.menuManager.loadAirlock();
                 break;
+            case MINIGUN:
+                program.menuManager.loadMiniGun();
+                break;
             default:
                 break;
         }

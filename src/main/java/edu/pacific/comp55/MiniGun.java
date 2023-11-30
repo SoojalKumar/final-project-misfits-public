@@ -8,7 +8,7 @@ import javax.swing.Timer;
 import acm.program.GraphicsProgram;
 import acm.graphics.*;
 import java.awt.event.*;
-public class MiniGun extends MinigameClass implements ActionListener{
+public class MiniGun extends MinigameClass{
 	/**
 	 * Here are all of the constants
 	 */
@@ -35,7 +35,7 @@ public class MiniGun extends MinigameClass implements ActionListener{
 	private double lastx;
 	private double lasty;
 	private boolean loaded;
-	public Timer someTimerVar = new Timer(1000, this);
+//	public Timer someTimerVar = new Timer(1000, this);
 	boolean Add_full_battery = false;
 	boolean Add_dead_battery = false;
 	
@@ -60,8 +60,8 @@ public class MiniGun extends MinigameClass implements ActionListener{
 		add(gun);
 		add(fullbattery);
 		add(charger);
-		addMouseListeners();
-		addKeyListeners();
+//		addMouseListeners();
+//		addKeyListeners();
 		drawGridLines();
 	}
 
@@ -118,15 +118,15 @@ public class MiniGun extends MinigameClass implements ActionListener{
 			if ((location.equals(charginglocation))) {
 			remove(deadbattery);
 			
-			someTimerVar.setInitialDelay(2000);
-			someTimerVar.start();
+//			someTimerVar.setInitialDelay(2000);
+//			someTimerVar.start();
 			if (Add_dead_battery == false) {
 			add(fullbattery);
 			Add_dead_battery  = true;
 			}
 
 		}
-			someTimerVar.stop(); 
+//			someTimerVar.stop(); 
 		}
 	}
 	
@@ -139,12 +139,8 @@ public class MiniGun extends MinigameClass implements ActionListener{
 		 Add_dead_battery = false;
 		}
 		 loaded = false;
-		 someTimerVar.stop(); 
+//		 someTimerVar.stop(); 
 		 }
-//		 if (Add_full_battery)
-//		 {
-//			 add(fullbattery);
-//		 }
 		 
 		 
 	 }
@@ -158,8 +154,8 @@ public class MiniGun extends MinigameClass implements ActionListener{
 			case KeyEvent.VK_SPACE:
 			loaded = false;
 			Add_dead_battery  = true;
-			someTimerVar.setInitialDelay(2000);
-			someTimerVar.start(); 
+//			someTimerVar.setInitialDelay(2000);
+//			someTimerVar.start(); 
 		}
 	}
 	}
@@ -220,7 +216,7 @@ public class MiniGun extends MinigameClass implements ActionListener{
 	 */
 	private double cellWidth() {
 		
-		return getWidth()/5;
+		return PROGRAM_WIDTH/5;
 	
 	}
 
@@ -230,7 +226,7 @@ public class MiniGun extends MinigameClass implements ActionListener{
 	 */
 	private double cellHeight() {
 		
-		return getHeight()/5;
+		return PROGRAM_HEIGHT/5;
 	}
 	
 	public boolean loadedgun() {
@@ -247,7 +243,10 @@ public class MiniGun extends MinigameClass implements ActionListener{
 	}
 	
 	
-//	public static void main(String[] args) {
-//		new MiniGun().start();
-//	}
+	public static void main(String[] args) {
+		  Main program = new Main();
+	        program.start();
+	        program.menuManager.loadGame();
+	        program.menuManager.loadMiniGun();
+	}
 }

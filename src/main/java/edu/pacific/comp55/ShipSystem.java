@@ -7,5 +7,6 @@ public enum ShipSystem {
     ENGINE_R,
     ENGINE_L,
     RADAR,
-    AIRLOCK
+    AIRLOCK,
+    MINIGUN
 }

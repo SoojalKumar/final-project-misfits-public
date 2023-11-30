@@ -8,7 +8,7 @@ import javax.swing.Timer;
 import acm.program.GraphicsProgram;
 import acm.graphics.*;
 import java.awt.event.*;
-public class MiniGun extends GraphicsProgram implements ActionListener{
+public class MiniGun extends MinigameClass implements ActionListener{
 	/**
 	 * Here are all of the constants
 	 */
@@ -40,11 +40,11 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 	boolean Add_dead_battery = false;
 	
 	// TODO declare your instance variables here
-
-	public void init() {
-		setSize(PROGRAM_WIDTH, PROGRAM_HEIGHT);
-
+	
+	public MiniGun(Main program) {
+		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
 	}
+
 
 	public void run() {
 		gun = new GImage("images\\gun.jpg", 300 , 200);

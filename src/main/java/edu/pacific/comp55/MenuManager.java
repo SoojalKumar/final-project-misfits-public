@@ -10,6 +10,7 @@ public class MenuManager {
     private GameplayMenu gameplayMenu;
     private ReactorMinigame reactor;
     private AirlockMinigame airlock;
+    private MiniGun minigun;
 
     MenuManager(Main program) {
         // Initialize menus
@@ -19,6 +20,7 @@ public class MenuManager {
         // Initialize minigames
         reactor = new ReactorMinigame(program);
         airlock = new AirlockMinigame(program);
+        minigun = new MiniGun(program);
 
         startMenu.load();
         currentMenu = startMenu;
@@ -41,6 +43,7 @@ public class MenuManager {
         reactor.load();
         currentMenu = reactor;
     }
+    
 
     public void unloadReactor() {
         reactor.unload();
@@ -57,6 +60,20 @@ public class MenuManager {
         airlock.unload();
         currentMenu = previousMenu;
     }
+    
+    public void loadMiniGun() {
+    	previousMenu = currentMenu;
+        reactor.load();
+        currentMenu = reactor;
+    }
+    
+    public void unloadMiniGun() {
+        minigun.unload();
+        currentMenu = previousMenu;
+    
+    }
+    
+    
 
     public void mousePressed(MouseEvent e) {
         currentMenu.mousePressed(e);

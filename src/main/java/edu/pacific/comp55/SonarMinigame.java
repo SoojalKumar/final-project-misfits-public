@@ -10,12 +10,16 @@ import acm.util.RandomGenerator;
 import edu.pacific.comp55.starter.AudioPlayer;
 import javafx.application.Application;
 import javafx.embed.swing.JFXPanel;
+
+import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
 
 public class SonarMinigame extends GraphicsProgram {
 	
 	private static final int PROGRAM_WIDTH = 800;
 	private static final int PROGRAM_HEIGHT = 600;
+	private static final int DIAL_CENTER_Y = 305;
+	private static final int DIAL_CENTER_X = 390;
 	private static final int MS = 20;
 	private static final double ROTATION_SPEED = -7.07; //adjust as needed
 	
@@ -65,7 +69,7 @@ public class SonarMinigame extends GraphicsProgram {
 		}
 	}
 	
-	//actionPerformed handles the dial roation and keeps track of the dial location via an integer value
+	//actionPerformed handles the dial rotation and keeps track of the dial location via an integer value
 	public void actionPerformed(ActionEvent e) {
 		if (mousePressed == true) { 
 			if (currentVal >= 50) { //modulus 50 for the dial value
@@ -93,7 +97,7 @@ public class SonarMinigame extends GraphicsProgram {
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-			System.exit(0);
+			System.exit(0); //will be removed and replaced when integrated into main program
 		}
 		else { //if the dial is on the wrong value
 			System.out.println("Wrong dial value");
@@ -106,6 +110,27 @@ public class SonarMinigame extends GraphicsProgram {
 		// rotates the dial
 		System.out.println(currentVal); 
 		dial.rotate(ROTATION_SPEED);
+	}
+	
+	public void createLabels() {
+		//Display the required number to find
+		codeNum = new GLabel("" + completionVal, 220, 135);
+		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
+		
+		//create numbers that represents the dials location
+		ArrayList<GLabel> dialNumbers = new ArrayList<GLabel>() {{
+			add(new GLabel("" + 00, DIAL_CENTER_X, DIAL_CENTER_Y - 170)); //top most
+			add(new GLabel("" + 05, DIAL_CENTER_X + 170, DIAL_CENTER_Y)); //right most
+			add(new GLabel("" + 15, DIAL_CENTER_X - 170, DIAL_CENTER_Y)); //left most
+			add(new GLabel("" + 10, DIAL_CENTER_X, DIAL_CENTER_Y + 170)); //bottom most
+		}};
+		
+		
+		for (int i = 0; i < dialNumbers.size(); i++ ) {
+			dialNumbers.get(i).setFont(new Font("Dialog", Font.BOLD, 20));
+			add(dialNumbers.get(i));
+		}
+		add(codeNum);
 	}
 	
 	public void createObjects() {
@@ -131,10 +156,6 @@ public class SonarMinigame extends GraphicsProgram {
 			completionVal = rgen.nextInt(50);
 		}
 		
-		//Display the required number to find
-		codeNum = new GLabel("" + completionVal, 220, 135);
-		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
-		
 		//Next three are shapes that represent the minigame area. Will be replaced
 		base = new GRect(200, 100, 450, 450);
 		base.setFilled(true);
@@ -148,14 +169,12 @@ public class SonarMinigame extends GraphicsProgram {
 		completionButton.setFilled(true);
 		completionButton.setColor(red);
 		
-		double cx = PROGRAM_WIDTH / 2;
-		double cy = PROGRAM_HEIGHT / 2;
-		outline = new GOval(cx - 150, cy - 150, 300, 300);
+		outline = new GOval((PROGRAM_WIDTH / 2) - 150, (PROGRAM_HEIGHT / 2) - 150, 300, 300);
 		
 		add(base);
 		add(dial);
 		add(outline);
-		add(codeNum);
+		createLabels();
 		add(completionButton);
 	}
 

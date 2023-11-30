@@ -129,7 +129,7 @@ public class OxygenMinigame extends GraphicsProgram {
 			} catch (InterruptedException e1) {
 				e1.printStackTrace();
 			}
-			System.exit(0);
+			System.exit(0); //will be removed and replaced when integrated into main program
 		}
 	}
 	

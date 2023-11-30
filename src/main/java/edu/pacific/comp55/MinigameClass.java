@@ -3,6 +3,8 @@ package edu.pacific.comp55;
 import java.awt.Color;
 
 import acm.graphics.GImage;
+import acm.graphics.GObject;
+import acm.graphics.GPoint;
 import acm.graphics.GRect;
 
 /**
@@ -40,5 +42,14 @@ public abstract class MinigameClass extends MenuClass {
         container.setFilled(true);
 
         push(container);
+    }
+    
+    public GObject getElementAt(GPoint pos) {
+    	return this.getElementAt(pos);
+    }
+    
+    public GObject getElementAt(int x, int y) {
+    	GPoint pos = new GPoint(x, y);
+    	return this.getElementAt(pos);
     }
 }

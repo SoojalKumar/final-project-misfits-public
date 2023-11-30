@@ -97,7 +97,7 @@ public class ShipGrid {
         SYSTEM_LOCATIONS.put(new GridCoord(4, 5), ShipSystem.REACTOR);
         SYSTEM_LOCATIONS.put(new GridCoord(4, 2), ShipSystem.HELM);
         SYSTEM_LOCATIONS.put(new GridCoord(5, 4), ShipSystem.OXYGEN);
-        SYSTEM_LOCATIONS.put(new GridCoord(6, 9), ShipSystem.ENGINE_R);
+        SYSTEM_LOCATIONS.put(new GridCoord(6, 9), ShipSystem.MINIGUN);
         SYSTEM_LOCATIONS.put(new GridCoord(2, 9), ShipSystem.ENGINE_L);
         SYSTEM_LOCATIONS.put(new GridCoord(6, 7), ShipSystem.RADAR);
         SYSTEM_LOCATIONS.put(new GridCoord(2, 7), ShipSystem.AIRLOCK);

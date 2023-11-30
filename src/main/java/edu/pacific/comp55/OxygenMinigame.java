@@ -1,6 +1,5 @@
 package edu.pacific.comp55;
 import java.awt.Color;
-import java.awt.event.ActionEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
@@ -18,6 +17,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	private static final int PROGRAM_HEIGHT = 600;
 	private static final int CIRC_SIZE = 15;
 	private static final int MAX_SCREWS = 4;
+	private static final int MAX_CLEAN_COUNTER = 500;
 	
 	private static final int SCREW_TOP_X = 165;
 	private static final int SCREW_BOT_X = 425;
@@ -67,12 +67,6 @@ public class OxygenMinigame extends GraphicsProgram {
 					
 					System.out.println(screws.get(i));
 					
-					try { 
-						TimeUnit.SECONDS.sleep(2);
-					} catch (InterruptedException e1) {
-						e1.printStackTrace();
-					}
-					
 					if (screws.get(i).isVisible() == true) {
 						screws.get(i).setVisible(false);
 						screwCount--;
@@ -110,12 +104,13 @@ public class OxygenMinigame extends GraphicsProgram {
 	//if the filter has been cleaned enough
 	public void cleanFilter(GObject elem) {
 		if ((elem == filter) && (isVentOff == true)) {
-			if (cleanCounter > 1500) {
+			if (cleanCounter > MAX_CLEAN_COUNTER) {
 				isVentClean = true;
 			}
 			else {
 				cleanCounter++;
 			}
+			player.playSound("sounds/oxygenSounds", "cleaningVent.wav");
 			System.out.println(cleanCounter);
 		}
 	}
@@ -134,7 +129,7 @@ public class OxygenMinigame extends GraphicsProgram {
 			} catch (InterruptedException e1) {
 				e1.printStackTrace();
 			}
-			System.exit(0);
+			System.exit(0); //will be removed and replaced when integrated into main program
 		}
 	}
 	

@@ -8,7 +8,7 @@ import javax.swing.Timer;
 import acm.program.GraphicsProgram;
 import acm.graphics.*;
 import java.awt.event.*;
-public class MiniGun extends GraphicsProgram implements ActionListener{
+public class MiniGun extends MinigameClass{
 	/**
 	 * Here are all of the constants
 	 */
@@ -35,16 +35,16 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 	private double lastx;
 	private double lasty;
 	private boolean loaded;
-	public Timer someTimerVar = new Timer(1000, this);
+//	public Timer someTimerVar = new Timer(1000, this);
 	boolean Add_full_battery = false;
 	boolean Add_dead_battery = false;
 	
 	// TODO declare your instance variables here
-
-	public void init() {
-		setSize(PROGRAM_WIDTH, PROGRAM_HEIGHT);
-
+	
+	public MiniGun(Main program) {
+		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
 	}
+
 
 	public void run() {
 		gun = new GImage("images\\gun.jpg", 300 , 200);
@@ -60,8 +60,8 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 		add(gun);
 		add(fullbattery);
 		add(charger);
-		addMouseListeners();
-		addKeyListeners();
+//		addMouseListeners();
+//		addKeyListeners();
 		drawGridLines();
 	}
 
@@ -118,15 +118,15 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 			if ((location.equals(charginglocation))) {
 			remove(deadbattery);
 			
-			someTimerVar.setInitialDelay(2000);
-			someTimerVar.start();
+//			someTimerVar.setInitialDelay(2000);
+//			someTimerVar.start();
 			if (Add_dead_battery == false) {
 			add(fullbattery);
 			Add_dead_battery  = true;
 			}
 
 		}
-			someTimerVar.stop(); 
+//			someTimerVar.stop(); 
 		}
 	}
 	
@@ -139,17 +139,19 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 		 Add_dead_battery = false;
 		}
 		 loaded = false;
-		 someTimerVar.stop(); 
+//		 someTimerVar.stop(); 
 		 }
-//		 if (Add_full_battery)
-//		 {
-//			 add(fullbattery);
-//		 }
 		 
 		 
 	 }
 	
 	
+	
+	 @Override
+	    public void interact() {
+	        program.menuManager.unloadMiniGun();
+	    }
+	 
 
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
@@ -158,8 +160,8 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 			case KeyEvent.VK_SPACE:
 			loaded = false;
 			Add_dead_battery  = true;
-			someTimerVar.setInitialDelay(2000);
-			someTimerVar.start(); 
+//			someTimerVar.setInitialDelay(2000);
+//			someTimerVar.start(); 
 		}
 	}
 	}
@@ -208,11 +210,11 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 
 	}
 	
-	@Override
-	public void mouseClicked(MouseEvent e) {
-		  System.out.println(convertXYToLocation(e.getX(),e.getY()));
-		  
-		 }
+//	@Override
+//	public void mouseClicked(MouseEvent e) {
+//		  System.out.println(convertXYToLocation(e.getX(),e.getY()));
+//		  
+//		 }
 
 	/**
 	 * 
@@ -220,7 +222,7 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 	 */
 	private double cellWidth() {
 		
-		return getWidth()/5;
+		return PROGRAM_WIDTH/5;
 	
 	}
 
@@ -230,7 +232,7 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 	 */
 	private double cellHeight() {
 		
-		return getHeight()/5;
+		return PROGRAM_HEIGHT/5;
 	}
 	
 	public boolean loadedgun() {
@@ -248,6 +250,9 @@ public class MiniGun extends GraphicsProgram implements ActionListener{
 	
 	
 	public static void main(String[] args) {
-		new MiniGun().start();
+		  Main program = new Main();
+	        program.start();
+	        program.menuManager.loadGame();
+	        program.menuManager.loadMiniGun();
 	}
 }

@@ -204,11 +204,11 @@ public class MiniGun extends MinigameClass{
 
 	}
 	
-	@Override
-	public void mouseClicked(MouseEvent e) {
-		  System.out.println(convertXYToLocation(e.getX(),e.getY()));
-		  
-		 }
+//	@Override
+//	public void mouseClicked(MouseEvent e) {
+//		  System.out.println(convertXYToLocation(e.getX(),e.getY()));
+//		  
+//		 }
 
 	/**
 	 * 

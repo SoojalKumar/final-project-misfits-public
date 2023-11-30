@@ -14,21 +14,21 @@ import acm.graphics.GImage;
 public class StaticImage extends GCompound {
 
     private BufferedImage buffer;
-    private CenteredImageClass image;
+    private GImage image;
     private Random randGen = new Random();
     private String file;
 
     public StaticImage(String file) {
         this.file = file;
-        setBuffer();
-        this.image = new CenteredImageClass(file);
+        resetBuffer();
+        this.image = new GImage(file);
         this.add(image);
     }
 
     public StaticImage(String file, double x, double y) {
         this.file = file;
-        setBuffer();
-        this.image = new CenteredImageClass(file);
+        resetBuffer();
+        this.image = new GImage(file);
         this.add(image);
         image.setLocation(x, y);
     }
@@ -53,12 +53,16 @@ public class StaticImage extends GCompound {
         }
     }
 
-    public void setBuffer() {
+    public void resetBuffer() {
         try {
             this.buffer = ImageIO.read(new File(file));
         } catch (IOException e) {
             e.printStackTrace();
             System.out.println("Failed to read image!");
+        }
+
+        if (this.image != null) {
+            this.image.setImage(buffer);
         }
     }
 }

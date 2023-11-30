@@ -10,6 +10,7 @@ import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 import acm.graphics.GRect;
+import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
 
@@ -20,8 +21,10 @@ public class GameplayMenu extends MenuClass {
     private boolean isShipAllowedMoving = false;
     private ArrayList<Obstacle> obstacles;
     private int obstacleCounter = 100;
-    private StaticImage spaceBackground;
+    private CenteredImageClass spaceBackground;
     private GRect blackBackground;
+    private ArrayList<StaticImage> statics;
+    private ShipSprite ray;
 
     private GRect shipSpriteCollision;
     public GameplayMenu(Main program) {
@@ -31,6 +34,7 @@ public class GameplayMenu extends MenuClass {
         player = new PlayerSprite(program);
         ship = new ShipSprite(program, 5.0d);
         grid = new ShipGrid(program);
+        statics = createStatics(); 
 
         player.setLocation(250, 350);
         ship.setSize(50, 50);
@@ -48,13 +52,36 @@ public class GameplayMenu extends MenuClass {
 
         pushElements();
 
-        spaceBackground = new StaticImage("images//spr_background_space.png");
+        spaceBackground = new CenteredImageClass("images//spr_background_space.png");
         push(spaceBackground);
         spaceBackground.setLocation(Main.CENTER_X * 1.5, Main.CENTER_Y);
 
         blackBackground = new GRect(Main.PROGRAM_WIDTH / 2, Main.PROGRAM_HEIGHT);
         push(blackBackground);
         blackBackground.setFilled(true);
+    }
+
+    private ArrayList<StaticImage> createStatics() {
+        ArrayList<StaticImage> newArray = new ArrayList<StaticImage>();
+        int cellSize = 20;
+
+        int widthCount = Main.PROGRAM_WIDTH / 2 / cellSize;
+        int heightCount = Main.PROGRAM_HEIGHT / cellSize;
+
+
+        System.out.println(widthCount);
+        System.out.println(heightCount);
+
+        for (int i = 0; i < widthCount; i++) {
+            for (int j = 0; j < heightCount; j++) {
+                StaticImage test = new StaticImage("images/small blank.png");
+                test.setLocation(Main.CENTER_X + cellSize*i, j*cellSize);
+                test.scale(cellSize / 10);
+                this.push(test);
+                newArray.add(test);
+            }
+        }
+        return newArray;
     }
 
     private void pushElements() {
@@ -79,10 +106,23 @@ public class GameplayMenu extends MenuClass {
      */
     @Override
     public void mousePressed(MouseEvent e) {
-        // Enable ship movement on first mouse down of the menu
-        isShipAllowedMoving = true;
-        GPoint location = new GPoint(e.getX(), e.getY());
-		ship.setTargetLocation(location);
+        if (e.getButton() == e.BUTTON1) {
+            // Enable ship movement on first mouse down of the menu
+            isShipAllowedMoving = true;
+            GPoint location = new GPoint(e.getX(), e.getY());
+            ship.setTargetLocation(location);
+        } 
+        
+        if (e.getButton() == e.BUTTON3) {
+            if (ray == null) {
+                ray = new ShipSprite(program, 9);
+                this.add(ray);
+            }
+            ray.setImage("images/arc.png");
+            ray.setLocation(ship.getLocation());
+            GPoint location = new GPoint(e.getX(), e.getY());
+            ray.setTargetLocation(location);
+        }
     }
 
 
@@ -92,6 +132,11 @@ public class GameplayMenu extends MenuClass {
      */
     @Override
     public void mouseDragged(MouseEvent e) {
+
+        if (e.getButton() != e.BUTTON1) {
+            return;
+        }
+
         if (!isShipAllowedMoving) {
             return;
         }
@@ -130,9 +175,30 @@ public class GameplayMenu extends MenuClass {
         player.animate();
         shipSpriteCollision.setBounds(ship.getIntendedBounds());
         blackBackground.sendToBack();
-
         spaceBackground.sendToBack();
-        spaceBackground.createRandomPixel(10000);
+
+        if (ray != null) {
+            ray.updateLocation();
+        }
+
+        for (StaticImage image : statics) {
+            if (Math.random() < 0.1d) {
+                image.createRandomPixel();
+            }
+
+            GRectangle rec = ship.getBounds();
+            GRectangle imgBounds = image.getBounds();
+            if (ray != null) {
+                GRectangle ra = ray.getBounds();
+            if (ra.intersects(imgBounds)) {
+                image.resetBuffer();
+            }
+
+            }
+
+            if (rec.intersects(imgBounds)) {
+                image.resetBuffer();
+            }         }
 
         // Stop ship movement if about to cross center line
         if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {
@@ -140,9 +206,12 @@ public class GameplayMenu extends MenuClass {
         }
 
         // Create a new obstacle only if the number of existing obstacles is below a certain threshold
-        if (obstacles.size() < 5 && obstacleCounter > 100) { // Example: maximum of 5 obstacles
+        if (obstacles.size() < 100 && obstacleCounter > 100) { // Example: maximum of 5 obstacles
             Obstacle newObstacle = new Obstacle(this, ship, 1.0d); // Adjust speed as needed
             obstacles.add(newObstacle);
+            for (int i = 0; i < statics.size(); i++) {
+                newObstacle.sendBackward();
+            }
             obstacleCounter = 0;
         }
 
@@ -168,8 +237,6 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void interact() {
         ShipSystem system = grid.getSystemAtPlayer();
-
-        spaceBackground.setBuffer();
 
         if (system == null) {
             return;

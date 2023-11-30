@@ -1,4 +1,5 @@
 package edu.pacific.comp55;
+import acm.graphics.GImage;
 import acm.graphics.GPoint;
 import acm.graphics.GRectangle;
 
@@ -16,6 +17,10 @@ public class ShipSprite extends CenteredImageClass {
         super(IMAGE_STRING);
 		this.movementSpeed = movementSpeed;
     }
+
+	public void setImage(String file) {
+		super.setCenteredImage(new GImage(file));
+	}
 
 	public GPoint getIntendedNextLocation() {
         GPoint currentLocation = this.getLocation();

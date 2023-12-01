@@ -12,7 +12,6 @@ public class Projectile {
     private MenuClass menu;
     private double movementSpeed;
     private CenteredImageClass image;
-    private GPoint targetLocation;
     private double velX = 0.0d;
     private double velY = 0.0d;
 
@@ -20,11 +19,32 @@ public class Projectile {
         this.menu = menu;
     }
 
+    public Projectile(MenuClass menu, String file) {
+        this.menu = menu;
+        setImage(file);
+    }
+
+    public void setImage(String file) {
+        this.image = new CenteredImageClass(file);
+    }
+
     public void update() {
         image.move(velX, velY);
     }
 
-    public void goTowards(GPoint location) {
+    public void setSpeed(double speed) {
+        this.movementSpeed = speed;
+    }
+
+    public void setLocation(GPoint location) {
+        image.setLocation(location);
+    }
+
+    public void setLocation(double x, double y) {
+        image.setLocation(x, y);
+    }
+
+    public void setDirectionTowards(GPoint targetLocation) {
         GPoint currentLocation = image.getLocation();
 
 		double currentX = currentLocation.getX();
@@ -41,5 +61,9 @@ public class Projectile {
 
     public GRectangle getBounds() {
         return image.getBounds();
+    }
+
+    public void addToMenu() {
+        menu.add(image);
     }
 }

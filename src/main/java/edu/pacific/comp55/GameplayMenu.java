@@ -11,6 +11,8 @@ import acm.graphics.GRect;
 
 public class GameplayMenu extends MenuClass {
 
+    public static final String RAY_STRING = "images/arc.png";
+
     private ShipGrid grid;
     private PlayerSprite player;
     private ShipSprite ship;
@@ -20,7 +22,7 @@ public class GameplayMenu extends MenuClass {
     private int obstacleCounter = 100;
     private CenteredImageClass spaceBackground;
     private GRect blackBackground;
-    private ShipSprite ray;
+    private Projectile ray;
     private StaticManager staticManager;
 
     private GRect shipSpriteCollision;
@@ -38,6 +40,8 @@ public class GameplayMenu extends MenuClass {
         ship.setLocation(Main.PROGRAM_WIDTH * 3/4, Main.CENTER_Y);
         player.setGrid(grid);
         grid.setPlayer(player);
+        ray = new Projectile(this, RAY_STRING);
+        ray.setSpeed(9.0d);
 
         this.centerLine = new GLine(Main.CENTER_X, 0, Main.CENTER_X, Main.PROGRAM_HEIGHT);
 
@@ -90,14 +94,11 @@ public class GameplayMenu extends MenuClass {
         if (e.getButton() == MouseEvent.BUTTON3) {
             // Disallow ship movement when right-clicking
             isShipAllowedMoving = false;
-            if (ray == null) {
-                ray = new ShipSprite(program, 9);
-                this.add(ray);
-            }
-            ray.setImage("images/arc.png");
+
+            ray.addToMenu();
             ray.setLocation(ship.getLocation());
             GPoint location = new GPoint(e.getX(), e.getY());
-            ray.setTargetLocation(location);
+            ray.setDirectionTowards(location);
         }
     }
 
@@ -151,10 +152,8 @@ public class GameplayMenu extends MenuClass {
         spaceBackground.sendToBack();
         staticManager.update();
         staticManager.resetRect(ship.getBounds());
+        ray.update();
 
-        if (ray != null) {
-            ray.updateLocation();
-        }
 
         // Stop ship movement if about to cross center line
         if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {

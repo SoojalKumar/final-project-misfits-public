@@ -32,17 +32,17 @@ public class GameplayMenu extends MenuClass {
 
         // Initialize elements
         player = new PlayerSprite(program);
-        ship = new ShipSprite(program, 5.0d);
+        ship = new ShipSprite(program, 0.5d);
         grid = new ShipGrid(program);
         staticManager = new StaticManager(this);
 
         player.setLocation(250, 350);
         ship.setSize(50, 50);
-        ship.setLocation(Main.PROGRAM_WIDTH * 3/4, Main.CENTER_Y);
+        ship.setLocation(Main.PROGRAM_WIDTH * 3/4, Main.PROGRAM_HEIGHT * 7/8);
         player.setGrid(grid);
         grid.setPlayer(player);
         ray = new Projectile(RAY_FILE);
-        ray.setSpeed(9.0d);
+        ray.setSpeed(3.0d);
 
         this.centerLine = new GLine(Main.CENTER_X, 0, Main.CENTER_X, Main.PROGRAM_HEIGHT);
 
@@ -160,8 +160,8 @@ public class GameplayMenu extends MenuClass {
         double rayWidth = raySize.getWidth();
         double rayHeight = raySize.getHeight();
         
-        // Do not allow exponential growth
-        if (rayWidth < 200) {
+        // Do not allow excessive growth
+        if (rayWidth < 2000) {
             ray.setSize(rayWidth+1, rayHeight+0.25);
         }
         ray.update();

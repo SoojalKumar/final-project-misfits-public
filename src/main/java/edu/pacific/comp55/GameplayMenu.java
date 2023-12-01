@@ -88,6 +88,8 @@ public class GameplayMenu extends MenuClass {
         } 
         
         if (e.getButton() == MouseEvent.BUTTON3) {
+            // Disallow ship movement when right-clicking
+            isShipAllowedMoving = false;
             if (ray == null) {
                 ray = new ShipSprite(program, 9);
                 this.add(ray);
@@ -107,13 +109,10 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void mouseDragged(MouseEvent e) {
 
-        if (e.getButton() != MouseEvent.BUTTON1) {
-            return;
-        }
-
         if (!isShipAllowedMoving) {
             return;
         }
+
         GPoint location = new GPoint(e.getX(), e.getY());
 		ship.setTargetLocation(location);
     }

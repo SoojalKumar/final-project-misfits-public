@@ -10,11 +10,11 @@ public class StaticManager {
         this.staticImage = new StaticImage("images/transparent540x720.png");
         staticImage.setLocation(Main.CENTER_X, 0);
         menu.push(staticImage);
-        staticImage.createRandomPixel(100000);
+        staticImage.createRandomPixel(1000000);
     }
 
     public void update() {
-        staticImage.createRandomPixel(100);
+        staticImage.createRandomPixel(1000);
         // staticImage.resetRegion(100, 100, 50, 50);
     }
 
@@ -32,5 +32,13 @@ public class StaticManager {
         int height = (int) resetZone.getHeight();
 
         staticImage.resetRegion(x, y, width, height);
+    }
+
+    public void sendToBack() {
+        this.staticImage.sendToBack();
+    }
+
+    public void sendToFront() {
+        this.staticImage.sendToFront();
     }
 }

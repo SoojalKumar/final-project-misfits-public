@@ -148,6 +148,8 @@ public class GameplayMenu extends MenuClass {
 
     @Override
     public void update() {
+        staticManager.sendToFront();
+        ship.sendToFront();
         player.animate();
         shipSpriteCollision.setBounds(ship.getIntendedBounds());
         blackBackground.sendToBack();
@@ -175,10 +177,10 @@ public class GameplayMenu extends MenuClass {
         }
 
         // Create a new obstacle only if the number of existing obstacles is below a certain threshold
-        if (obstacles.size() < 100 && obstacleCounter > 100) { // Example: maximum of 5 obstacles
-            Obstacle newObstacle = new Obstacle(this, ship, 1.0d); // Adjust speed as needed
+        if (obstacles.size() < 100 && obstacleCounter > 0) { // Example: maximum of 5 obstacles
+            Obstacle newObstacle = new Obstacle(this, ship, 0.1d); // Adjust speed as needed
             obstacles.add(newObstacle);
-            obstacleCounter = 0;
+            obstacleCounter = -1000;
         }
 
         // Patch solution for not being able to remove objects while iterating
@@ -186,17 +188,17 @@ public class GameplayMenu extends MenuClass {
         ArrayList<Obstacle> toBeRemoved = new ArrayList<Obstacle>();
 
         for (Obstacle obstacle : obstacles) {
-            obstacle.createRandomPixel();
+            obstacle.update();
             if (obstacle.isCollidingShip()) {
                 this.remove(obstacle);
                 toBeRemoved.add(obstacle);
             }
         }
+
         for (Obstacle obstacle : toBeRemoved) {
             obstacles.remove(obstacle);
         }
 
-        // System.out.println(obstacleCounter);
         obstacleCounter++;
     }
 

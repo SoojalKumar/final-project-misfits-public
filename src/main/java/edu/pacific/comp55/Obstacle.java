@@ -38,7 +38,7 @@ public class Obstacle extends GImage {
         return rand.nextDouble() * maxWidth;
     }
 
-    public void createRandomPixel() {
+    public void update() {
         if (!isActive)
             return;
 

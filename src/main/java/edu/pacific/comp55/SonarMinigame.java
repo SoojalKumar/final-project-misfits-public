@@ -71,7 +71,7 @@ public class SonarMinigame extends GraphicsProgram {
 	
 	//actionPerformed handles the dial rotation and keeps track of the dial location via an integer value
 	public void actionPerformed(ActionEvent e) {
-		if (mousePressed == true) { 
+		if (mousePressed) { 
 			if (currentVal >= 50) { //modulus 50 for the dial value
 				currentVal = 0;
 			}

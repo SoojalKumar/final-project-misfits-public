@@ -59,7 +59,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	//unscrewed screws are set to be invisible, and screwed screws are set to be visible
 	//screwCount keeps a count of total visible screws to check completion of minigame
 	public void unscrewVent(GObject elem) {
-		if ((elem instanceof GOval) && (isVentOff == false)) {
+		if ((elem instanceof GOval) && (!isVentOff)) {
 			for (int i = 0; i < MAX_SCREWS; i++) {
 				if (elem == screws.get(i)) {
 					player.stopSound("sounds/oxygenSounds", "OxygenUnscrew.wav");
@@ -85,7 +85,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	//operates the opening and closing of the vent exterior panel
 	public void allowVentMovement(GObject elem) {
 		if (elem == ventExterior) {
-			if (isVentOff == false) {
+			if (!isVentOff) {
 				ventExterior.setLocation(PROGRAM_WIDTH/4, 500);
 				player.stopSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
 				player.playSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
@@ -103,7 +103,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	//handles the cleaning process of the vent filter, using a integer value that increases based on time dragged to determine
 	//if the filter has been cleaned enough
 	public void cleanFilter(GObject elem) {
-		if ((elem == filter) && (isVentOff == true)) {
+		if ((elem == filter) && (isVentOff)) {
 			if (cleanCounter > MAX_CLEAN_COUNTER) {
 				isVentClean = true;
 			}
@@ -117,7 +117,7 @@ public class OxygenMinigame extends GraphicsProgram {
 	
 	//checks completion of minigame
 	public void checkCompletion() {
-		if ((screwCount == 4) && (isVentClean == true)) {
+		if ((screwCount == 4) && (isVentClean)) {
 			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");
 			player.playSound("sounds/sonarSounds", "SonarCompletion.mp3");
 			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");

@@ -159,11 +159,10 @@ public class GameplayMenu extends MenuClass {
         GDimension raySize = ray.getSize();
         double rayWidth = raySize.getWidth();
         double rayHeight = raySize.getHeight();
-        double rayScale = 1.02d;
         
         // Do not allow exponential growth
-        if (rayWidth < 1000) {
-            ray.setSize(rayWidth*rayScale, rayHeight*rayScale);
+        if (rayWidth < 200) {
+            ray.setSize(rayWidth+1, rayHeight+0.25);
         }
         ray.update();
 

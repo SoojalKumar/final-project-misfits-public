@@ -10,6 +10,7 @@ public class StaticManager {
         this.staticImage = new StaticImage("images/transparent540x720.png");
         staticImage.setLocation(Main.CENTER_X, 0);
         menu.push(staticImage);
+        staticImage.createRandomPixel(100000);
     }
 
     public void update() {

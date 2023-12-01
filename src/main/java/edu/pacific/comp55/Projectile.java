@@ -1,7 +1,7 @@
 package edu.pacific.comp55;
 
+import acm.graphics.GDimension;
 import acm.graphics.GPoint;
-import acm.graphics.GRectangle;
 
 /**
  * General class for a projectile that moves in a straight line towards a point
@@ -12,9 +12,13 @@ public class Projectile extends CenteredImageClass {
     private double movementSpeed;
     private double velX = 0.0d;
     private double velY = 0.0d;
+    
+    // Variables to save the initial dimensions of the image to be reset later
+    private GDimension originalSize;
 
     public Projectile(String file) {
         super(file);
+        this.originalSize = this.getSize();
     }
 
     public void update() {
@@ -27,6 +31,10 @@ public class Projectile extends CenteredImageClass {
 
     public double getSpeed() {
         return this.movementSpeed;
+    }
+
+    public void resetSize() {
+        this.setSize(originalSize);
     }
 
     public void setDirectionTowards(GPoint targetLocation) {

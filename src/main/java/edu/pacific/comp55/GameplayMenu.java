@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
+import acm.graphics.GDimension;
 import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
@@ -97,8 +98,9 @@ public class GameplayMenu extends MenuClass {
 
             add(ray);
             ray.setLocation(ship.getLocation());
-            GPoint location = new GPoint(e.getX(), e.getY());
-            ray.setDirectionTowards(location);
+            GPoint clickPosition = new GPoint(e.getX(), e.getY());
+            ray.setDirectionTowards(clickPosition);
+            ray.resetSize();
         }
     }
 
@@ -152,6 +154,17 @@ public class GameplayMenu extends MenuClass {
         spaceBackground.sendToBack();
         staticManager.update();
         staticManager.resetRect(ship.getBounds());
+
+        // Expand ray
+        GDimension raySize = ray.getSize();
+        double rayWidth = raySize.getWidth();
+        double rayHeight = raySize.getHeight();
+        double rayScale = 1.02d;
+        
+        // Do not allow exponential growth
+        if (rayWidth < 1000) {
+            ray.setSize(rayWidth*rayScale, rayHeight*rayScale);
+        }
         ray.update();
 
         staticManager.resetRect(ray.getBounds());

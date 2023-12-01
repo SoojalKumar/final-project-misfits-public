@@ -154,6 +154,8 @@ public class GameplayMenu extends MenuClass {
         staticManager.resetRect(ship.getBounds());
         ray.update();
 
+        staticManager.resetRect(ray.getBounds());
+
 
         // Stop ship movement if about to cross center line
         if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {

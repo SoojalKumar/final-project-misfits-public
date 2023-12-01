@@ -61,7 +61,11 @@ public class StaticImage extends GCompound {
     }
 
     public void resetRegion(int x, int y, int width, int height) {
-        this.buffer.setRGB(x, y, width, height, emptyRGB, 0, 0);
+        try {
+            this.buffer.setRGB(x, y, width, height, emptyRGB, 0, 0);
+        } catch (Exception e) {
+
+        }
     }
 
     public void resetBuffer() {

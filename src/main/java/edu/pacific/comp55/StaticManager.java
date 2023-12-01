@@ -17,11 +17,19 @@ public class StaticManager {
         // staticImage.resetRegion(100, 100, 50, 50);
     }
 
-    public void resetRect(GRectangle area) {
-        int x = (int) area.getX() - (int) staticImage.getX();
-        int y = (int) area.getY();
-        int width = (int) area.getWidth();
-        int height = (int) area.getHeight();
+    public void resetRect(GRectangle resetZone) {
+        // Cull area that exceeds the bounds of the staticImage
+        GRectangle staticArea = staticImage.getBounds();
+        resetZone = resetZone.intersection(staticArea);
+
+        // Do some math to offset x values since the image's (0, 0) is at the
+        // middle of the screen
+        int x = (int) resetZone.getX() - (int) staticImage.getX();
+
+        int y = (int) resetZone.getY();
+        int width = (int) resetZone.getWidth();
+        int height = (int) resetZone.getHeight();
+
         staticImage.resetRegion(x, y, width, height);
     }
 }

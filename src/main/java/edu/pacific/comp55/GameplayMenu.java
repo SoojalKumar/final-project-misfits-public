@@ -11,7 +11,7 @@ import acm.graphics.GRect;
 
 public class GameplayMenu extends MenuClass {
 
-    public static final String RAY_STRING = "images/arc.png";
+    public static final String RAY_FILE = "images/arc.png";
 
     private ShipGrid grid;
     private PlayerSprite player;
@@ -40,7 +40,7 @@ public class GameplayMenu extends MenuClass {
         ship.setLocation(Main.PROGRAM_WIDTH * 3/4, Main.CENTER_Y);
         player.setGrid(grid);
         grid.setPlayer(player);
-        ray = new Projectile(this, RAY_STRING);
+        ray = new Projectile(RAY_FILE);
         ray.setSpeed(9.0d);
 
         this.centerLine = new GLine(Main.CENTER_X, 0, Main.CENTER_X, Main.PROGRAM_HEIGHT);
@@ -95,7 +95,7 @@ public class GameplayMenu extends MenuClass {
             // Disallow ship movement when right-clicking
             isShipAllowedMoving = false;
 
-            ray.addToMenu();
+            add(ray);
             ray.setLocation(ship.getLocation());
             GPoint location = new GPoint(e.getX(), e.getY());
             ray.setDirectionTowards(location);

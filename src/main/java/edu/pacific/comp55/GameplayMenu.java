@@ -4,13 +4,10 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
-
-import acm.graphics.GImage;
 import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 import acm.graphics.GRect;
-import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
 
@@ -23,7 +20,6 @@ public class GameplayMenu extends MenuClass {
     private int obstacleCounter = 100;
     private CenteredImageClass spaceBackground;
     private GRect blackBackground;
-    private ArrayList<StaticImage> statics;
     private ShipSprite ray;
 
     private GRect shipSpriteCollision;
@@ -34,7 +30,6 @@ public class GameplayMenu extends MenuClass {
         player = new PlayerSprite(program);
         ship = new ShipSprite(program, 5.0d);
         grid = new ShipGrid(program);
-        statics = createStatics(); 
 
         player.setLocation(250, 350);
         ship.setSize(50, 50);
@@ -61,29 +56,6 @@ public class GameplayMenu extends MenuClass {
         blackBackground.setFilled(true);
     }
 
-    private ArrayList<StaticImage> createStatics() {
-        ArrayList<StaticImage> newArray = new ArrayList<StaticImage>();
-        int cellSize = 20;
-
-        int widthCount = Main.PROGRAM_WIDTH / 2 / cellSize;
-        int heightCount = Main.PROGRAM_HEIGHT / cellSize;
-
-
-        System.out.println(widthCount);
-        System.out.println(heightCount);
-
-        for (int i = 0; i < widthCount; i++) {
-            for (int j = 0; j < heightCount; j++) {
-                StaticImage test = new StaticImage("images/small blank.png");
-                test.setLocation(Main.CENTER_X + cellSize*i, j*cellSize);
-                test.scale(cellSize / 10);
-                this.push(test);
-                newArray.add(test);
-            }
-        }
-        return newArray;
-    }
-
     private void pushElements() {
         push(player);
         push(ship);
@@ -106,14 +78,14 @@ public class GameplayMenu extends MenuClass {
      */
     @Override
     public void mousePressed(MouseEvent e) {
-        if (e.getButton() == e.BUTTON1) {
+        if (e.getButton() == MouseEvent.BUTTON1) {
             // Enable ship movement on first mouse down of the menu
             isShipAllowedMoving = true;
             GPoint location = new GPoint(e.getX(), e.getY());
             ship.setTargetLocation(location);
         } 
         
-        if (e.getButton() == e.BUTTON3) {
+        if (e.getButton() == MouseEvent.BUTTON3) {
             if (ray == null) {
                 ray = new ShipSprite(program, 9);
                 this.add(ray);
@@ -133,7 +105,7 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void mouseDragged(MouseEvent e) {
 
-        if (e.getButton() != e.BUTTON1) {
+        if (e.getButton() != MouseEvent.BUTTON1) {
             return;
         }
 
@@ -181,25 +153,6 @@ public class GameplayMenu extends MenuClass {
             ray.updateLocation();
         }
 
-        for (StaticImage image : statics) {
-            if (Math.random() < 0.1d) {
-                image.createRandomPixel();
-            }
-
-            GRectangle rec = ship.getBounds();
-            GRectangle imgBounds = image.getBounds();
-            if (ray != null) {
-                GRectangle ra = ray.getBounds();
-            if (ra.intersects(imgBounds)) {
-                image.resetBuffer();
-            }
-
-            }
-
-            if (rec.intersects(imgBounds)) {
-                image.resetBuffer();
-            }         }
-
         // Stop ship movement if about to cross center line
         if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {
             ship.updateLocation();
@@ -209,9 +162,6 @@ public class GameplayMenu extends MenuClass {
         if (obstacles.size() < 100 && obstacleCounter > 100) { // Example: maximum of 5 obstacles
             Obstacle newObstacle = new Obstacle(this, ship, 1.0d); // Adjust speed as needed
             obstacles.add(newObstacle);
-            for (int i = 0; i < statics.size(); i++) {
-                newObstacle.sendBackward();
-            }
             obstacleCounter = 0;
         }
 

@@ -21,6 +21,7 @@ public class GameplayMenu extends MenuClass {
     private CenteredImageClass spaceBackground;
     private GRect blackBackground;
     private ShipSprite ray;
+    private StaticManager staticManager;
 
     private GRect shipSpriteCollision;
     public GameplayMenu(Main program) {
@@ -30,6 +31,7 @@ public class GameplayMenu extends MenuClass {
         player = new PlayerSprite(program);
         ship = new ShipSprite(program, 5.0d);
         grid = new ShipGrid(program);
+        staticManager = new StaticManager(this);
 
         player.setLocation(250, 350);
         ship.setSize(50, 50);
@@ -148,6 +150,8 @@ public class GameplayMenu extends MenuClass {
         shipSpriteCollision.setBounds(ship.getIntendedBounds());
         blackBackground.sendToBack();
         spaceBackground.sendToBack();
+        staticManager.update();
+        staticManager.resetRect(ship.getBounds());
 
         if (ray != null) {
             ray.updateLocation();

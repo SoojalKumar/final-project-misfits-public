@@ -13,6 +13,13 @@ import acm.graphics.GImage;
 
 public class StaticImage extends GCompound {
 
+    public static final int[] emptyRGB = new int[540*720];
+    static {
+        for (int i = 0; i < emptyRGB.length; i++) {
+            emptyRGB[i] = 0x00_00_00_00;
+        }
+    }
+
     private BufferedImage buffer;
     private GImage image;
     private Random randGen = new Random();
@@ -51,6 +58,10 @@ public class StaticImage extends GCompound {
         for (int i = 0; i < count; i++) {
             this.createRandomPixel();
         }
+    }
+
+    public void resetRegion(int x, int y, int width, int height) {
+        this.buffer.setRGB(x, y, width, height, emptyRGB, 0, 0);
     }
 
     public void resetBuffer() {

@@ -183,4 +183,9 @@ public class OxygenMinigame extends MinigameClass {
 		GObject elem = getElementAt(e.getX(), e.getY());
 		cleanFilter(elem);
 	}
+	
+	@Override
+    public void interact() {
+        program.menuManager.unloadOxygen();
+    }
 }

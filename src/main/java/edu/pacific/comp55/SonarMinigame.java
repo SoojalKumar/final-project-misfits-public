@@ -18,17 +18,17 @@ public class SonarMinigame extends MinigameClass {
 	
 	private static final int PROGRAM_WIDTH = 800;
 	private static final int PROGRAM_HEIGHT = 600;
-	private static final int DIAL_CENTER_Y = 305;
-	private static final int DIAL_CENTER_X = 390;
+	private static final int DIAL_CENTER_Y = 320;
+	private static final int DIAL_CENTER_X = 410;
 	private static final int MS = 20;
-	private static final double ROTATION_SPEED = -7.07; //adjust as needed
+	private static final double ROTATION_SPEED = -10; //adjust as needed
 	
 	private RandomGenerator rgen;
 	private AudioPlayer player;
 	private int completionVal;
 	private int currentVal;
 	private boolean mousePressed;
-	private Timer spin; // FOR NATHAN - might be better to link the timers when you merge everything together
+	private Timer spin;  
 	
 	private GRect base;
 	private GOval outline;
@@ -74,7 +74,7 @@ public class SonarMinigame extends MinigameClass {
 	//actionPerformed handles the dial rotation and keeps track of the dial location via an integer value
 	public void actionPerformed(ActionEvent e) {
 		if (mousePressed) { 
-			if (currentVal >= 50) { //modulus 50 for the dial value
+			if (currentVal >= 35) { //modulus 50 for the dial value
 				currentVal = 0;
 			}
 			else {
@@ -121,10 +121,14 @@ public class SonarMinigame extends MinigameClass {
 		
 		//create numbers that represents the dials location
 		ArrayList<GLabel> dialNumbers = new ArrayList<GLabel>() {{
-			add(new GLabel("" + 00, DIAL_CENTER_X, DIAL_CENTER_Y - 170)); //top most
-			add(new GLabel("" + 05, DIAL_CENTER_X + 170, DIAL_CENTER_Y)); //right most
-			add(new GLabel("" + 15, DIAL_CENTER_X - 170, DIAL_CENTER_Y)); //left most
-			add(new GLabel("" + 10, DIAL_CENTER_X, DIAL_CENTER_Y + 170)); //bottom most
+			add(new GLabel("" + 00, DIAL_CENTER_X, DIAL_CENTER_Y - 165)); //top most
+			add(new GLabel("" + 05, DIAL_CENTER_X + 125, DIAL_CENTER_Y - 125));//top-right
+			add(new GLabel("" + 10, DIAL_CENTER_X + 170, DIAL_CENTER_Y)); //right most
+			add(new GLabel("" + 15, DIAL_CENTER_X + 125, DIAL_CENTER_Y + 125));//bottom-right
+			add(new GLabel("" + 20, DIAL_CENTER_X, DIAL_CENTER_Y + 170)); //bottom most
+			add(new GLabel("" + 25, DIAL_CENTER_X - 125, DIAL_CENTER_Y + 125));//bottom-left
+			add(new GLabel("" + 30, DIAL_CENTER_X - 170, DIAL_CENTER_Y)); //left most
+			add(new GLabel("" + 35, DIAL_CENTER_X - 125, DIAL_CENTER_Y - 125));//top-left
 		}};
 		
 		
@@ -138,7 +142,7 @@ public class SonarMinigame extends MinigameClass {
 	public void createObjects() {
 		//Boolean that represent if mouse is pressed, and currentVal represents placement of dial
 		mousePressed = false;
-		currentVal = 0;
+		currentVal = 15;
 		
 		//Timer
 		spin = new Timer(MS, this);
@@ -153,9 +157,9 @@ public class SonarMinigame extends MinigameClass {
 		
 		//random number generator for dial completion value divisible by 5
 		rgen = RandomGenerator.getInstance();
-		completionVal = rgen.nextInt(50);
-		while (completionVal % 5 != 0) {
-			completionVal = rgen.nextInt(50);
+		completionVal = rgen.nextInt(35);
+		while ((completionVal % 5 != 0) && (completionVal != 0)) {
+			completionVal = rgen.nextInt(35);
 		}
 		
 		//Next three are shapes that represent the minigame area. Will be replaced
@@ -165,18 +169,18 @@ public class SonarMinigame extends MinigameClass {
 		
 		dial = new GImage("images/MiniGames/SafeDial.png", 315, 200);
 		dial.setSize(100, 100);
-		dial.setLocation(PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
+		dial.setLocation(PROGRAM_WIDTH/1.9, PROGRAM_HEIGHT/1.9);
 		
 		completionButton = new GOval(215, 150, 50, 50);
 		completionButton.setFilled(true);
 		completionButton.setColor(red);
 		
-		outline = new GOval((PROGRAM_WIDTH / 2) - 150, (PROGRAM_HEIGHT / 2) - 150, 300, 300);
+		outline = new GOval((PROGRAM_WIDTH / 1.9) - 150, (PROGRAM_HEIGHT / 1.9) - 150, 300, 300);
 		
 		add(base);
 		add(dial);
 		add(outline);
 		createLabels();
 		add(completionButton);
-	}
+	}	
 }

@@ -27,8 +27,7 @@ public class SonarMinigame extends MinigameClass {
 	private AudioPlayer player;
 	private int completionVal;
 	private int currentVal;
-	private boolean mousePressed;
-	private Timer spin;  
+	private boolean mousePressed; 
 	
 	private GRect base;
 	private GOval outline;
@@ -65,14 +64,16 @@ public class SonarMinigame extends MinigameClass {
 	}
 	
 	//mouseClicked is only used when players click on the big red button to test completion
+	@Override
 	public void mouseClicked(MouseEvent e) {
 		if (getElementAt(e.getX(), e.getY()) == completionButton) { 
 			checkCompletion();
 		}
 	}
 	
-	//actionPerformed handles the dial rotation and keeps track of the dial location via an integer value
-	public void actionPerformed(ActionEvent e) {
+	//actionPerformed (update) handles the dial rotation and keeps track of the dial location via an integer value
+	@Override
+	public void update() {
 		if (mousePressed) { 
 			if (currentVal >= 35) { //modulus 50 for the dial value
 				currentVal = 0;
@@ -143,10 +144,6 @@ public class SonarMinigame extends MinigameClass {
 		//Boolean that represent if mouse is pressed, and currentVal represents placement of dial
 		mousePressed = false;
 		currentVal = 15;
-		
-		//Timer
-		spin = new Timer(MS, this);
-		spin.start();
 		
 		//audio player
 		player = AudioPlayer.getInstance();

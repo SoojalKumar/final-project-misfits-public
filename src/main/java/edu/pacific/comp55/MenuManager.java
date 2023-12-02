@@ -31,6 +31,19 @@ public class MenuManager {
         currentMenu = startMenu;
     }
 
+    /**
+     * Used for layer control since loading a minigame adds objects, but unloading minigames 
+     */
+    public int getMinigameObjectCount() {
+        int count = 0;
+        count += reactor.getElementCount();
+        count += airlock.getElementCount();
+        count += minigun.getElementCount();
+        count += oxygen.getElementCount();
+        count += sonar.getElementCount();
+        return count;
+    }
+
     public void loadTitle() {
         currentMenu.unload();
         startMenu.load();

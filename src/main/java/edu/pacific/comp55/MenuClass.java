@@ -3,6 +3,8 @@ import java.awt.event.MouseEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
+import org.checkerframework.checker.guieffect.qual.UI;
+
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 
@@ -84,6 +86,19 @@ public abstract class MenuClass {
     public void remove(GObject object) {
         pop(object);
         program.remove(object);
+    }
+
+    /**
+     * Instantly pop and remove all objects in menu
+     * Differs from unload() as that function only hides elements
+     * @param object
+     */
+    public void removeAll() {
+        for (GObject UIElement : UIElements) {
+            program.remove(UIElement);
+        }
+
+        UIElements.removeAll(UIElements);
     }
 
     /**

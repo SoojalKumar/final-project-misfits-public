@@ -2,13 +2,10 @@ package edu.pacific.comp55;
 import java.awt.*;
 import java.awt.Font;
 import java.awt.event.*;
-import javax.swing.Timer;
 
 import acm.graphics.*;
-import acm.program.*;
 import acm.util.RandomGenerator;
 import edu.pacific.comp55.starter.AudioPlayer;
-import javafx.application.Application;
 import javafx.embed.swing.JFXPanel;
 
 import java.util.ArrayList;
@@ -20,7 +17,6 @@ public class SonarMinigame extends MinigameClass {
 	private static final int PROGRAM_HEIGHT = 600;
 	private static final int DIAL_CENTER_Y = 320;
 	private static final int DIAL_CENTER_X = 410;
-	private static final int MS = 20;
 	private static final double ROTATION_SPEED = -10; //adjust as needed
 	
 	private RandomGenerator rgen;
@@ -41,14 +37,8 @@ public class SonarMinigame extends MinigameClass {
 	
 	public SonarMinigame(Main program) {
 		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
+		//createObjects();          //Here is where you would run the program but it completely breaks everything
 	}
-	
-	public void run() {
-		createObjects();
-		//addMouseListeners();
-		Application.launch();
-	}
-	
 	
 	//mousePressed and Released simply handle boolean values for ActionPerformed to use
 	@Override
@@ -105,7 +95,12 @@ public class SonarMinigame extends MinigameClass {
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-			System.exit(0); //will be removed and replaced when integrated into main program
+			/*
+			 * THIS IS WHERE YOU WILL ADD WHATEVER THE MINIGAME AFFECTS
+			 * 
+			 * 
+			 * 
+			 * */
 		}
 		else { //if the dial is on the wrong value
 			System.out.println("Wrong dial value");
@@ -184,5 +179,13 @@ public class SonarMinigame extends MinigameClass {
 		add(outline);
 		createLabels();
 		add(completionButton);
-	}	
+	}
+	
+	// Testing function
+    public static void main(String[] args) {
+        Main program = new Main();
+        program.start();
+        program.menuManager.loadGame();
+        program.menuManager.loadSonar();
+    }
 }

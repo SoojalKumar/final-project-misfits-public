@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
 
 import acm.graphics.*;
-import acm.program.*;
 import edu.pacific.comp55.starter.AudioPlayer;
 import javafx.embed.swing.JFXPanel;
 
@@ -41,6 +40,7 @@ public class OxygenMinigame extends MinigameClass {
 	
 	public OxygenMinigame(Main program) {
 		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
+		//createObjects();		//Here is where you would run the program but it completely breaks everything
 	}
 
 	//creates the "Screws" that will be manipulated throughout this minigame
@@ -133,7 +133,12 @@ public class OxygenMinigame extends MinigameClass {
 			} catch (InterruptedException e1) {
 				e1.printStackTrace();
 			}
-			System.exit(0); //will be removed and replaced when integrated into main program
+			/*
+			 * THIS IS WHERE YOU WILL ADD WHATEVER THE MINIGAME AFFECTS
+			 * 
+			 * 
+			 * 
+			 * */
 		}
 	}
 	
@@ -163,11 +168,6 @@ public class OxygenMinigame extends MinigameClass {
 		screws = createScrews();
 	}
 	
-	public void run() {
-		createObjects();
-	}
-
-	
 	@Override
 	public void mousePressed(MouseEvent e) {
 		GObject elem = getElementAt(e.getX(), e.getY());
@@ -187,5 +187,13 @@ public class OxygenMinigame extends MinigameClass {
 	@Override
     public void interact() {
         program.menuManager.unloadOxygen();
+    }
+	
+	// Testing function
+    public static void main(String[] args) {
+        Main program = new Main();
+        program.start();
+        program.menuManager.loadGame();
+        program.menuManager.loadOxygen();
     }
 }

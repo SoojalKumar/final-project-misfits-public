@@ -14,7 +14,7 @@ import javafx.embed.swing.JFXPanel;
 import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
 
-public class SonarMinigame extends GraphicsProgram {
+public class SonarMinigame extends MinigameClass {
 	
 	private static final int PROGRAM_WIDTH = 800;
 	private static final int PROGRAM_HEIGHT = 600;
@@ -40,10 +40,13 @@ public class SonarMinigame extends GraphicsProgram {
 	// https://stackoverflow.com/a/43277386
 	final JFXPanel fxPanel = new JFXPanel();
 	
+	public SonarMinigame(Main program) {
+		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
+	}
 	
 	public void run() {
 		createObjects();
-		addMouseListeners();
+		//addMouseListeners();
 		Application.launch();
 	}
 	
@@ -62,7 +65,6 @@ public class SonarMinigame extends GraphicsProgram {
 	}
 	
 	//mouseClicked is only used when players click on the big red button to test completion
-	@Override
 	public void mouseClicked(MouseEvent e) {
 		if (getElementAt(e.getX(), e.getY()) == completionButton) { 
 			checkCompletion();
@@ -176,9 +178,5 @@ public class SonarMinigame extends GraphicsProgram {
 		add(outline);
 		createLabels();
 		add(completionButton);
-	}
-
-	public static void main(String[] args) {
-		new SonarMinigame().start();
 	}
 }

@@ -11,6 +11,8 @@ public class MenuManager {
     private ReactorMinigame reactor;
     private AirlockMinigame airlock;
     private MiniGun minigun;
+    private OxygenMinigame oxygen;
+    private SonarMinigame sonar;
 
     MenuManager(Main program) {
         // Initialize menus
@@ -21,6 +23,8 @@ public class MenuManager {
         reactor = new ReactorMinigame(program);
         airlock = new AirlockMinigame(program);
         minigun = new MiniGun(program);
+        oxygen = new OxygenMinigame(program);
+        sonar = new SonarMinigame(program);
 
         startMenu.load();
         currentMenu = startMenu;
@@ -71,6 +75,28 @@ public class MenuManager {
         minigun.unload();
         currentMenu = previousMenu;
     
+    }
+    
+    public void loadOxygen() {
+    	previousMenu = currentMenu;
+        oxygen.load();
+        currentMenu = oxygen;
+    }
+    
+    public void unloadOxygen() {
+        oxygen.unload();
+        currentMenu = previousMenu;
+    }
+    
+    public void loadSonar() {
+    	previousMenu = currentMenu;
+        sonar.load();
+        currentMenu = sonar;
+    }
+    
+    public void unloadSonar() {
+        sonar.unload();
+        currentMenu = previousMenu;
     }
     
     

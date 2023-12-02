@@ -9,7 +9,7 @@ import acm.program.*;
 import edu.pacific.comp55.starter.AudioPlayer;
 import javafx.embed.swing.JFXPanel;
 
-public class OxygenMinigame extends GraphicsProgram {
+public class OxygenMinigame extends MinigameClass {
 	
 	
 	//constant variables
@@ -39,6 +39,10 @@ public class OxygenMinigame extends GraphicsProgram {
 		// https://stackoverflow.com/a/43277386
 	final JFXPanel fxPanel = new JFXPanel();
 	
+	public OxygenMinigame(Main program) {
+		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
+	}
+
 	//creates the "Screws" that will be manipulated throughout this minigame
 	public ArrayList<GOval> createScrews() {
         ArrayList<GOval> screws = new ArrayList<GOval>() {{
@@ -161,7 +165,6 @@ public class OxygenMinigame extends GraphicsProgram {
 	
 	public void run() {
 		createObjects();
-		addMouseListeners();
 	}
 
 	
@@ -179,9 +182,5 @@ public class OxygenMinigame extends GraphicsProgram {
 	public void mouseDragged(MouseEvent e) {
 		GObject elem = getElementAt(e.getX(), e.getY());
 		cleanFilter(elem);
-	}
-	
-	public static void main(String[] args) {
-		new OxygenMinigame().start();
 	}
 }

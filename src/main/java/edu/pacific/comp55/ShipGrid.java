@@ -91,16 +91,16 @@ public class ShipGrid {
 
     // Static HashMap initialization found online
     // https://www.baeldung.com/java-initialize-hashmap
-    public static final HashMap<GridCoord, ShipSystem> SYSTEM_LOCATIONS;
+    public static final HashMap<GridCoord, ShipSystems> SYSTEM_LOCATIONS;
     static {
-        SYSTEM_LOCATIONS = new HashMap<GridCoord, ShipSystem>();
-        SYSTEM_LOCATIONS.put(new GridCoord(4, 5), ShipSystem.REACTOR);
-        SYSTEM_LOCATIONS.put(new GridCoord(4, 2), ShipSystem.HELM);
-        SYSTEM_LOCATIONS.put(new GridCoord(5, 4), ShipSystem.OXYGEN);
-        SYSTEM_LOCATIONS.put(new GridCoord(6, 9), ShipSystem.MINIGUN);
-        SYSTEM_LOCATIONS.put(new GridCoord(2, 9), ShipSystem.ENGINE_L);
-        SYSTEM_LOCATIONS.put(new GridCoord(6, 7), ShipSystem.RADAR);
-        SYSTEM_LOCATIONS.put(new GridCoord(2, 7), ShipSystem.AIRLOCK);
+        SYSTEM_LOCATIONS = new HashMap<GridCoord, ShipSystems>();
+        SYSTEM_LOCATIONS.put(new GridCoord(4, 5), ShipSystems.REACTOR);
+        SYSTEM_LOCATIONS.put(new GridCoord(4, 2), ShipSystems.HELM);
+        SYSTEM_LOCATIONS.put(new GridCoord(5, 4), ShipSystems.OXYGEN);
+        SYSTEM_LOCATIONS.put(new GridCoord(6, 9), ShipSystems.MINIGUN);
+        SYSTEM_LOCATIONS.put(new GridCoord(2, 9), ShipSystems.ENGINE);
+        SYSTEM_LOCATIONS.put(new GridCoord(6, 7), ShipSystems.RADAR);
+        SYSTEM_LOCATIONS.put(new GridCoord(2, 7), ShipSystems.AIRLOCK);
     }
 
     private Main program;
@@ -289,11 +289,11 @@ public class ShipGrid {
         img.setLocation(x, y);
     }
 
-    public ShipSystem getSystemAt(GridCoord coord) {
+    public ShipSystems getSystemAt(GridCoord coord) {
         return SYSTEM_LOCATIONS.get(coord);
     }
 
-    public ShipSystem getSystemAtPlayer() {
+    public ShipSystems getSystemAtPlayer() {
         System.out.println(getSystemAt(getPlayerGridLocation()));
         return getSystemAt(getPlayerGridLocation());
     }

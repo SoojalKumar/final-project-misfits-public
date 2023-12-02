@@ -212,7 +212,7 @@ public class GameplayMenu extends MenuClass {
 
     @Override
     public void interact() {
-        ShipSystem system = grid.getSystemAtPlayer();
+        ShipSystems system = grid.getSystemAtPlayer();
 
         if (system == null) {
             return;

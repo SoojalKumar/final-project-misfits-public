@@ -9,6 +9,7 @@ import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 import acm.graphics.GRect;
+import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
 
@@ -17,7 +18,7 @@ public class GameplayMenu extends MenuClass {
     private ShipGrid grid;
     private PlayerSprite player;
     private ShipSprite ship;
-    private GLine centerLine;
+
     private boolean isShipAllowedMoving = false;
     private ArrayList<Obstacle> obstacles;
     private int obstacleCounter = 100;
@@ -26,7 +27,6 @@ public class GameplayMenu extends MenuClass {
     private Projectile ray;
     private StaticManager staticManager;
 
-    private GRect shipSpriteCollision;
     public GameplayMenu(Main program) {
         super(program);
 
@@ -44,13 +44,7 @@ public class GameplayMenu extends MenuClass {
         ray = new Projectile(RAY_FILE);
         ray.setSpeed(3.0d);
 
-        this.centerLine = new GLine(Main.CENTER_X, 0, Main.CENTER_X, Main.PROGRAM_HEIGHT);
-
         obstacles = new ArrayList<Obstacle>();
-
-        // Debugging for ShipSprite hitbox
-        shipSpriteCollision = new GRect(0, 0);
-        shipSpriteCollision.setColor(Color.RED);
 
         pushElements();
 
@@ -66,8 +60,6 @@ public class GameplayMenu extends MenuClass {
     private void pushElements() {
         push(player);
         push(ship);
-        push(centerLine);
-        push(shipSpriteCollision);
     }
 
     // Override the load function to additionally draw the grid image
@@ -148,10 +140,9 @@ public class GameplayMenu extends MenuClass {
 
     @Override
     public void update() {
-        staticManager.sendToFront();
-        ship.sendToFront();
+        // staticManager.sendToFront();
+        // ship.sendToFront();
         player.animate();
-        shipSpriteCollision.setBounds(ship.getIntendedBounds());
         blackBackground.sendToBack();
         spaceBackground.sendToBack();
         staticManager.update();
@@ -170,11 +161,7 @@ public class GameplayMenu extends MenuClass {
 
         staticManager.resetRect(ray.getBounds());
 
-
-        // Stop ship movement if about to cross center line
-        if (!ship.getIntendedBounds().intersects(centerLine.getBounds())) {
-            ship.updateLocation();
-        }
+        doShipLogic();
 
         // Create a new obstacle only if the number of existing obstacles is below a certain threshold
         if (obstacles.size() < 100 && obstacleCounter > 0) { // Example: maximum of 5 obstacles
@@ -200,6 +187,26 @@ public class GameplayMenu extends MenuClass {
         }
 
         obstacleCounter++;
+    }
+
+    /**
+     * Handles collision logic and ship movement
+     * 
+     * Run in update() function
+     */
+    private void doShipLogic() {
+        GRectangle intendedBounds = ship.getIntendedBounds();
+
+        GRectangle barrier = new GRectangle();
+        barrier.setSize(1, Main.PROGRAM_HEIGHT);
+        barrier.setLocation(Main.CENTER_X, 0);
+
+        // Stop ship movement if about to cross center
+        if (intendedBounds.intersects(barrier)) {
+            return;
+        }
+
+        ship.updateLocation();
     }
 
     @Override

@@ -1,4 +1,5 @@
 package edu.pacific.comp55;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
@@ -47,7 +48,6 @@ public class MenuManager {
         reactor.load();
         currentMenu = reactor;
     }
-    
 
     public void unloadReactor() {
         reactor.unload();
@@ -64,42 +64,40 @@ public class MenuManager {
         airlock.unload();
         currentMenu = previousMenu;
     }
-    
+
     public void loadMiniGun() {
-    	previousMenu = currentMenu;
+        previousMenu = currentMenu;
         minigun.load();
         currentMenu = minigun;
     }
-    
+
     public void unloadMiniGun() {
         minigun.unload();
         currentMenu = previousMenu;
-    
+
     }
-    
+
     public void loadOxygen() {
-    	previousMenu = currentMenu;
+        previousMenu = currentMenu;
         oxygen.load();
         currentMenu = oxygen;
     }
-    
+
     public void unloadOxygen() {
         oxygen.unload();
         currentMenu = previousMenu;
     }
-    
+
     public void loadSonar() {
-    	previousMenu = currentMenu;
+        previousMenu = currentMenu;
         sonar.load();
         currentMenu = sonar;
     }
-    
+
     public void unloadSonar() {
         sonar.unload();
         currentMenu = previousMenu;
     }
-    
-    
 
     public void mousePressed(MouseEvent e) {
         currentMenu.mousePressed(e);
@@ -124,11 +122,11 @@ public class MenuManager {
     }
 
     public void update() {
-        currentMenu.update();
-
         // Continue updating the game if the current menu is a Minigame
         if (currentMenu instanceof MinigameClass) {
             gameplayMenu.update();
         }
+
+        currentMenu.update();
     }
 }

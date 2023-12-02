@@ -1,11 +1,7 @@
 package edu.pacific.comp55;
-import acm.program.*;
 
-import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-import javax.swing.Timer;
-import acm.program.GraphicsProgram;
 import acm.graphics.*;
 import java.awt.event.*;
 public class MiniGun extends MinigameClass{

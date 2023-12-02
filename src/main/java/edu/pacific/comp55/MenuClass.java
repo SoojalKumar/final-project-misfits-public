@@ -3,8 +3,6 @@ import java.awt.event.MouseEvent;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
-import org.checkerframework.checker.guieffect.qual.UI;
-
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 

@@ -1,11 +1,9 @@
 package edu.pacific.comp55;
-import java.awt.Color;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
 import acm.graphics.GDimension;
-import acm.graphics.GLine;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 import acm.graphics.GRect;

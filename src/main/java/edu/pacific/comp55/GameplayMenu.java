@@ -221,6 +221,11 @@ public class GameplayMenu extends MenuClass {
             case MINIGUN:
                 program.menuManager.loadMiniGun();
                 break;
+            case RADAR:
+            	program.menuManager.loadSonar();
+            	break;
+            case OXYGEN:
+            	program.menuManager.loadOxygen();
             default:
                 break;
         }

@@ -41,6 +41,9 @@ public class Projectile extends CenteredImageClass {
     public void setDirectionTowards(GPoint targetLocation) {
         GPoint currentLocation = this.getLocation();
 
+        System.err.println(targetLocation);
+        System.err.println(currentLocation);
+
 		double currentX = currentLocation.getX();
 		double currentY = currentLocation.getY();
 		double targetX = targetLocation.getX();

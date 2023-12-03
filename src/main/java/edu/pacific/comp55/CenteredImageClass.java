@@ -41,10 +41,15 @@ public class CenteredImageClass extends GCompound {
             remove(this.image);
         }
 
-        double width = newImage.getWidth();
-        double height = newImage.getHeight();
-        add(newImage, -width/2, -height/2);
+        add(newImage);
         this.image = newImage;
+        centerImage();
+    }
+
+    public void centerImage() {
+        double width = image.getWidth();
+        double height = image.getHeight();
+        image.setLocation(-width/2, -height/2);
     }
 
     // Compatibility function for Images and BufferedImages (different from
@@ -56,9 +61,11 @@ public class CenteredImageClass extends GCompound {
 
     public final void setSize(double width, double height) {
         image.setSize(width, height);
+        centerImage();
     }
 
     public final void setSize(GDimension size) {
         image.setSize(size.getWidth(), size.getHeight());
+        centerImage();
     }
 }

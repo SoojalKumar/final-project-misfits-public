@@ -72,7 +72,7 @@ public class GameplayMenu extends MenuClass {
      */
     @Override
     public void mousePressed(MouseEvent e) {
-        System.err.println(e);
+
         if (e.getButton() == MouseEvent.BUTTON1) {
             // Enable ship movement on first mouse down of the menu
             isShipAllowedMoving = true;

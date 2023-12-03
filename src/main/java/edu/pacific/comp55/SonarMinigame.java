@@ -40,101 +40,6 @@ public class SonarMinigame extends MinigameClass {
 		//createObjects();          //Here is where you would run the program but it completely breaks everything
 	}
 	
-	//mousePressed and Released simply handle boolean values for ActionPerformed to use
-	@Override
-	public void mousePressed(MouseEvent e) {
-		if (getElementAt(e.getX(), e.getY()) == outline) {
-			mousePressed = true;
-		}
-	}
-	
-	@Override
-	public void mouseReleased(MouseEvent e) {
-		mousePressed = false;
-	}
-	
-	//mouseClicked is only used when players click on the big red button to test completion
-	@Override
-	public void mouseClicked(MouseEvent e) {
-		if (getElementAt(e.getX(), e.getY()) == completionButton) { 
-			checkCompletion();
-		}
-	}
-	
-	//actionPerformed (update) handles the dial rotation and keeps track of the dial location via an integer value
-	@Override
-	public void update() {
-		if (mousePressed) { 
-			if (currentVal >= 35) { //modulus 50 for the dial value
-				currentVal = 0;
-			}
-			else {
-				currentVal++;
-			}
-			player.playSound("sounds/sonarSounds", "SonarLockClick.wav");
-			rotation();
-		}
-	}
-	
-	public void checkCompletion() {
-		//checks to make sure players mouse is on the button and the correct dial range option is selected
-		if ((currentVal > completionVal - 3) && (currentVal < completionVal + 3)) {
-			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");
-			player.playSound("sounds/sonarSounds", "SonarCompletion.mp3");
-			System.out.println("Minigame Completed!");
-			
-			//has the program sleep for a second to play completion sound
-			//https://stackoverflow.com/questions/24104313/how-do-i-make-a-delay-in-java
-			try { 
-				TimeUnit.SECONDS.sleep(1);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
-			}
-			/*
-			 * THIS IS WHERE YOU WILL ADD WHATEVER THE MINIGAME AFFECTS
-			 * 
-			 * 
-			 * 
-			 * */
-		}
-		else { //if the dial is on the wrong value
-			System.out.println("Wrong dial value");
-			player.stopSound("sounds/sonarSounds", "SonarFailure.mp3");
-			player.playSound("sounds/sonarSounds", "SonarFailure.mp3");
-		}
-	}
-	
-	public void rotation() { 
-		// rotates the dial
-		System.out.println(currentVal); 
-		dial.rotate(ROTATION_SPEED);
-	}
-	
-	public void createLabels() {
-		//Display the required number to find
-		codeNum = new GLabel("" + completionVal, 220, 135);
-		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
-		
-		//create numbers that represents the dials location
-		ArrayList<GLabel> dialNumbers = new ArrayList<GLabel>() {{
-			add(new GLabel("" + 00, DIAL_CENTER_X, DIAL_CENTER_Y - 165)); //top most
-			add(new GLabel("" + 05, DIAL_CENTER_X + 125, DIAL_CENTER_Y - 125));//top-right
-			add(new GLabel("" + 10, DIAL_CENTER_X + 170, DIAL_CENTER_Y)); //right most
-			add(new GLabel("" + 15, DIAL_CENTER_X + 125, DIAL_CENTER_Y + 125));//bottom-right
-			add(new GLabel("" + 20, DIAL_CENTER_X, DIAL_CENTER_Y + 170)); //bottom most
-			add(new GLabel("" + 25, DIAL_CENTER_X - 125, DIAL_CENTER_Y + 125));//bottom-left
-			add(new GLabel("" + 30, DIAL_CENTER_X - 170, DIAL_CENTER_Y)); //left most
-			add(new GLabel("" + 35, DIAL_CENTER_X - 125, DIAL_CENTER_Y - 125));//top-left
-		}};
-		
-		
-		for (int i = 0; i < dialNumbers.size(); i++ ) {
-			dialNumbers.get(i).setFont(new Font("Dialog", Font.BOLD, 20));
-			add(dialNumbers.get(i));
-		}
-		add(codeNum);
-	}
-	
 	public void createObjects() {
 		//Boolean that represent if mouse is pressed, and currentVal represents placement of dial
 		mousePressed = false;
@@ -174,6 +79,101 @@ public class SonarMinigame extends MinigameClass {
 		add(outline);
 		createLabels();
 		add(completionButton);
+	}
+	
+	public void createLabels() {
+		//Display the required number to find
+		codeNum = new GLabel("" + completionVal, 220, 135);
+		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
+		
+		//create numbers that represents the dials location
+		ArrayList<GLabel> dialNumbers = new ArrayList<GLabel>() {{
+			add(new GLabel("" + 00, DIAL_CENTER_X, DIAL_CENTER_Y - 165)); //top most
+			add(new GLabel("" + 05, DIAL_CENTER_X + 125, DIAL_CENTER_Y - 125));//top-right
+			add(new GLabel("" + 10, DIAL_CENTER_X + 170, DIAL_CENTER_Y)); //right most
+			add(new GLabel("" + 15, DIAL_CENTER_X + 125, DIAL_CENTER_Y + 125));//bottom-right
+			add(new GLabel("" + 20, DIAL_CENTER_X, DIAL_CENTER_Y + 170)); //bottom most
+			add(new GLabel("" + 25, DIAL_CENTER_X - 125, DIAL_CENTER_Y + 125));//bottom-left
+			add(new GLabel("" + 30, DIAL_CENTER_X - 170, DIAL_CENTER_Y)); //left most
+			add(new GLabel("" + 35, DIAL_CENTER_X - 125, DIAL_CENTER_Y - 125));//top-left
+		}};
+		
+		
+		for (int i = 0; i < dialNumbers.size(); i++ ) {
+			dialNumbers.get(i).setFont(new Font("Dialog", Font.BOLD, 20));
+			add(dialNumbers.get(i));
+		}
+		add(codeNum);
+	}
+	
+	public void rotation() { 
+		// rotates the dial
+		System.out.println(currentVal); 
+		dial.rotate(ROTATION_SPEED);
+	}
+	
+	public void checkCompletion() {
+		//checks to make sure players mouse is on the button and the correct dial range option is selected
+		if ((currentVal > completionVal - 3) && (currentVal < completionVal + 3)) {
+			player.stopSound("sounds/sonarSounds", "SonarCompletion.mp3");
+			player.playSound("sounds/sonarSounds", "SonarCompletion.mp3");
+			System.out.println("Minigame Completed!");
+			
+			//has the program sleep for a second to play completion sound
+			//https://stackoverflow.com/questions/24104313/how-do-i-make-a-delay-in-java
+			try { 
+				TimeUnit.SECONDS.sleep(1);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			/*
+			 * THIS IS WHERE YOU WILL ADD WHATEVER THE MINIGAME AFFECTS
+			 * 
+			 * 
+			 * 
+			 * */
+		}
+		else { //if the dial is on the wrong value
+			System.out.println("Wrong dial value");
+			player.stopSound("sounds/sonarSounds", "SonarFailure.mp3");
+			player.playSound("sounds/sonarSounds", "SonarFailure.mp3");
+		}
+	}
+	
+	//mousePressed and Released simply handle boolean values for ActionPerformed to use
+	@Override
+	public void mousePressed(MouseEvent e) {
+		if (getElementAt(e.getX(), e.getY()) == outline) {
+			mousePressed = true;
+		}
+	}
+	
+	@Override
+	public void mouseReleased(MouseEvent e) {
+		mousePressed = false;
+	}
+	
+	//mouseClicked is only used when players click on the big red button to test completion
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		if (getElementAt(e.getX(), e.getY()) == completionButton) { 
+			checkCompletion();
+		}
+	}
+	
+	//actionPerformed (update) handles the dial rotation and keeps track of the dial location via an integer value
+	@Override
+	public void update() {
+		if (mousePressed) { 
+			if (currentVal >= 35) { //modulus 50 for the dial value
+				currentVal = 0;
+			}
+			else {
+				currentVal++;
+			}
+			player.playSound("sounds/sonarSounds", "SonarLockClick.wav");
+			rotation();
+		}
 	}
 	
 	// Testing function

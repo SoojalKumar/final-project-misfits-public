@@ -13,6 +13,8 @@ public abstract class MenuClass {
 
     protected ArrayList<GObject> UIElements;
     protected Main program;
+    private int count = 0;
+    private boolean isLoaded = false;
 
     // Placeholder events to be overridden
     public void mousePressed(MouseEvent e) { };
@@ -36,9 +38,13 @@ public abstract class MenuClass {
     public void load() {
         for (GObject element : UIElements) {
             // Add elements to the program if not added already
-            program.add(element);
+            if (!isLoaded) {
+                program.add(element);
+                count++;
+            }
             element.setVisible(true);
         }
+        isLoaded = true;
     }
 
     public void unload() {
@@ -84,6 +90,7 @@ public abstract class MenuClass {
     public void remove(GObject object) {
         pop(object);
         program.remove(object);
+        count--;
     }
 
     /**
@@ -97,6 +104,7 @@ public abstract class MenuClass {
         }
 
         UIElements.removeAll(UIElements);
+        count = 0;
     }
 
     /**
@@ -139,5 +147,9 @@ public abstract class MenuClass {
 
     public int getElementCount() {
         return UIElements.size();
+    }
+
+    public int getLoadedElementCount() {
+        return this.count;
     }
 }

@@ -1,4 +1,4 @@
-arguments=--init-script C\:\\Users\\Development\\AppData\\Roaming\\Code\\User\\globalStorage\\redhat.java\\1.25.0\\config_win\\org.eclipse.osgi\\55\\0\\.cp\\gradle\\init\\init.gradle --init-script C\:\\Users\\Development\\AppData\\Roaming\\Code\\User\\globalStorage\\redhat.java\\1.25.0\\config_win\\org.eclipse.osgi\\55\\0\\.cp\\gradle\\protobuf\\init.gradle
+arguments=--init-script C\:\\Users\\nathan\\AppData\\Roaming\\Code\\User\\globalStorage\\redhat.java\\1.25.0\\config_win\\org.eclipse.osgi\\55\\0\\.cp\\gradle\\init\\init.gradle --init-script C\:\\Users\\nathan\\AppData\\Roaming\\Code\\User\\globalStorage\\redhat.java\\1.25.0\\config_win\\org.eclipse.osgi\\55\\0\\.cp\\gradle\\protobuf\\init.gradle
 auto.sync=false
 build.scans.enabled=false
 connection.gradle.distribution=GRADLE_DISTRIBUTION(VERSION(8.1.1))
@@ -6,7 +6,7 @@ connection.project.dir=
 eclipse.preferences.version=1
 encoding/<project>=UTF-8
 gradle.user.home=
-java.home=C\:/Program Files/Java/jre-1.8
+java.home=C\:/Program Files/Java/jdk-17
 jvm.arguments=
 offline.mode=false
 override.workspace.settings=true

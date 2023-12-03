@@ -36,11 +36,11 @@ public class MenuManager {
      */
     public int getMinigameObjectCount() {
         int count = 0;
-        count += reactor.getElementCount();
-        count += airlock.getElementCount();
-        count += minigun.getElementCount();
-        count += oxygen.getElementCount();
-        count += sonar.getElementCount();
+        count += reactor.getLoadedElementCount();
+        count += airlock.getLoadedElementCount();
+        count += minigun.getLoadedElementCount();
+        count += oxygen.getLoadedElementCount();
+        count += sonar.getLoadedElementCount();
         return count;
     }
 
@@ -51,7 +51,7 @@ public class MenuManager {
     }
 
     public void loadGame() {
-        currentMenu.unload();
+        currentMenu.removeAll();
         gameplayMenu.load();
         currentMenu = gameplayMenu;
     }

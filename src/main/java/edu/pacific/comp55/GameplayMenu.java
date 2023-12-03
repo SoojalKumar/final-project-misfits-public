@@ -160,10 +160,14 @@ public class GameplayMenu extends MenuClass {
         if (obstacles.size() < 100 && obstacleCounter > 0) { // Example: maximum of 5 obstacles
             Obstacle newObstacle = new Obstacle(this, ship, 0.1d); // Adjust speed as needed
             obstacles.add(newObstacle);
-            for (int i = 0; i < obstacles.size() + 2 + program.menuManager.getMinigameObjectCount(); i++) {
+
+            int minigameObjCount = program.menuManager.getMinigameObjectCount();
+            for (int i = 0; i < obstacles.size() + minigameObjCount + 2; i++) {
                 newObstacle.sendBackward();
             }
-            obstacleCounter = -100;
+            newObstacle.sendBackward();
+            newObstacle.sendBackward();
+            obstacleCounter = -1000;
         }
 
         // Patch solution for not being able to remove objects while iterating

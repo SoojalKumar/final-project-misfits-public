@@ -39,7 +39,7 @@ public class MiniGun extends MinigameClass{
 	
 	public MiniGun(Main program) {
 		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
-		run();
+		//run();
 	}
 
 

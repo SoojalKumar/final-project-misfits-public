@@ -25,9 +25,9 @@ public class OxygenMinigame extends MinigameClass {
 	
 	//private variables
 	private AudioPlayer player;
-	private GRect ventExterior;
-	private GRect filter;
-	private ArrayList<GOval> screws; //change to CenteredImage when updating models
+	private GImage ventExterior;
+	private GImage filter;
+	private ArrayList<GImage> screws; //change to CenteredImage when updating models
 	
 	private boolean isVentOff;
 	private boolean isVentClean;
@@ -44,16 +44,16 @@ public class OxygenMinigame extends MinigameClass {
 	}
 
 	//creates the "Screws" that will be manipulated throughout this minigame
-	public ArrayList<GOval> createScrews() {
-        ArrayList<GOval> screws = new ArrayList<GOval>() {{
-            add(new GOval(SCREW_LEFT_Y, SCREW_TOP_X, CIRC_SIZE, CIRC_SIZE));
-            add(new GOval(SCREW_LEFT_Y, SCREW_BOT_X, CIRC_SIZE, CIRC_SIZE));
-            add(new GOval(SCREW_RIGHT_Y, SCREW_TOP_X, CIRC_SIZE, CIRC_SIZE));
-            add(new GOval(SCREW_RIGHT_Y, SCREW_BOT_X, CIRC_SIZE, CIRC_SIZE));
+	public ArrayList<GImage> createScrews() {
+        ArrayList<GImage> screws = new ArrayList<GImage>() {{
+            add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_LEFT_Y, SCREW_TOP_X));
+            add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_LEFT_Y, SCREW_BOT_X));
+            add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_RIGHT_Y, SCREW_TOP_X));
+            add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_RIGHT_Y, SCREW_BOT_X));
         }};
         for (int i = 0; i < MAX_SCREWS; i++) {
-            screws.get(i).setFilled(true);
-            add(screws.get(i));
+            screws.get(i).setSize(CIRC_SIZE, CIRC_SIZE);
+        	add(screws.get(i));
         }
         screwCount = 4;
         return screws;
@@ -62,8 +62,8 @@ public class OxygenMinigame extends MinigameClass {
 	//checks to see if the cursor is on a screw, and begins to unscrew/screw if it is
 	//unscrewed screws are set to be invisible, and screwed screws are set to be visible
 	//screwCount keeps a count of total visible screws to check completion of minigame
-	public void unscrewVent(GObject elem) {
-		if ((elem instanceof GOval) && (!isVentOff)) {
+	public void unscrewVent(GObject elem, MouseEvent e) {
+		if ((e.getSource() == screws) && (!isVentOff)) {
 			for (int i = 0; i < MAX_SCREWS; i++) {
 				if (elem == screws.get(i)) {
 					player.stopSound("sounds/oxygenSounds", "OxygenUnscrew.wav");
@@ -110,9 +110,16 @@ public class OxygenMinigame extends MinigameClass {
 		if ((elem == filter) && (isVentOff)) {
 			if (cleanCounter > MAX_CLEAN_COUNTER) {
 				isVentClean = true;
+				filter = new GImage("images/MiniGames/oxygen/mesh1.png");
 			}
 			else {
 				cleanCounter++;
+				if ((cleanCounter > 150) && (cleanCounter < 300)) {
+					filter = new GImage("images/MiniGames/oxygen/mesh3.png");
+				}
+				else if ((cleanCounter > 301) && (cleanCounter < MAX_CLEAN_COUNTER)) {
+					filter = new GImage("images/MiniGames/oxygen/mesh2.png");
+				}
 			}
 			player.playSound("sounds/oxygenSounds", "cleaningVent.wav");
 			System.out.println(cleanCounter);
@@ -146,16 +153,11 @@ public class OxygenMinigame extends MinigameClass {
 		//initialize completion conditions
 		isVentClean = false;
 		
-		Color gray = new Color(128, 128, 128);
-		Color metallicBlue = new Color(50, 82, 123);
+		filter = new GImage("images/MiniGames/oxygen/mesh4.png", PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4);
+		filter.setSize(PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
 		
-		filter = new GRect(PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4, PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
-		filter.setFilled(true);
-		filter.setColor(metallicBlue);
-		
-		ventExterior = new GRect(PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4, PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
-		ventExterior.setFilled(true);
-		ventExterior.setColor(gray);
+		ventExterior = new GImage("images/MiniGames/oxygen/ventImage.png", PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4);
+		ventExterior.setSize(PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
 		
 		add(filter);
 		add(ventExterior);
@@ -171,7 +173,7 @@ public class OxygenMinigame extends MinigameClass {
 	@Override
 	public void mousePressed(MouseEvent e) {
 		GObject elem = getElementAt(e.getX(), e.getY());
-		unscrewVent(elem);
+		unscrewVent(elem, e);
 		
 		if (screwCount == 0) {
 			allowVentMovement(elem);

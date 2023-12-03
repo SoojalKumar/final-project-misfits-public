@@ -64,7 +64,7 @@ public class SonarMinigame extends MinigameClass {
 		base.setFilled(true);
 		base.setColor(gray);
 		
-		dial = new GImage("images/MiniGames/SafeDial.png", 315, 200);
+		dial = new GImage("images/MiniGames/sonar/SafeDial.png", 315, 200);
 		dial.setSize(100, 100);
 		dial.setLocation(PROGRAM_WIDTH/1.9, PROGRAM_HEIGHT/1.9);
 		

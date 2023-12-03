@@ -8,14 +8,14 @@ import java.lang.Math;
 public class ShipSprite extends CenteredImageClass {
 
 	private static final String IMAGE_STRING = "images/SpaceShip/Main Ship - Base - Full health.png";
-	private double movementSpeed;
+	private double speed;
 	private GPoint targetLocation;
 
 	private boolean initialUpdate = true;
 
     public ShipSprite(Main program, double movementSpeed) {
         super(IMAGE_STRING);
-		this.movementSpeed = movementSpeed;
+		this.speed = movementSpeed;
     }
 
 	public void setImage(String file) {
@@ -46,13 +46,13 @@ public class ShipSprite extends CenteredImageClass {
 		double diffY = targetY - currentY;
 
 		// Do not change position if close enough to the target point
-		if (Math.sqrt(diffX * diffX + diffY * diffY) < (movementSpeed + 1)) {
+		if (Math.sqrt(diffX * diffX + diffY * diffY) < (speed + 1)) {
 			return currentLocation;
 		}
 
         double angle = Math.atan2(diffY, diffX);
-		double moveX = Math.cos(angle) * this.movementSpeed;
-		double moveY = Math.sin(angle) * this.movementSpeed;
+		double moveX = Math.cos(angle) * this.speed;
+		double moveY = Math.sin(angle) * this.speed;
 
 		return new GPoint(currentX + moveX, currentY + moveY);
 	}
@@ -70,6 +70,10 @@ public class ShipSprite extends CenteredImageClass {
 		bounds.setLocation(nextX - width/2, nextY - height/2);
 
 		return bounds;
+	}
+
+	public void setSpeed(double speed) {
+		this.speed = speed;
 	}
 
     public void updateLocation() {

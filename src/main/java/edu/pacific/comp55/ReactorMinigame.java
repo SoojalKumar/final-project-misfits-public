@@ -3,9 +3,12 @@ package edu.pacific.comp55;
 import java.awt.Color;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Set;
 
 import acm.graphics.GLabel;
 import acm.graphics.GLine;
+import acm.graphics.GObject;
 import acm.graphics.GPoint;
 import acm.graphics.GRect;
 
@@ -14,41 +17,46 @@ public class ReactorMinigame extends MinigameClass {
     // Constants
     private static final double WIDTH = 400;
     private static final double HEIGHT = 500;
-    private static final ArrayList<String> SYSTEM_TERMINALS = new ArrayList<>() {{
-        add("Lights");
-        add("Engines");
-        add("Weapon");
-        add("Radar");
-        add("Airlock");
-        add("Oxygen");
-    }};
-
-    // Constants for points
     private static final double MARGIN = 30;
     private static final double CIRC_SIZE = 10;
     private static final double SNAP_DIST = 20;
+    private static final ArrayList<ShipSystems> SYSTEM_TERMINALS = new ArrayList<>();
+    static {
+        SYSTEM_TERMINALS.add(ShipSystems.ENGINE);
+        SYSTEM_TERMINALS.add(ShipSystems.MINIGUN);
+        SYSTEM_TERMINALS.add(ShipSystems.RADAR);
+        SYSTEM_TERMINALS.add(ShipSystems.AIRLOCK);
+        SYSTEM_TERMINALS.add(ShipSystems.OXYGEN);
+    }
 
     private GLine line;
     private boolean isStartSnapped = false;
     private boolean isEndSnapped = false;
     private ArrayList<CenteredGOval> startTerminals;
-    private ArrayList<CenteredGOval> endTerminals;
+    private HashMap<CenteredGOval, ShipSystems> endTerminals;
     private ArrayList<GLabel> labels;
     private ArrayList<GLine> connections;
+
+    // Static variables for connection counts
+    static int enginePower = 0;
+    static int weaponPower = 0;
+    static int radarPower = 0;
+    static int airlockPower = 0;
+    static int oxygenPower = 0;
 
     public ReactorMinigame(Main program) {
         super(program, WIDTH, HEIGHT);
 
         startTerminals = new ArrayList<CenteredGOval>();
-        endTerminals = new ArrayList<CenteredGOval>();
+        endTerminals = new HashMap<CenteredGOval, ShipSystems>();
         connections = new ArrayList<GLine>();
 
         startTerminals = createPoints(true, 10);
-        endTerminals = createPoints(false, SYSTEM_TERMINALS.size());
-        labels = createLabels(SYSTEM_TERMINALS);
+        endTerminals = createEndPoints(SYSTEM_TERMINALS);
+        labels = createLabels();
 
         pushPoints(startTerminals);
-        pushPoints(endTerminals);
+        pushPoints(endTerminals.keySet());
         pushLabels(labels);
 
         line = new GLine(0, 0, 0, 0);
@@ -81,14 +89,42 @@ public class ReactorMinigame extends MinigameClass {
         return array;
     }
 
-    private ArrayList<GLabel> createLabels(ArrayList<String> a) {
+    private HashMap<CenteredGOval, ShipSystems> createEndPoints(ArrayList<ShipSystems> systems) {
+        GRect container = super.container;
+        HashMap<CenteredGOval, ShipSystems> hash = new HashMap<CenteredGOval, ShipSystems>();
+
+        double x = calculateCircleX(false);
+
+        int count = systems.size();
+        for (int i = 0; i < count; i++) {
+            CenteredGOval circle = new CenteredGOval(CIRC_SIZE, CIRC_SIZE);
+            circle.setFilled(true);
+
+            // Calculation for y location to produce evenly-spaced dots
+            double offsetY = container.getHeight() * (i + 1) / (count + 1);
+            double y = container.getY() + offsetY;
+
+            circle.setLocation(x, y);
+
+            // Offset location to be centered
+            circle.move(-CIRC_SIZE/2, -CIRC_SIZE/2);
+
+            ShipSystems system = systems.get(i);
+            hash.put(circle, system);
+        }
+
+        return hash;
+    }
+
+    private ArrayList<GLabel> createLabels() {
         ArrayList<GLabel> labels = new ArrayList<GLabel>();
 
-        for (int i = 0; i < a.size(); i++) {
-            CenteredGOval terminal = endTerminals.get(i);
-            String text = SYSTEM_TERMINALS.get(i);
+        for (CenteredGOval terminal : endTerminals.keySet()) {
+            ShipSystems system = endTerminals.get(terminal);
+            String text = system.getString();
 
             GPoint location = terminal.getLocation();
+
             GLabel label = new GLabel(text);
             label.setLocation(location);
             label.move(-20, 30);
@@ -112,6 +148,12 @@ public class ReactorMinigame extends MinigameClass {
         }
     }
 
+    private void pushPoints(Set<CenteredGOval> set) {
+        for (GObject object : set) {
+            push(object);
+        }
+    }
+
     private void pushLabels(ArrayList<GLabel> array) {
         for (GLabel label : array) {
             push(label);
@@ -119,6 +161,22 @@ public class ReactorMinigame extends MinigameClass {
     }
 
     private CenteredGOval snapToOval(double x, double y, ArrayList<CenteredGOval> points) {
+        for (CenteredGOval point : points) {
+            double pointX = point.getX() + CIRC_SIZE/2;
+            double pointY = point.getY() + CIRC_SIZE/2;
+            GPoint p1 = new GPoint(pointX, pointY);
+            GPoint p2 = new GPoint(x, y);
+
+            double dist = getDistanceBetweenPoints(p1, p2);
+
+            if (dist < SNAP_DIST) {
+                return point;
+            }
+        }
+        return null;
+    }
+
+    private CenteredGOval snapToOval(double x, double y, Set<CenteredGOval> points) {
         for (CenteredGOval point : points) {
             double pointX = point.getX() + CIRC_SIZE/2;
             double pointY = point.getY() + CIRC_SIZE/2;
@@ -181,7 +239,7 @@ public class ReactorMinigame extends MinigameClass {
             return;
         }
 
-        CenteredGOval snapEnd = snapToOval(x, y, endTerminals);
+        CenteredGOval snapEnd = snapToOval(x, y, endTerminals.keySet());
         if (snapEnd == null) {
             line.setEndPoint(x, y);
             isEndSnapped = false;
@@ -232,6 +290,43 @@ public class ReactorMinigame extends MinigameClass {
         }
 
         line.setVisible(false);
+        calculatePower();
+    }
+
+    private void calculatePower() {
+        for (CenteredGOval terminal : endTerminals.keySet()) {
+            ShipSystems system = endTerminals.get(terminal);
+
+            int power = 0;
+            for (GLine wire : connections) {
+                if (wire.getBounds().intersects(terminal.getBounds())) {
+                    power ++;
+                }
+            }
+            switch (system) {
+                case AIRLOCK:
+                    airlockPower = power;
+                    break;
+                case ENGINE:
+                    enginePower = power;
+                    break;
+                case HELM:
+                    break;
+                case MINIGUN:
+                    weaponPower = power;
+                    break;
+                case OXYGEN:
+                    oxygenPower = power;
+                    break;
+                case RADAR:
+                    radarPower = power;
+                    break;
+                case REACTOR:
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 
     /**
@@ -293,13 +388,5 @@ public class ReactorMinigame extends MinigameClass {
             return true;
 
         return false;
-    }
-
-    // Testing function
-    public static void main(String[] args) {
-        Main program = new Main();
-        program.start();
-        program.menuManager.loadGame();
-        program.menuManager.loadMinigame(ShipSystems.REACTOR);
     }
 }

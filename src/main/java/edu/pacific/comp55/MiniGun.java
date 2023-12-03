@@ -39,6 +39,7 @@ public class MiniGun extends MinigameClass{
 	
 	public MiniGun(Main program) {
 		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
+		run();
 	}
 
 
@@ -236,7 +237,7 @@ public class MiniGun extends MinigameClass{
 		return loaded;
 	}
 	
-	
+	// for testing purposes
 	public static void main(String[] args) {
 		  Main program = new Main();
 	        program.start();

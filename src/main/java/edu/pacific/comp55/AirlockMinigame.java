@@ -138,16 +138,11 @@ public class AirlockMinigame extends MinigameClass {
         return null;
     }
 
-    @Override
-    public void interact() {
-        program.menuManager.unloadAirlock();
-    }
-
     // Testing function
     public static void main(String[] args) {
         Main program = new Main();
         program.start();
         program.menuManager.loadGame();
-        program.menuManager.loadAirlock();
+        program.menuManager.loadMinigame(ShipSystems.AIRLOCK);
     }
 }

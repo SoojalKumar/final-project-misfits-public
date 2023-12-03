@@ -184,16 +184,11 @@ public class OxygenMinigame extends MinigameClass {
 		cleanFilter(elem);
 	}
 	
-	@Override
-    public void interact() {
-        program.menuManager.unloadOxygen();
-    }
-	
 	// Testing function
     public static void main(String[] args) {
         Main program = new Main();
         program.start();
         program.menuManager.loadGame();
-        program.menuManager.loadOxygen();
+        program.menuManager.loadMinigame(ShipSystems.OXYGEN);
     }
 }

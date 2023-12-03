@@ -3,6 +3,8 @@ package edu.pacific.comp55;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
+import org.checkerframework.checker.units.qual.s;
+
 public class MenuManager {
 
     public MenuClass currentMenu;
@@ -56,59 +58,44 @@ public class MenuManager {
         currentMenu = gameplayMenu;
     }
 
-    public void loadReactor() {
+    public void loadMinigame(ShipSystems system) {
         previousMenu = currentMenu;
-        reactor.load();
-        currentMenu = reactor;
+        switch (system) {
+            case AIRLOCK:
+                airlock.load();
+                currentMenu = airlock;
+                break;
+            case ENGINE:
+                // Placeholder
+                airlock.load();
+                currentMenu = airlock;
+                break;
+            case HELM:
+                // Placeholder
+                airlock.load();
+                currentMenu = airlock;
+                break;
+            case MINIGUN:
+                minigun.load();
+                currentMenu = minigun;
+                break;
+            case OXYGEN:
+                oxygen.load();
+                currentMenu = oxygen;
+                break;
+            case RADAR:
+                sonar.load();
+                currentMenu = sonar;
+                break;
+            case REACTOR:
+                reactor.load();
+                currentMenu = reactor;
+                break;
+        }
     }
 
-    public void unloadReactor() {
-        reactor.unload();
-        currentMenu = previousMenu;
-    }
-
-    public void loadAirlock() {
-        previousMenu = currentMenu;
-        airlock.load();
-        currentMenu = airlock;
-    }
-
-    public void unloadAirlock() {
-        airlock.unload();
-        currentMenu = previousMenu;
-    }
-
-    public void loadMiniGun() {
-        previousMenu = currentMenu;
-        minigun.load();
-        currentMenu = minigun;
-    }
-
-    public void unloadMiniGun() {
-        minigun.unload();
-        currentMenu = previousMenu;
-
-    }
-
-    public void loadOxygen() {
-        previousMenu = currentMenu;
-        oxygen.load();
-        currentMenu = oxygen;
-    }
-
-    public void unloadOxygen() {
-        oxygen.unload();
-        currentMenu = previousMenu;
-    }
-
-    public void loadSonar() {
-        previousMenu = currentMenu;
-        sonar.load();
-        currentMenu = sonar;
-    }
-
-    public void unloadSonar() {
-        sonar.unload();
+    public void unloadMinigame() {
+        currentMenu.unload();
         currentMenu = previousMenu;
     }
 

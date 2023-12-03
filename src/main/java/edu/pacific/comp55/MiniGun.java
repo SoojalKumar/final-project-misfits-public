@@ -141,14 +141,6 @@ public class MiniGun extends MinigameClass{
 		 
 	 }
 	
-	
-	
-	 @Override
-	    public void interact() {
-	        program.menuManager.unloadMiniGun();
-	    }
-	 
-
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
 		if (loaded == true) {
@@ -249,6 +241,6 @@ public class MiniGun extends MinigameClass{
 		  Main program = new Main();
 	        program.start();
 	        program.menuManager.loadGame();
-	        program.menuManager.loadMiniGun();
+	        program.menuManager.loadMinigame(ShipSystems.MINIGUN);
 	}
 }

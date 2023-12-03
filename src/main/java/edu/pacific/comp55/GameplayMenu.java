@@ -218,24 +218,6 @@ public class GameplayMenu extends MenuClass {
             return;
         }
 
-        switch (system) {
-            case REACTOR:
-                program.menuManager.loadReactor();
-                // Unloading handled within the minigame
-                break;
-            case AIRLOCK:
-                program.menuManager.loadAirlock();
-                break;
-            case MINIGUN:
-                program.menuManager.loadMiniGun();
-                break;
-            case RADAR:
-            	program.menuManager.loadSonar();
-            	break;
-            case OXYGEN:
-            	program.menuManager.loadOxygen();
-            default:
-                break;
-        }
+        program.menuManager.loadMinigame(system);
     }
 }

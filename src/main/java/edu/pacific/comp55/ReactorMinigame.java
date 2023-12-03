@@ -234,11 +234,6 @@ public class ReactorMinigame extends MinigameClass {
         line.setVisible(false);
     }
 
-    @Override
-    public void interact() {
-        program.menuManager.unloadReactor();
-    }
-
     /**
      * Adds a given GLine to both the GraphicsProgram and the lines
      * ArrayList
@@ -305,6 +300,6 @@ public class ReactorMinigame extends MinigameClass {
         Main program = new Main();
         program.start();
         program.menuManager.loadGame();
-        program.menuManager.loadReactor();
+        program.menuManager.loadMinigame(ShipSystems.REACTOR);
     }
 }

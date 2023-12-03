@@ -76,11 +76,6 @@ public class SonarMinigame extends MinigameClass {
 		}
 	}
 	
-	@Override
-    public void interact() {
-        program.menuManager.unloadSonar();
-    }
-	
 	public void checkCompletion() {
 		//checks to make sure players mouse is on the button and the correct dial range option is selected
 		if ((currentVal > completionVal - 3) && (currentVal < completionVal + 3)) {
@@ -186,6 +181,6 @@ public class SonarMinigame extends MinigameClass {
         Main program = new Main();
         program.start();
         program.menuManager.loadGame();
-        program.menuManager.loadSonar();
+        program.menuManager.loadMinigame(ShipSystems.RADAR);
     }
 }

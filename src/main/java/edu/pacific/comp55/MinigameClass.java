@@ -52,4 +52,9 @@ public abstract class MinigameClass extends MenuClass {
     	GPoint pos = new GPoint(x, y);
     	return this.getElementAt(pos);
     }
+
+    @Override
+    public void interact() {
+        program.menuManager.unloadMinigame();
+    }
 }

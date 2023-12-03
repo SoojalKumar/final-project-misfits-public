@@ -2,6 +2,7 @@ package edu.pacific.comp55;
 
 import acm.graphics.GDimension;
 import acm.graphics.GPoint;
+import acm.graphics.GRectangle;
 
 /**
  * General class for a projectile that moves in a straight line towards a point
@@ -50,5 +51,11 @@ public class Projectile extends CenteredImageClass {
         double angle = Math.atan2(diffY, diffX);
 		velX = Math.cos(angle) * this.movementSpeed;
 		velY = Math.sin(angle) * this.movementSpeed;
+    }
+
+    public boolean isOverlappingWindow() {
+        GRectangle thisBounds = this.getBounds();
+
+        return thisBounds.intersects(Main.WINDOW_BOUNDS);
     }
 }

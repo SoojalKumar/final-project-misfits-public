@@ -1,4 +1,5 @@
 package edu.pacific.comp55;
+import acm.graphics.GRectangle;
 import acm.program.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -12,11 +13,10 @@ public class Main extends GraphicsProgram {
     public static final int CENTER_X = PROGRAM_WIDTH / 2;
     public static final int CENTER_Y = PROGRAM_HEIGHT / 2;
     public static final int TICKS_PER_SECOND = 60;
+    public static final GRectangle WINDOW_BOUNDS = new GRectangle(0, 0, PROGRAM_WIDTH, PROGRAM_HEIGHT);
 
     // Objects
     public MenuManager menuManager;
-
-    // Obstacle list and timer
 
     // Core timer
     private Timer clock;

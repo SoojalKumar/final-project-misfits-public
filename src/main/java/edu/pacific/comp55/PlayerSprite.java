@@ -3,28 +3,21 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
-import acm.graphics.GImage;
-import acm.graphics.GPoint;
-import javafx.embed.swing.SwingFXUtils;
 
-@SuppressWarnings("unused")
 public class PlayerSprite extends CenteredImageClass {
-	
-	// SpriteSheet Constants
+
 	private static final String SPRITE_SHEET = "images/Player/space man.png";
 	private static final int SPRITE_WIDTH = 340;
 	private static final int SPRITE_HEIGHT = 500;
+	private static final int ANIMATION_DELAY = 3;
 
-	private Main program;
 	private BufferedImage spriteSheet;
 	private int animation = 0;
 	private float movementAmount; // Movement amount in pixels
-	private GPoint gridLocation;
-	private ShipGrid grid;
+	private int animationCounter = 0;
 
     public PlayerSprite(Main program) {
         super(SPRITE_SHEET);
-		this.program = program;
         this.movementAmount = ShipGrid.SQUARE_SIZE;
 
 		try {
@@ -45,56 +38,35 @@ public class PlayerSprite extends CenteredImageClass {
 			animation = 0;
 		}
 
-		int x = SPRITE_WIDTH * animation;
-		int y = 0;
-		int width = SPRITE_WIDTH;
-		int height = SPRITE_HEIGHT;
-		BufferedImage sprite = spriteSheet.getSubimage(x, y, width, height);
-		this.setImage(sprite);
-		
-		animation++;
+		if (animationCounter > ANIMATION_DELAY) {
+
+			int x = SPRITE_WIDTH * animation;
+			int y = 0;
+			int width = SPRITE_WIDTH;
+			int height = SPRITE_HEIGHT;
+			BufferedImage sprite = spriteSheet.getSubimage(x, y, width, height);
+			this.setImage(sprite);
+
+			animation++;
+			animationCounter = 0;
+		}
+		animationCounter++;
 	}
 
-	private BufferedImage flipImage(BufferedImage image) {
-		// TODO
-		// https://stackoverflow.com/questions/23457754/how-to-flip-bufferedimage-in-java
-
-		return image;
-	}
-
-	public void setGrid(ShipGrid grid) {
-		this.grid = grid;
-	}
-
-	// Movement functions
-	public void moveLeft() {
-		moveDir(Direction.LEFT);
-	}
-	public void moveDown() {
-		moveDir(Direction.DOWN);
-	}
-	public void moveRight() {
-		moveDir(Direction.RIGHT);
-	}
-	public void moveUp() {
-		moveDir(Direction.UP);
-	}
-	public void moveDir(Direction dir) {
-		if (grid.canObjectMove(this.getLocation(), dir)) {
-			switch (dir) {
-				case LEFT:
-					this.move(-movementAmount, 0);
-					break;
-				case DOWN:
-					this.move(0, movementAmount);
-					break;
-				case UP:
-					this.move(0, -movementAmount);
-					break;
-				case RIGHT:
-					this.move(movementAmount, 0);
-					break;
-			}
+	public void move(Direction dir) {
+		switch (dir) {
+			case LEFT:
+				this.move(-movementAmount, 0);
+				break;
+			case DOWN:
+				this.move(0, movementAmount);
+				break;
+			case UP:
+				this.move(0, -movementAmount);
+				break;
+			case RIGHT:
+				this.move(movementAmount, 0);
+				break;
 		}
 	}
 }

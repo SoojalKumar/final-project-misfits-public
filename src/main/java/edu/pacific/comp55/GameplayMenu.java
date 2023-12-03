@@ -3,7 +3,6 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
-import acm.graphics.GDimension;
 import acm.graphics.GObject;
 import acm.graphics.GPoint;
 import acm.graphics.GRect;
@@ -11,7 +10,7 @@ import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
 
-    public static final String RAY_FILE = "images/arc.png";
+    public static final String BACKGROUND_IMAGE = "images//spr_background_space.png";
 
     private ShipGrid grid;
     private PlayerSprite player;
@@ -22,7 +21,7 @@ public class GameplayMenu extends MenuClass {
     private int obstacleCounter = 100;
     private CenteredImageClass spaceBackground;
     private GRect blackBackground;
-    private Projectile ray;
+    private RayProjectile ray;
     private StaticManager staticManager;
 
     public GameplayMenu(Main program) {
@@ -31,43 +30,41 @@ public class GameplayMenu extends MenuClass {
         // Initialize elements
         player = new PlayerSprite(program);
         ship = new ShipSprite(program, 0.5d);
-        grid = new ShipGrid(program);
+        grid = new ShipGrid();
+        obstacles = new ArrayList<Obstacle>();
         staticManager = new StaticManager(this);
+        ray = new RayProjectile();
+        spaceBackground = new CenteredImageClass(BACKGROUND_IMAGE);
+        blackBackground = new GRect(Main.PROGRAM_WIDTH / 2, Main.PROGRAM_HEIGHT);
 
-        player.setLocation(250, 350);
         ship.setSize(50, 50);
         ship.setLocation(Main.PROGRAM_WIDTH * 3/4, Main.PROGRAM_HEIGHT * 7/8);
-        player.setGrid(grid);
-        grid.setPlayer(player);
-        ray = new Projectile(RAY_FILE);
-        ray.setSpeed(3.0d);
 
-        obstacles = new ArrayList<Obstacle>();
+        grid.setLocation(Main.CENTER_X/2, Main.CENTER_Y);
+        player.setLocation(270, 400);
+        // player.setLocation(grid.convertGridToPixel(4, 6));
+        spaceBackground.setLocation(Main.CENTER_X * 1.5, Main.CENTER_Y);
+        blackBackground.setFilled(true);
 
         pushElements();
-
-        spaceBackground = new CenteredImageClass("images//spr_background_space.png");
-        push(spaceBackground);
-        spaceBackground.setLocation(Main.CENTER_X * 1.5, Main.CENTER_Y);
-
-        blackBackground = new GRect(Main.PROGRAM_WIDTH / 2, Main.PROGRAM_HEIGHT);
-        push(blackBackground);
-        blackBackground.setFilled(true);
     }
 
     private void pushElements() {
-        push(player);
+        // Right side
+        push(spaceBackground);
+        push(ray);
+        push(staticManager.getStaticImage());
         push(ship);
+
+        // Left side
+        push(blackBackground);
+        push(grid.getImage());
+        push(player);
     }
 
-    // Override the load function to additionally draw the grid image
     @Override
     public void load() {
-        grid.draw();
-        for (GObject element : super.UIElements) {
-            program.add(element);
-        }
-        grid.setPlayerPosition();
+        super.load();
     }
 
     /*
@@ -75,6 +72,7 @@ public class GameplayMenu extends MenuClass {
      */
     @Override
     public void mousePressed(MouseEvent e) {
+        System.err.println(e);
         if (e.getButton() == MouseEvent.BUTTON1) {
             // Enable ship movement on first mouse down of the menu
             isShipAllowedMoving = true;
@@ -86,11 +84,9 @@ public class GameplayMenu extends MenuClass {
             // Disallow ship movement when right-clicking
             isShipAllowedMoving = false;
 
-            add(ray);
             ray.setLocation(ship.getLocation());
             GPoint clickPosition = new GPoint(e.getX(), e.getY());
-            ray.setDirectionTowards(clickPosition);
-            ray.resetSize();
+            ray.shootTowards(clickPosition);
         }
     }
 
@@ -116,45 +112,44 @@ public class GameplayMenu extends MenuClass {
 		// This movement logic used this StackOverflow question
 		// https://stackoverflow.com/q/10907116
 		int key = e.getKeyCode();
+        Direction intendedDirection = null;
 		switch (key) {
 			case KeyEvent.VK_W:
 			case KeyEvent.VK_UP:
-			 	player.moveUp();
+                intendedDirection = Direction.UP;
 				break;
 			case KeyEvent.VK_A:
 			case KeyEvent.VK_LEFT:
-				player.moveLeft();
+                intendedDirection = Direction.LEFT;
 				break;
 			case KeyEvent.VK_S:
 			case KeyEvent.VK_DOWN:
-			 	player.moveDown();
+                intendedDirection = Direction.DOWN;
 				break;
 			case KeyEvent.VK_D:
 			case KeyEvent.VK_RIGHT:
-				player.moveRight();
+                intendedDirection = Direction.RIGHT;
 				break;
+            default:
+                intendedDirection = null;
 		}
+
+        if (intendedDirection == null) {
+            return;
+        }
+
+
+        if (grid.canObjectMove(player.getLocation(), intendedDirection)) {
+            player.move(intendedDirection);
+        }
     }
 
     @Override
     public void update() {
-        // staticManager.sendToFront();
-        // ship.sendToFront();
         player.animate();
-        blackBackground.sendToBack();
-        spaceBackground.sendToBack();
         staticManager.update();
         staticManager.resetRect(ship.getBounds());
 
-        // Expand ray
-        GDimension raySize = ray.getSize();
-        double rayWidth = raySize.getWidth();
-        double rayHeight = raySize.getHeight();
-        
-        // Do not allow excessive growth
-        if (rayWidth < 2000) {
-            ray.setSize(rayWidth+1, rayHeight+0.25);
-        }
         ray.update();
 
         staticManager.resetRect(ray.getBounds());
@@ -212,7 +207,8 @@ public class GameplayMenu extends MenuClass {
 
     @Override
     public void interact() {
-        ShipSystems system = grid.getSystemAtPlayer();
+        GridCoord playerCoord = grid.convertPixelToGrid(player.getLocation());
+        ShipSystems system = grid.getSystemAt(playerCoord);
 
         if (system == null) {
             return;

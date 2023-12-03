@@ -103,56 +103,57 @@ public class ShipGrid {
         SYSTEM_LOCATIONS.put(new GridCoord(2, 7), ShipSystems.AIRLOCK);
     }
 
-    private Main program;
-    private GImage img;
-    private PlayerSprite player;
+    private CenteredImageClass img;
 
-    public ShipGrid(Main program) {
-        this.program = program;
-        this.img = new GImage(GRID_IMAGE);
+    public ShipGrid() {
+        this.img = new CenteredImageClass(GRID_IMAGE);
     }
 
-    public void draw() {
-        program.add(img);
-        centerImage();
+    public CenteredImageClass getImage() {
+        return this.img;
     }
 
-    /**
-     * Sets the player image to the PLAYER_START coordinate position.
-     */
-    public void setPlayerPosition() {
-        // Get the intended coordinate location
-        double x = PLAYER_START.getX();
-        double y = PLAYER_START.getY();
-
-        // Calculate pixel offset based on current location of image
-        // The grid image will likely not be at (0, 0) pixels of the window
-        centerImage();
-        double offsetX = SQUARE_SIZE - img.getX();
-        double offsetY = SQUARE_SIZE - img.getY();
-
-        // Convert the coordinate location into pixels and apply pixel offset
-        GPoint pixelCoords = new GPoint(x * SQUARE_SIZE - offsetX, y * SQUARE_SIZE - offsetY);
-
-        // Move pixels to be centered on the grid square
-        pixelCoords = squareOffset(pixelCoords);
-
-        player.setLocation(pixelCoords);
+    public void setLocation(double x, double y) {
+        this.img.setLocation(x, y);
     }
 
-    public void setPlayer(PlayerSprite player) {
-        this.player = player;
-    }
+    // /**
+    //  * Sets the player image to the PLAYER_START coordinate position.
+    //  */
+    // public void setPlayerPosition() {
+    //     // Get the intended coordinate location
+    //     double x = PLAYER_START.getX();
+    //     double y = PLAYER_START.getY();
 
-    /**
-     * Returns the grid location of the player
-     * 
-     * @return GridCoords
-     */
-    public GridCoord getPlayerGridLocation() {
-        GPoint playerPixelLocation = player.getLocation();
-        return convertPixelToGrid(playerPixelLocation);
-    }
+    //     // Calculate pixel offset based on current location of image
+    //     // The grid image will likely not be at (0, 0) pixels of the window
+    //     // centerImage();
+    //     double offsetX = SQUARE_SIZE - img.getX();
+    //     double offsetY = SQUARE_SIZE - img.getY();
+
+    //     // Convert the coordinate location into pixels and apply pixel offset
+    //     GPoint pixelCoords = new GPoint(x * SQUARE_SIZE - offsetX, y * SQUARE_SIZE - offsetY);
+
+    //     // Move pixels to be centered on the grid square
+    //     pixelCoords = squareOffset(pixelCoords);
+
+    //     player.setLocation(pixelCoords);
+    // }
+
+    // public void setPlayer(PlayerSprite player) {
+    //     this.player = player;
+    //     setPlayerPosition();
+    // }
+
+    // /**
+    //  * Returns the grid location of the player
+    //  * 
+    //  * @return GridCoords
+    //  */
+    // public GridCoord getPlayerGridLocation() {
+    //     GPoint playerPixelLocation = player.getLocation();
+    //     return convertPixelToGrid(playerPixelLocation);
+    // }
 
     /**
      * Given a GPoint representing a pixel location, returns a GPoint describing
@@ -172,6 +173,23 @@ public class ShipGrid {
                 Math.floor(x / ShipGrid.SQUARE_SIZE),
                 Math.floor(y / ShipGrid.SQUARE_SIZE));
         return gridLocation;
+    }
+
+    public GPoint convertGridToPixel(double gridX, double gridY) {
+        double pixelX = gridX * SQUARE_SIZE;
+        double pixelY = gridY * SQUARE_SIZE;
+
+        double offsetXPixels = img.getX();
+        double offsetYPixels = img.getY();
+
+        return new GPoint(pixelX + offsetXPixels, pixelY + offsetYPixels);
+    }
+
+    public GPoint convertGridToPixel(GridCoord coord) {
+        double x = coord.getX();
+        double y = coord.getY();
+
+        return convertGridToPixel(x, y);
     }
 
     /**
@@ -205,10 +223,10 @@ public class ShipGrid {
      * 
      * @param pixelLocation
      * @param dir
-     * @return
+     * @return if can move
      */
     public boolean canObjectMove(GPoint pixelLocation, Direction dir) {
-        GridCoord gridLocation = getPlayerGridLocation();
+        GridCoord gridLocation = convertPixelToGrid(pixelLocation);
         return canObjectMove(gridLocation, dir);
     }
 
@@ -293,10 +311,10 @@ public class ShipGrid {
         return SYSTEM_LOCATIONS.get(coord);
     }
 
-    public ShipSystems getSystemAtPlayer() {
-        System.out.println(getSystemAt(getPlayerGridLocation()));
-        return getSystemAt(getPlayerGridLocation());
-    }
+    // public ShipSystems getSystemAtPlayer() {
+    //     System.out.println(getSystemAt(getPlayerGridLocation()));
+    //     return getSystemAt(getPlayerGridLocation());
+    // }
 
     // Testing function
     public static void main(String[] args) {

@@ -157,7 +157,7 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void update() {
         player.animate();
-        // staticManager.update();
+        staticManager.update();
         staticManager.resetRect(ship.getBounds());
 
         ray.update();
@@ -167,24 +167,17 @@ public class GameplayMenu extends MenuClass {
         doShipLogic();
 
         if (obstacleCounter > 0) {
-            Obstacle newObstacle = new Obstacle(this, ship, 0.2d);
+            Obstacle newObstacle = new Obstacle(this, ship, 2.2d);
             obstacles.add(newObstacle);
-            if(obstacles.size() > 15) {
-                Obstacle remove = obstacles.get(0);
-                obstacles.remove(remove);
-                this.remove(remove);
-            }
 
-            int minigameObjCount = program.menuManager.getMinigameObjectCount();
-            minigameObjCount = program.menuManager.currentMenu.getLoadedElementCount();
-            for (int i = 0; i < obstacles.size() + 5; i++) {
+            int minigameObjCount = program.menuManager.currentMenu.getLoadedElementCount();
+            for (int i = 0; i < obstacles.size() + minigameObjCount + 5; i++) {
                 newObstacle.sendBackward();
             }
 
-            obstacleCounter = -300;
+            obstacleCounter = -30;
         }
 
-        System.err.println(obstacles.size());
         for (Obstacle obstacle : obstacles) {
             obstacle.update();
             if (obstacle.isCollidingShip()) {

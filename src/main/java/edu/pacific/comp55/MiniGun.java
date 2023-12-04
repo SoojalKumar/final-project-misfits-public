@@ -39,7 +39,7 @@ public class MiniGun extends MinigameClass{
 	
 	public MiniGun(Main program) {
 		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
-		//run();
+		run();
 	}
 
 
@@ -54,9 +54,9 @@ public class MiniGun extends MinigameClass{
 		fullbattery.setSize(convertX(10000) , convertY(10000));
 		deadbattery.setSize(convertX(10000) , convertY(10000));
 		charger.setSize(convertX(10000) , convertY(10000));
-		add(gun);
-		add(fullbattery);
-		add(charger);
+		push(gun);
+		push(fullbattery);
+		push(charger);
 //		addMouseListeners();
 //		addKeyListeners();
 		drawGridLines();
@@ -77,8 +77,8 @@ public class MiniGun extends MinigameClass{
 	public void mousePressed(MouseEvent e) {
 		lastx = e.getX();
 		lasty = e.getY();
-		toDrag = getElementAt(e.getX(),e.getY());
-		check = getElementAt(e.getX(),e.getY());
+		toDrag = getUIElementAt(e);
+		check = getUIElementAt(e);
 		System.out.println(toDrag);
 
 	}
@@ -118,7 +118,7 @@ public class MiniGun extends MinigameClass{
 //			someTimerVar.setInitialDelay(2000);
 //			someTimerVar.start();
 			if (Add_dead_battery == false) {
-			add(fullbattery);
+			push(fullbattery);
 			Add_dead_battery  = true;
 			}
 
@@ -132,7 +132,7 @@ public class MiniGun extends MinigameClass{
 		if (loaded = true) {
 		
 		if (Add_dead_battery) {
-		 add(deadbattery);
+		 push(deadbattery);
 		 Add_dead_battery = false;
 		}
 		 loaded = false;
@@ -185,14 +185,14 @@ public class MiniGun extends MinigameClass{
 		int j = 0;
 		
 		for(int i =0; i <= 5; i++) {
-			add(line = new GLine (j,0,j,PROGRAM_HEIGHT));
+			push(line = new GLine (j,0,j,PROGRAM_HEIGHT));
 			j = j + (PROGRAM_HEIGHT/5);
 		}
 		
 		j = 0;
 		
 		for(int i =0; i <=5; i++) {
-			add(line = new GLine (0,j,PROGRAM_WIDTH,j));
+			push(line = new GLine (0,j,PROGRAM_WIDTH,j));
 			j = j + (PROGRAM_WIDTH/5);
 		}
 		

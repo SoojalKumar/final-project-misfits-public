@@ -62,6 +62,7 @@ public class MiniGun extends MinigameClass{
 		push(fullbattery);
 		push(charger);
 		
+		
 //		addMouseListeners();
 //		addKeyListeners();
 		drawGridLines();
@@ -105,6 +106,7 @@ public class MiniGun extends MinigameClass{
 	
 	@Override
 	public void mouseReleased(MouseEvent e) {
+//		GObject elem = getUIElementAt(e);
 		location = convertXYToLocation(e.getX(),e.getY());
 	if (check == fullbattery) {
 		if (location.equals(gunlocation)) {
@@ -134,6 +136,7 @@ public class MiniGun extends MinigameClass{
 	
 	
 	 public void actionPerformed(ActionEvent e) {
+		 
 		if (loaded = true) {
 		
 		if (Add_dead_battery) {

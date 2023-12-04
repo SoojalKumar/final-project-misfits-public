@@ -157,7 +157,7 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void update() {
         player.animate();
-        staticManager.update();
+        // staticManager.update();
         staticManager.resetRect(ship.getBounds());
 
         ray.update();
@@ -166,35 +166,31 @@ public class GameplayMenu extends MenuClass {
 
         doShipLogic();
 
-        // Create a new obstacle only if the number of existing obstacles is below a
-        // certain threshold
         if (obstacleCounter > 0) {
-            Obstacle newObstacle = new Obstacle(this, ship, 0.1d); // Adjust speed as needed
+            Obstacle newObstacle = new Obstacle(this, ship, 0.2d);
             obstacles.add(newObstacle);
+            if(obstacles.size() > 15) {
+                Obstacle remove = obstacles.get(0);
+                obstacles.remove(remove);
+                this.remove(remove);
+            }
 
             int minigameObjCount = program.menuManager.getMinigameObjectCount();
-            for (int i = 0; i < obstacles.size() + minigameObjCount + 3; i++) {
+            minigameObjCount = program.menuManager.currentMenu.getLoadedElementCount();
+            for (int i = 0; i < obstacles.size() + 5; i++) {
                 newObstacle.sendBackward();
             }
-            newObstacle.sendBackward();
-            newObstacle.sendBackward();
-            obstacleCounter = -200;
+
+            obstacleCounter = -300;
         }
 
-        // Patch solution for not being able to remove objects while iterating
-        // through the same array
-        ArrayList<Obstacle> toBeRemoved = new ArrayList<Obstacle>();
-
+        System.err.println(obstacles.size());
         for (Obstacle obstacle : obstacles) {
             obstacle.update();
             if (obstacle.isCollidingShip()) {
                 this.remove(obstacle);
-                toBeRemoved.add(obstacle);
+                continue;
             }
-        }
-
-        for (Obstacle obstacle : toBeRemoved) {
-            obstacles.remove(obstacle);
         }
 
         obstacleCounter++;

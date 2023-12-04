@@ -12,16 +12,16 @@ public class OxygenMinigame extends MinigameClass {
 	
 	
 	//constant variables
-	private static final int PROGRAM_WIDTH = 800;
-	private static final int PROGRAM_HEIGHT = 600;
-	private static final int CIRC_SIZE = 15;
+	private static final int PROGRAM_WIDTH = 500;
+	private static final int PROGRAM_HEIGHT = 500;
+	private static final int SCREW_SIZE = 25;
 	private static final int MAX_SCREWS = 4;
 	private static final int MAX_CLEAN_COUNTER = 500;
 	
-	private static final int SCREW_TOP_X = 165;
-	private static final int SCREW_BOT_X = 425;
-	private static final int SCREW_LEFT_Y = 215;
-	private static final int SCREW_RIGHT_Y = 575;
+	private static final int SCREW_TOP_X = 212;
+	private static final int SCREW_BOT_X = 452;
+	private static final int SCREW_LEFT_Y = 410;
+	private static final int SCREW_RIGHT_Y = 640;
 	
 	//private variables
 	private AudioPlayer player;
@@ -40,20 +40,22 @@ public class OxygenMinigame extends MinigameClass {
 	
 	public OxygenMinigame(Main program) {
 		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
-		//createObjects();		//Here is where you would run the program but it completely breaks everything
+		createObjects();		
 	}
 
 	//creates the "Screws" that will be manipulated throughout this minigame
 	public ArrayList<GImage> createScrews() {
-        ArrayList<GImage> screws = new ArrayList<GImage>() {{
-            add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_LEFT_Y, SCREW_TOP_X));
-            add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_LEFT_Y, SCREW_BOT_X));
-            add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_RIGHT_Y, SCREW_TOP_X));
-            add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_RIGHT_Y, SCREW_BOT_X));
-        }};
+        ArrayList<GImage> screws = new ArrayList<GImage>() {
+        	{
+        		add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_LEFT_Y, SCREW_TOP_X));
+        		add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_LEFT_Y, SCREW_BOT_X));
+        		add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_RIGHT_Y, SCREW_TOP_X));
+        		add(new GImage("images/MiniGames/oxygen/screwhead.jpeg", SCREW_RIGHT_Y, SCREW_BOT_X));
+            }
+        };
         for (int i = 0; i < MAX_SCREWS; i++) {
-            screws.get(i).setSize(CIRC_SIZE, CIRC_SIZE);
-        	add(screws.get(i));
+            screws.get(i).setSize(SCREW_SIZE, SCREW_SIZE);
+        	push(screws.get(i));
         }
         screwCount = 4;
         return screws;
@@ -62,8 +64,8 @@ public class OxygenMinigame extends MinigameClass {
 	//checks to see if the cursor is on a screw, and begins to unscrew/screw if it is
 	//unscrewed screws are set to be invisible, and screwed screws are set to be visible
 	//screwCount keeps a count of total visible screws to check completion of minigame
-	public void unscrewVent(GObject elem, MouseEvent e) {
-		if ((e.getSource() == screws) && (!isVentOff)) {
+	public void unscrewVent(GObject elem) {
+		if ((elem instanceof GImage) && (!isVentOff)) {
 			for (int i = 0; i < MAX_SCREWS; i++) {
 				if (elem == screws.get(i)) {
 					player.stopSound("sounds/oxygenSounds", "OxygenUnscrew.wav");
@@ -90,13 +92,13 @@ public class OxygenMinigame extends MinigameClass {
 	public void allowVentMovement(GObject elem) {
 		if (elem == ventExterior) {
 			if (!isVentOff) {
-				ventExterior.setLocation(PROGRAM_WIDTH/4, 500);
+				ventExterior.setLocation(PROGRAM_WIDTH/1.35, 500);
 				player.stopSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
 				player.playSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
 				isVentOff = true;
 			}
 			else {
-				ventExterior.setLocation(PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4);
+				ventExterior.setLocation(PROGRAM_WIDTH/1.35, PROGRAM_HEIGHT/2.75);
 				player.stopSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
 				player.playSound("sounds/oxygenSounds", "ventExteriorMoving.mp3");
 				isVentOff = false;
@@ -110,20 +112,26 @@ public class OxygenMinigame extends MinigameClass {
 		if ((elem == filter) && (isVentOff)) {
 			if (cleanCounter > MAX_CLEAN_COUNTER) {
 				isVentClean = true;
-				filter = new GImage("images/MiniGames/oxygen/mesh1.png");
-			}
-			else {
+			} else {
 				cleanCounter++;
-				if ((cleanCounter > 150) && (cleanCounter < 300)) {
-					filter = new GImage("images/MiniGames/oxygen/mesh3.png");
-				}
-				else if ((cleanCounter > 301) && (cleanCounter < MAX_CLEAN_COUNTER)) {
-					filter = new GImage("images/MiniGames/oxygen/mesh2.png");
-				}
 			}
+			setVentImage();
 			player.playSound("sounds/oxygenSounds", "cleaningVent.wav");
 			System.out.println(cleanCounter);
 		}
+	}
+	
+	public void setVentImage() {
+		if ((cleanCounter > 150) && (cleanCounter < 300)) {
+			filter.setImage("images/MiniGames/oxygen/mesh3.png");
+		}
+		else if ((cleanCounter > 301) && (cleanCounter < MAX_CLEAN_COUNTER)) {
+			filter.setImage("images/MiniGames/oxygen/mesh2.png");
+		}
+		else if (cleanCounter >= 500) {
+			filter.setImage("images/MiniGames/oxygen/mesh1.png");
+		}
+		filter.setSize(PROGRAM_WIDTH/1.5 - 25, PROGRAM_HEIGHT/1.5 - 25);
 	}
 	
 	//checks completion of minigame
@@ -153,14 +161,15 @@ public class OxygenMinigame extends MinigameClass {
 		//initialize completion conditions
 		isVentClean = false;
 		
-		filter = new GImage("images/MiniGames/oxygen/mesh4.png", PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4);
-		filter.setSize(PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
+		//Initializes GImages that will be used in program
+		filter = new GImage("images/MiniGames/oxygen/mesh4.png", PROGRAM_WIDTH/1.35 + 13, PROGRAM_HEIGHT/2.75 + 10);
+		filter.setSize(PROGRAM_WIDTH/1.5 - 25, PROGRAM_HEIGHT/1.5 - 25);
 		
-		ventExterior = new GImage("images/MiniGames/oxygen/ventImage.png", PROGRAM_WIDTH/4, PROGRAM_HEIGHT/4);
-		ventExterior.setSize(PROGRAM_WIDTH/2, PROGRAM_HEIGHT/2);
+		ventExterior = new GImage("images/MiniGames/oxygen/ventImage.png", PROGRAM_WIDTH/1.35, PROGRAM_HEIGHT/2.75);
+		ventExterior.setSize(PROGRAM_WIDTH/1.5, PROGRAM_HEIGHT/1.5);
 		
-		add(filter);
-		add(ventExterior);
+		push(filter);
+		push(ventExterior);
 	}
 	
 	public void createObjects() {
@@ -172,8 +181,8 @@ public class OxygenMinigame extends MinigameClass {
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
-		GObject elem = getElementAt(e.getX(), e.getY());
-		unscrewVent(elem, e);
+		GObject elem = getUIElementAt(e);
+		unscrewVent(elem);
 		
 		if (screwCount == 0) {
 			allowVentMovement(elem);
@@ -182,15 +191,15 @@ public class OxygenMinigame extends MinigameClass {
 	
 	@Override
 	public void mouseDragged(MouseEvent e) {
-		GObject elem = getElementAt(e.getX(), e.getY());
+		GObject elem = getUIElementAt(e);
 		cleanFilter(elem);
 	}
 	
-	// Testing function
-    public static void main(String[] args) {
-        Main program = new Main();
-        program.start();
-        program.menuManager.loadGame();
-        program.menuManager.loadMinigame(ShipSystems.OXYGEN);
-    }
+		// Testing function
+    	public static void main(String[] args) {
+    		Main program = new Main();
+    		program.start();
+    		program.menuManager.loadGame();
+    		program.menuManager.loadMinigame(ShipSystems.OXYGEN);
+    	}
 }

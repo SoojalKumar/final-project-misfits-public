@@ -14,10 +14,12 @@ import java.util.concurrent.TimeUnit;
 
 public class SonarMinigame extends MinigameClass {
 
-	private static final int PROGRAM_WIDTH = 800;
-	private static final int PROGRAM_HEIGHT = 600;
-	private static final int DIAL_CENTER_Y = 320;
-	private static final int DIAL_CENTER_X = 410;
+	private static final int PROGRAM_WIDTH = 500;
+	private static final int PROGRAM_HEIGHT = 500;
+	private static final int DIAL_CENTER_X = 545;
+	private static final int DIAL_CENTER_Y = 385;
+	private static final int OUTLINE_X = 405;
+	private static final int OUTLINE_Y = 227;
 	private static final double ROTATION_SPEED = -10; // adjust as needed
 
 	private RandomGenerator rgen;
@@ -51,7 +53,7 @@ public class SonarMinigame extends MinigameClass {
 		// audio player
 		player = AudioPlayer.getInstance();
 
-		// Colors for GImages, will be deleted when GImages are found
+		// Colors for GObjects, will be deleted when GImages are found
 		Color gray = new Color(128, 128, 128);
 		Color red = new Color(255, 0, 0);
 
@@ -63,19 +65,19 @@ public class SonarMinigame extends MinigameClass {
 		}
 
 		// Next three are shapes that represent the minigame area. Will be replaced
-		base = new GRect(200, 100, 450, 450);
+		base = new GRect(PROGRAM_WIDTH/4 + 185, PROGRAM_HEIGHT/4 + 10, PROGRAM_WIDTH/1.1, PROGRAM_HEIGHT/1.1);
 		base.setFilled(true);
 		base.setColor(gray);
 
-		dial = new GImage("images/MiniGames/sonar/SafeDial.png", 315, 200);
+		dial = new GImage("images/MiniGames/sonar/SafeDial.png");
 		dial.setSize(100, 100);
-		dial.setLocation(PROGRAM_WIDTH / 1.9, PROGRAM_HEIGHT / 1.9);
+		dial.setLocation(OUTLINE_X + 150, OUTLINE_Y + 150);
 
-		completionButton = new GOval(215, 150, 50, 50);
+		completionButton = new GOval(OUTLINE_X - 50, OUTLINE_Y - 50, 50, 50);
 		completionButton.setFilled(true);
 		completionButton.setColor(red);
 
-		outline = new GOval((PROGRAM_WIDTH / 1.9) - 150, (PROGRAM_HEIGHT / 1.9) - 150, 300, 300);
+		outline = new GOval(OUTLINE_X, OUTLINE_Y, 300, 300);
 
 		push(base);
 		push(dial);
@@ -86,7 +88,7 @@ public class SonarMinigame extends MinigameClass {
 
 	public void createLabels() {
 		// Display the required number to find
-		codeNum = new GLabel("" + completionVal, 220, 135);
+		codeNum = new GLabel("" + completionVal, OUTLINE_X - 45, OUTLINE_Y - 55);
 		codeNum.setFont(new Font("Dialog", Font.BOLD, 30));
 
 		// create numbers that represents the dials location

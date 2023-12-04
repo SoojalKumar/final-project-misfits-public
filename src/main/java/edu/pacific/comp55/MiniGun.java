@@ -28,6 +28,7 @@ public class MiniGun extends MinigameClass{
 	private GImage deadbattery;
 	private GImage gun;
 	private GImage charger;
+	private GImage background;
 	private double lastx;
 	private double lasty;
 	private boolean loaded;
@@ -44,19 +45,23 @@ public class MiniGun extends MinigameClass{
 
 
 	public void run() {
-		gun = new GImage("images\\gun.jpg", 300 , 200);
+		background = new GImage("images\\mbackground.png", 290 , 110);
+		gun = new GImage("images\\gun.jpg", 600 , 250);
 		gunlocation = convertXYToLocation(gun.getX(), gun.getY());
-		fullbattery = new GImage("images\\fullbatteryr.png", 100 , 100);
+		fullbattery = new GImage("images\\fullbatteryr.png", 450 , 250);
 		deadbattery = new GImage("images\\deadbattery.png", 200 , 100);
-		charger = new GImage ("images\\pixil-frame-0.png", 100 , 200);
+		charger = new GImage ("images\\pixil-frame-0.png", 300 , 250);
 		charginglocation = convertXYToLocation(charger.getX(), charger.getY());
+		background.setSize(convertX(50000) , convertY(50000));
 		gun.setSize(convertX(10000) , convertY(10000));
 		fullbattery.setSize(convertX(10000) , convertY(10000));
 		deadbattery.setSize(convertX(10000) , convertY(10000));
 		charger.setSize(convertX(10000) , convertY(10000));
+		push(background);
 		push(gun);
 		push(fullbattery);
 		push(charger);
+		
 //		addMouseListeners();
 //		addKeyListeners();
 		drawGridLines();
@@ -114,7 +119,7 @@ public class MiniGun extends MinigameClass{
 		else if (check == deadbattery) {
 			if ((location.equals(charginglocation))) {
 			remove(deadbattery);
-			
+//			
 //			someTimerVar.setInitialDelay(2000);
 //			someTimerVar.start();
 			if (Add_dead_battery == false) {
@@ -181,20 +186,31 @@ public class MiniGun extends MinigameClass{
 	}
 	
 	private void drawGridLines() {
+//		int j = 290;
+//		while (j <= 790) {
+//		push(line = new GLine (290 + j,110,290 + j,610));
+//		j = j + 100;
+//		}
 		
-		int j = 0;
+//		int j = 0;
+//        double offsetX = PROGRAM_WIDTH / 2;
+//        double offsetY = PROGRAM_HEIGHT / 2;
+//        double x = Main.CENTER_X - offsetX;
+//        double y = Main.CENTER_Y - offsetY;
+//		
+//		for(int  y=0; y <= 500; y++) {
+//			y = y + 100
+//			push(line = new GLine (300 + y,110,y,PROGRAM_HEIGHT));
+//			y = y + (PROGRAM_HEIGHT/5);
+//			
+//		}
 		
-		for(int i =0; i <= 5; i++) {
-			push(line = new GLine (j,0,j,PROGRAM_HEIGHT));
-			j = j + (PROGRAM_HEIGHT/5);
-		}
+//		j = 0;
 		
-		j = 0;
-		
-		for(int i =0; i <=5; i++) {
-			push(line = new GLine (0,j,PROGRAM_WIDTH,j));
-			j = j + (PROGRAM_WIDTH/5);
-		}
+//		for(int i =0; i <=5; i++) {
+//			push(line = new GLine (x,x,PROGRAM_WIDTH,x));
+//			x = x + (PROGRAM_WIDTH/5);
+//		}
 		
 
 	}

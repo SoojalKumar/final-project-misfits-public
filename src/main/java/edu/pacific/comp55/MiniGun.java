@@ -49,7 +49,7 @@ public class MiniGun extends MinigameClass{
 		gun = new GImage("images\\gun.jpg", 600 , 250);
 		gunlocation = convertXYToLocation(gun.getX(), gun.getY());
 		fullbattery = new GImage("images\\fullbatteryr.png", 450 , 250);
-		deadbattery = new GImage("images\\deadbattery.png", 200 , 100);
+		deadbattery = new GImage("images\\deadbattery.png", 600 , 270);
 		charger = new GImage ("images\\pixil-frame-0.png", 300 , 250);
 		charginglocation = convertXYToLocation(charger.getX(), charger.getY());
 		background.setSize(convertX(50000) , convertY(50000));
@@ -113,6 +113,7 @@ public class MiniGun extends MinigameClass{
 			if (loaded==false) {
 			loadedgun();
 			remove(fullbattery);
+			loaded = true;
 			
 			}
 			
@@ -121,13 +122,14 @@ public class MiniGun extends MinigameClass{
 		else if (check == deadbattery) {
 			if ((location.equals(charginglocation))) {
 			remove(deadbattery);
+			push(fullbattery);
 //			
 //			someTimerVar.setInitialDelay(2000);
 //			someTimerVar.start();
-			if (Add_dead_battery == false) {
-			push(fullbattery);
-			Add_dead_battery  = true;
-			}
+//			if (Add_dead_battery == false) {
+//			push(fullbattery);
+//			Add_dead_battery  = true;
+//			}
 
 		}
 //			someTimerVar.stop(); 
@@ -138,11 +140,11 @@ public class MiniGun extends MinigameClass{
 	 public void actionPerformed(ActionEvent e) {
 		 
 		if (loaded = true) {
-		
-		if (Add_dead_battery) {
-		 push(deadbattery);
-		 Add_dead_battery = false;
-		}
+			push(deadbattery);
+//		if (Add_dead_battery) {
+//		 push(deadbattery);
+//		 Add_dead_battery = false;
+//		}
 		 loaded = false;
 //		 someTimerVar.stop(); 
 		 }
@@ -150,13 +152,14 @@ public class MiniGun extends MinigameClass{
 		 
 	 }
 	
+	@Override
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
 		if (loaded == true) {
 		switch (key) {
 			case KeyEvent.VK_SPACE:
 			loaded = false;
-			Add_dead_battery  = true;
+//			Add_dead_battery  = true;
 //			someTimerVar.setInitialDelay(2000);
 //			someTimerVar.start(); 
 		}

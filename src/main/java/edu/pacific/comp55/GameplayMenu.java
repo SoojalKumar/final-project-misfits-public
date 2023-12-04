@@ -20,7 +20,7 @@ public class GameplayMenu extends MenuClass {
 
     private boolean isShipAllowedMoving = false;
     private ArrayList<Obstacle> obstacles;
-    private int obstacleCounter = 100;
+    private int obstacleCounter = -30;
     private CenteredImageClass spaceBackground;
     private GRect blackBackground;
     private RayProjectile ray;
@@ -166,16 +166,17 @@ public class GameplayMenu extends MenuClass {
 
         doShipLogic();
 
+        obstacleCounter++;
         if (obstacleCounter > 0) {
-            Obstacle newObstacle = new Obstacle(this, ship, 2.2d);
+            Obstacle newObstacle = new Obstacle(this, ship, 0.2d);
             obstacles.add(newObstacle);
 
             int minigameObjCount = program.menuManager.currentMenu.getLoadedElementCount();
-            for (int i = 0; i < obstacles.size() + minigameObjCount + 5; i++) {
+            for (int i = 0; i < obstacles.size() + minigameObjCount + 3; i++) {
                 newObstacle.sendBackward();
             }
 
-            obstacleCounter = -30;
+            obstacleCounter = -300;
         }
 
         for (Obstacle obstacle : obstacles) {
@@ -186,7 +187,6 @@ public class GameplayMenu extends MenuClass {
             }
         }
 
-        obstacleCounter++;
     }
 
     /**

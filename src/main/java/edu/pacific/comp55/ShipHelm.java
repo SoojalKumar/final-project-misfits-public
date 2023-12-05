@@ -63,6 +63,11 @@ public class ShipHelm {
         oxygenTimer.start();
     }
     
+    public void resetOxygenLevel() {
+        setOxygen(MAX_OXYGEN); // Reset oxygen to maximum
+    }
+
+    
     public void setHealth(int newHealth) {
         health = Math.max(0, Math.min(newHealth, MAX_HEALTH));
         updateHealthBar();

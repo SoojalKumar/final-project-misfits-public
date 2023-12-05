@@ -77,6 +77,11 @@ public class Main extends GraphicsProgram {
         remove(shipHelm.getHealthBarForeground());
         remove(shipHelm.getOxygenBarForeground());
     }
+    
+    public void notifyOxygenMinigameCompleted() {
+        shipHelm.resetOxygenLevel();
+    }
+
 
     @Override
     public void actionPerformed(ActionEvent e) {

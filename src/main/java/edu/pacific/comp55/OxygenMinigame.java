@@ -155,7 +155,9 @@ public class OxygenMinigame extends MinigameClass {
 			 * 
 			 * 
 			 * */
-		}
+		    // Notify Main class that the minigame is completed
+	        program.notifyOxygenMinigameCompleted();
+	    }
 	}
 	
 	public void createShapes() {

@@ -49,12 +49,12 @@ public class StartMenu extends MenuClass {
     }
 
     @Override
-	public void mousePressed(MouseEvent e) {
+    public void mousePressed(MouseEvent e) {
         GObject clickedOn = getUIElementAt(e);
-        
         if (clickedOn == startButton) {
             this.unload();
-            this.program.menuManager.loadGame();
+            program.removeStatusBar(); // Remove the status bar when the start menu is loaded
+            program.menuManager.loadGame();
         }
-	}
+    }
 }

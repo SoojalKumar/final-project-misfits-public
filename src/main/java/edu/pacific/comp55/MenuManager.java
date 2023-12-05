@@ -6,6 +6,7 @@ import java.awt.event.MouseEvent;
 import org.checkerframework.checker.units.qual.s;
 
 public class MenuManager {
+	
 
     public MenuClass currentMenu;
     private MenuClass previousMenu;
@@ -16,8 +17,12 @@ public class MenuManager {
     private MiniGun minigun;
     private OxygenMinigame oxygen;
     private SonarMinigame sonar;
+    private Main program;
+
 
     MenuManager(Main program) {
+        this.program = program;
+
         // Initialize menus
         startMenu = new StartMenu(program);
         gameplayMenu = new GameplayMenu(program);
@@ -50,12 +55,13 @@ public class MenuManager {
         currentMenu.unload();
         startMenu.load();
         currentMenu = startMenu;
+        program.removeStatusBar(); // Ensure the status bars are removed when the start menu is shown
     }
 
     public void loadGame() {
-        currentMenu.removeAll();
         gameplayMenu.load();
         currentMenu = gameplayMenu;
+        program.addStatusBar(); // This will add the status bars to the gameplay menu
     }
 
     public void loadMinigame(ShipSystems system) {

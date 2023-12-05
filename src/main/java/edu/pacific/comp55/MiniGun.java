@@ -45,12 +45,12 @@ public class MiniGun extends MinigameClass{
 
 
 	public void run() {
-		background = new GImage("images\\mbackground.png", 290 , 110);
-		gun = new GImage("images\\gun.jpg", 600 , 250);
+		background = new GImage("images/mbackground.png", 290 , 110);
+		gun = new GImage("images/gun.jpg", 600 , 250);
 		gunlocation = convertXYToLocation(gun.getX(), gun.getY());
-		fullbattery = new GImage("images\\fullbatteryr.png", 450 , 250);
-		deadbattery = new GImage("images\\deadbattery.png", 600 , 270);
-		charger = new GImage ("images\\pixil-frame-0.png", 300 , 250);
+		fullbattery = new GImage("images/fullbatteryr.png", 450 , 250);
+		deadbattery = new GImage("images/deadbattery.png", 600 , 270);
+		charger = new GImage ("images/pixil-frame-0.png", 300 , 250);
 		charginglocation = convertXYToLocation(charger.getX(), charger.getY());
 		background.setSize(convertX(50000) , convertY(50000));
 		gun.setSize(convertX(10000) , convertY(10000));

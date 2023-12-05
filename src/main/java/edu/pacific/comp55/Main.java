@@ -1,4 +1,5 @@
 package edu.pacific.comp55;
+import acm.graphics.GRect;
 import acm.graphics.GRectangle;
 import acm.program.*;
 import java.awt.event.ActionEvent;
@@ -14,12 +15,13 @@ public class Main extends GraphicsProgram {
     public static final int CENTER_Y = PROGRAM_HEIGHT / 2;
     public static final int TICKS_PER_SECOND = 60;
     public static final GRectangle WINDOW_BOUNDS = new GRectangle(0, 0, PROGRAM_WIDTH, PROGRAM_HEIGHT);
+    
+
 
     // Objects
-    public MenuManager menuManager;
-
-    // Core timer
-    private Timer clock;
+    private ShipHelm shipHelm; // ShipHelm instance
+    MenuManager menuManager;
+    private Timer clock; // Core timer
 
     public void init() {
         // Setup window
@@ -29,12 +31,12 @@ public class Main extends GraphicsProgram {
         addMouseListeners();
 
         // Initialize elements
+        shipHelm = new ShipHelm(); // Initialize the ShipHelm
         menuManager = new MenuManager(this);
 
         // Initialize core timer
         clock = new Timer(1000 / TICKS_PER_SECOND, this);
         clock.start();
-
     }
 
     public void run() {
@@ -45,10 +47,45 @@ public class Main extends GraphicsProgram {
         menuManager.loadGame();
     }
 
-    // Pass events to be handled by the menuManager
-    public void actionPerformed(ActionEvent e) {
-        menuManager.update();
+    public void addStatusBar() {
+        // Assume you want some margin from the right edge of the window
+        int margin = 20; // You can adjust the margin as needed
+
+        // Calculate the X-coordinate for the right-aligned bars
+        int healthBarX = PROGRAM_WIDTH - margin - ShipHelm.BAR_WIDTH; // Access BAR_WIDTH directly from ShipHelm
+        int oxygenBarX = PROGRAM_WIDTH - margin - ShipHelm.BAR_WIDTH;
+
+        // Re-add health and oxygen bars to the canvas
+        GRect healthBar = shipHelm.getHealthBarForeground();
+        GRect oxygenBar = shipHelm.getOxygenBarForeground();
+
+        // Set the location of the health and oxygen bars to the right side
+        healthBar.setLocation(healthBarX, PROGRAM_HEIGHT - 50); // Adjust Y-coordinate as needed
+        oxygenBar.setLocation(oxygenBarX, PROGRAM_HEIGHT - 80); // Adjust Y-coordinate as needed
+
+        // Check if the bars are already on the canvas to avoid duplicates
+        if (getElementAt(healthBar.getX(), healthBar.getY()) != healthBar) {
+            add(healthBar);
+        }
+        if (getElementAt(oxygenBar.getX(), oxygenBar.getY()) != oxygenBar) {
+            add(oxygenBar);
+        }
     }
+
+    public void removeStatusBar() {
+        // Remove health and oxygen bars from the canvas
+        remove(shipHelm.getHealthBarForeground());
+        remove(shipHelm.getOxygenBarForeground());
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == clock) {
+
+        }
+                menuManager.update();
+    }
+
 	
     @Override
 	public void keyPressed(KeyEvent e) {

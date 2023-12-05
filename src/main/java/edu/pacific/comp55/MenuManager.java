@@ -62,8 +62,12 @@ public class MenuManager {
         previousMenu = currentMenu;
         switch (system) {
             case AIRLOCK:
-                airlock.load();
-                currentMenu = airlock;
+            	if (ReactorMinigame.airlockPower >= 1) {
+            		airlock.load();
+                    currentMenu = airlock;
+            	} else {
+            		System.out.println("Airlock has no power");
+            	}
                 break;
             case ENGINE:
                 // Placeholder
@@ -76,16 +80,28 @@ public class MenuManager {
                 currentMenu = airlock;
                 break;
             case MINIGUN:
-                minigun.load();
-                currentMenu = minigun;
+            	if (ReactorMinigame.weaponPower >= 1) {
+            		minigun.load();
+                    currentMenu = minigun;
+            	} else {
+            		System.out.println("Weapons has no power");
+            	}
                 break;
             case OXYGEN:
-                oxygen.load();
-                currentMenu = oxygen;
+            	if (ReactorMinigame.oxygenPower >= 1) {
+            		oxygen.load();
+                    currentMenu = oxygen;
+            	} else {
+            		System.out.println("Oxygen has no power");
+            	}
                 break;
             case RADAR:
-                sonar.load();
-                currentMenu = sonar;
+            	if (ReactorMinigame.radarPower >= 1) {
+            		sonar.load();
+                    currentMenu = sonar;
+            	} else {
+            		System.out.println("Radar has no power");
+            	}
                 break;
             case REACTOR:
                 reactor.load();

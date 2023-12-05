@@ -133,6 +133,7 @@ public class SonarMinigame extends MinigameClass {
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
+			interact();
 			/*
 			 * THIS IS WHERE YOU WILL ADD WHATEVER THE MINIGAME AFFECTS
 			 * 

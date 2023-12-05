@@ -148,6 +148,7 @@ public class OxygenMinigame extends MinigameClass {
 			} catch (InterruptedException e1) {
 				e1.printStackTrace();
 			}
+			interact();
 			/*
 			 * THIS IS WHERE YOU WILL ADD WHATEVER THE MINIGAME AFFECTS
 			 * 

@@ -47,7 +47,6 @@ public class ShipHelm {
     private void startOxygenTimer() {
         if (oxygenTimer != null && oxygenTimer.isRunning()) {
             oxygenTimer.stop();
-            System.out.println("Existing oxygen timer stopped.");
         }
 
         oxygenTimer = new Timer(TIMER_DELAY, new ActionListener() {
@@ -55,21 +54,14 @@ public class ShipHelm {
             public void actionPerformed(ActionEvent e) {
                 if (oxygen > 0) {
                     setOxygen(oxygen - OXYGEN_DECREASE_RATE);
-                    System.out.println("Timer tick: Oxygen is now " + oxygen);
                 } else {
                     oxygenTimer.stop();
-                    System.out.println("Oxygen depleted. Timer stopped.");
                 }
             }
         });
 
         oxygenTimer.start();
-        System.out.println("Oxygen timer started.");
     }
-
-
-
-
     
     public void setHealth(int newHealth) {
         health = Math.max(0, Math.min(newHealth, MAX_HEALTH));

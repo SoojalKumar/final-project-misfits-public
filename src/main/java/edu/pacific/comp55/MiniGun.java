@@ -137,7 +137,8 @@ public class MiniGun extends MinigameClass{
 	}
 	
 	
-	 public void actionPerformed(ActionEvent e) {
+	 @Override
+	 public void update() {
 		 
 		if (loaded = true) {
 			push(deadbattery);

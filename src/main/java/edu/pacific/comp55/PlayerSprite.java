@@ -1,4 +1,5 @@
 package edu.pacific.comp55;
+import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -68,5 +69,41 @@ public class PlayerSprite extends CenteredImageClass {
 				this.move(movementAmount, 0);
 				break;
 		}
+	}
+
+	public void keyPressed(KeyEvent e) {
+
+        // This movement logic used this StackOverflow question
+        // https://stackoverflow.com/q/10907116
+        int key = e.getKeyCode();
+        Direction intendedDirection = null;
+        switch (key) {
+            case KeyEvent.VK_W:
+            case KeyEvent.VK_UP:
+                intendedDirection = Direction.UP;
+                break;
+            case KeyEvent.VK_A:
+            case KeyEvent.VK_LEFT:
+                intendedDirection = Direction.LEFT;
+                break;
+            case KeyEvent.VK_S:
+            case KeyEvent.VK_DOWN:
+                intendedDirection = Direction.DOWN;
+                break;
+            case KeyEvent.VK_D:
+            case KeyEvent.VK_RIGHT:
+                intendedDirection = Direction.RIGHT;
+                break;
+            default:
+                intendedDirection = null;
+        }
+
+        if (intendedDirection == null) {
+            return;
+        }
+
+        if (GameplayMenu.grid.canObjectMove(getLocation(), intendedDirection)) {
+            move(intendedDirection);
+        }
 	}
 }

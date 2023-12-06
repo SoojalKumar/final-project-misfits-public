@@ -3,7 +3,6 @@ package edu.pacific.comp55;
 import java.awt.Color;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 
 import acm.graphics.GImage;
 import acm.graphics.GPoint;
@@ -14,7 +13,7 @@ public class GameplayMenu extends MenuClass {
     public static final String BACKGROUND_IMAGE = "images/background.png";
     public static final double SHIP_SPEED_FACTOR = 0.33d;
 
-    private ShipGrid grid = new ShipGrid();
+    public static ShipGrid grid = new ShipGrid();
     private PlayerSprite player = new PlayerSprite();
     private ShipSprite ship = new ShipSprite();
 
@@ -101,39 +100,7 @@ public class GameplayMenu extends MenuClass {
 
     @Override
     public void keyPressed(KeyEvent e) {
-
-        // This movement logic used this StackOverflow question
-        // https://stackoverflow.com/q/10907116
-        int key = e.getKeyCode();
-        Direction intendedDirection = null;
-        switch (key) {
-            case KeyEvent.VK_W:
-            case KeyEvent.VK_UP:
-                intendedDirection = Direction.UP;
-                break;
-            case KeyEvent.VK_A:
-            case KeyEvent.VK_LEFT:
-                intendedDirection = Direction.LEFT;
-                break;
-            case KeyEvent.VK_S:
-            case KeyEvent.VK_DOWN:
-                intendedDirection = Direction.DOWN;
-                break;
-            case KeyEvent.VK_D:
-            case KeyEvent.VK_RIGHT:
-                intendedDirection = Direction.RIGHT;
-                break;
-            default:
-                intendedDirection = null;
-        }
-
-        if (intendedDirection == null) {
-            return;
-        }
-
-        if (grid.canObjectMove(player.getLocation(), intendedDirection)) {
-            player.move(intendedDirection);
-        }
+        player.keyPressed(e);
     }
 
     @Override
@@ -148,7 +115,6 @@ public class GameplayMenu extends MenuClass {
 
         doShipLogic();
         obstacleManager.update();
-
     }
 
     /**

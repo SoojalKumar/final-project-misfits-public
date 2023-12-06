@@ -53,15 +53,15 @@ public class Main extends GraphicsProgram {
 
         // Calculate the X-coordinate for the right-aligned bars
         int healthBarX = PROGRAM_WIDTH - margin - ShipHelm.BAR_WIDTH; // Access BAR_WIDTH directly from ShipHelm
-        int oxygenBarX = PROGRAM_WIDTH - margin - ShipHelm.BAR_WIDTH;
+        int oxygenBarX = PROGRAM_WIDTH - margin - ShipHelm.BAR_WIDTH - 300;
 
         // Re-add health and oxygen bars to the canvas
         GRect healthBar = shipHelm.getHealthBarForeground();
         GRect oxygenBar = shipHelm.getOxygenBarForeground();
 
         // Set the location of the health and oxygen bars to the right side
-        healthBar.setLocation(healthBarX, PROGRAM_HEIGHT - 50); // Adjust Y-coordinate as needed
-        oxygenBar.setLocation(oxygenBarX, PROGRAM_HEIGHT - 80); // Adjust Y-coordinate as needed
+        healthBar.setLocation(healthBarX, PROGRAM_HEIGHT - 680); // Adjust Y-coordinate as needed
+        oxygenBar.setLocation(oxygenBarX, PROGRAM_HEIGHT - 680); // Adjust Y-coordinate as needed
 
         // Check if the bars are already on the canvas to avoid duplicates
         if (getElementAt(healthBar.getX(), healthBar.getY()) != healthBar) {
@@ -81,6 +81,11 @@ public class Main extends GraphicsProgram {
     public void notifyOxygenMinigameCompleted() {
         shipHelm.resetOxygenLevel();
     }
+    
+    public void decreaseHealth() {
+        shipHelm.decreaseHealth(); // This method will be added in ShipHelm class
+    }
+
 
 
     @Override

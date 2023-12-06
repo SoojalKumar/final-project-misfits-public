@@ -89,6 +89,12 @@ public class ShipHelm {
         oxygenBarForeground.setSize(width, BAR_HEIGHT - 2 * BAR_PADDING);
     }
 
+    public void decreaseHealth() {
+        setHealth(health - 10); // Decrease by 10 or any other value you choose
+    }
+
+ 
+
     // Getters for the bar foregrounds to add them to the graphics program
     public GRect getHealthBarForeground() {
         return healthBarForeground;

@@ -24,6 +24,11 @@ public abstract class MenuClass {
     public void keyPressed(KeyEvent e) { };
     public void update() { };
     public void interact() { };
+    
+    public Main getMainProgram() {
+        return program;
+    }
+
 
     /**
      * Reference to graphics program required for adding and removing GObjects

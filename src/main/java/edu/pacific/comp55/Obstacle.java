@@ -47,19 +47,24 @@ public class Obstacle extends GImage {
             menu.remove(this);
             isActive = false;
         }
+
+        if (isCollidingShip()) {
+            handleCollision();
+        }
     }
+
+    private void handleCollision() {
+        System.out.println("Collision with ship detected!");
+        isActive = false;
+        menu.remove(this);
+        menu.getMainProgram().decreaseHealth(); // This method will be added in Main class
+    }
+
 
     public boolean isCollidingShip() {
         if (this.getBounds().intersects(ship.getBounds())) {
             return true;
         }
         return false;
-    }
-
-    @SuppressWarnings("unused")
-    private void handleCollision() {
-        System.out.println("Collision with ship detected!");
-        isActive = false;
-        menu.remove(this);
     }
 }

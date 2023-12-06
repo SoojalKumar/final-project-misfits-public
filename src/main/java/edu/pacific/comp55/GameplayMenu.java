@@ -5,13 +5,14 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
+import acm.graphics.GImage;
 import acm.graphics.GPoint;
 import acm.graphics.GRect;
 import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
 
-    public static final String BACKGROUND_IMAGE = "images//spr_background_space.png";
+    public static final String BACKGROUND_IMAGE = "images/background.png";
     public static final double SHIP_SPEED_FACTOR = 0.33d;
 
     private ShipGrid grid;
@@ -21,8 +22,7 @@ public class GameplayMenu extends MenuClass {
     private boolean isShipAllowedMoving = false;
     private ArrayList<Obstacle> obstacles;
     private int obstacleCounter = -30;
-    private CenteredImageClass spaceBackground;
-    private GRect blackBackground;
+    private GImage spaceBackground;
     private RayProjectile ray;
     private StaticManager staticManager;
     private CenteredGOval targetIndicator = new CenteredGOval(10, 10);
@@ -37,8 +37,7 @@ public class GameplayMenu extends MenuClass {
         obstacles = new ArrayList<Obstacle>();
         staticManager = new StaticManager(this);
         ray = new RayProjectile();
-        spaceBackground = new CenteredImageClass(BACKGROUND_IMAGE);
-        blackBackground = new GRect(Main.PROGRAM_WIDTH / 2, Main.PROGRAM_HEIGHT);
+        spaceBackground = new GImage(BACKGROUND_IMAGE, 0, 0);
 
         ship.setSize(50, 50);
         ship.setLocation(Main.PROGRAM_WIDTH * 3 / 4, Main.PROGRAM_HEIGHT * 7 / 8);
@@ -48,9 +47,10 @@ public class GameplayMenu extends MenuClass {
 
         grid.setLocation(Main.CENTER_X / 2, Main.CENTER_Y);
         player.setLocation(270, 400);
-        // player.setLocation(grid.convertGridToPixel(4, 6));
-        spaceBackground.setLocation(Main.CENTER_X * 1.5, Main.CENTER_Y);
-        blackBackground.setFilled(true);
+
+        // Hide some objects offscreen
+        ray.setLocation(-100, -100);
+        targetIndicator.setLocation(-100, -100);
 
         pushElements();
     }
@@ -64,14 +64,8 @@ public class GameplayMenu extends MenuClass {
         push(targetIndicator);
 
         // Left side
-        push(blackBackground);
         push(grid.getImage());
         push(player);
-    }
-
-    @Override
-    public void load() {
-        super.load();
     }
 
     /*

@@ -104,7 +104,7 @@ public class GameplayMenu extends MenuClass {
 
     @Override
     public void update() {
-        player.animate();
+        player.update();
         ship.update();
         staticManager.update();
         ray.update();

@@ -16,7 +16,7 @@ public class PlayerSprite extends CenteredImageClass {
 	private float movementAmount; // Movement amount in pixels
 	private int animationCounter = 0;
 
-    public PlayerSprite(Main program) {
+    public PlayerSprite() {
         super(SPRITE_SHEET);
         this.movementAmount = ShipGrid.SQUARE_SIZE;
 

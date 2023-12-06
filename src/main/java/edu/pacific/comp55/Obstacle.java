@@ -5,7 +5,7 @@ import java.util.Random;
 import acm.graphics.GImage;
 
 public class Obstacle extends GImage {
-    private static final String[] OBSTACLE_IMAGES = {
+    public static final String[] OBSTACLE_IMAGES = {
         "images/obstacles/spr_big_meteor.png",
         "images/obstacles/spr_meteor_small.png"
     };

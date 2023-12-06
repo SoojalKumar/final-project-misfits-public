@@ -7,7 +7,6 @@ import java.util.ArrayList;
 
 import acm.graphics.GImage;
 import acm.graphics.GPoint;
-import acm.graphics.GRect;
 import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
@@ -15,29 +14,19 @@ public class GameplayMenu extends MenuClass {
     public static final String BACKGROUND_IMAGE = "images/background.png";
     public static final double SHIP_SPEED_FACTOR = 0.33d;
 
-    private ShipGrid grid;
-    private PlayerSprite player;
-    private ShipSprite ship;
+    private ShipGrid grid = new ShipGrid();
+    private PlayerSprite player = new PlayerSprite();
+    private ShipSprite ship = new ShipSprite();
 
     private boolean isShipAllowedMoving = false;
-    private ArrayList<Obstacle> obstacles;
-    private int obstacleCounter = -30;
-    private GImage spaceBackground;
-    private RayProjectile ray;
-    private StaticManager staticManager;
+    private GImage backgroundImage = new GImage(BACKGROUND_IMAGE);
+    private RayProjectile ray = new RayProjectile();
+    private StaticManager staticManager = new StaticManager();
     private CenteredGOval targetIndicator = new CenteredGOval(10, 10);
+    ObstacleManager obstacleManager = new ObstacleManager();
 
     public GameplayMenu(Main program) {
         super(program);
-
-        // Initialize elements
-        player = new PlayerSprite(program);
-        ship = new ShipSprite(program, 0.5d);
-        grid = new ShipGrid();
-        obstacles = new ArrayList<Obstacle>();
-        staticManager = new StaticManager(this);
-        ray = new RayProjectile();
-        spaceBackground = new GImage(BACKGROUND_IMAGE, 0, 0);
 
         ship.setSize(50, 50);
         ship.setLocation(Main.PROGRAM_WIDTH * 3 / 4, Main.PROGRAM_HEIGHT * 7 / 8);
@@ -56,16 +45,15 @@ public class GameplayMenu extends MenuClass {
     }
 
     private void pushElements() {
-        // Right side
-        push(spaceBackground);
-        push(ray);
+        push(backgroundImage);
+        push(obstacleManager.getObstacleCompound());
         push(staticManager.getStaticImage());
         push(ship);
+        push(ray);
         push(targetIndicator);
-
-        // Left side
         push(grid.getImage());
         push(player);
+
     }
 
     /*
@@ -159,27 +147,7 @@ public class GameplayMenu extends MenuClass {
         staticManager.resetRect(ray.getBounds());
 
         doShipLogic();
-
-        obstacleCounter++;
-        if (obstacleCounter > 0) {
-            Obstacle newObstacle = new Obstacle(this, ship, 0.2d);
-            obstacles.add(newObstacle);
-
-            int minigameObjCount = program.menuManager.currentMenu.getLoadedElementCount();
-            for (int i = 0; i < obstacles.size() + minigameObjCount + 3; i++) {
-                newObstacle.sendBackward();
-            }
-
-            obstacleCounter = -300;
-        }
-
-        for (Obstacle obstacle : obstacles) {
-            obstacle.update();
-            if (obstacle.isCollidingShip()) {
-                this.remove(obstacle);
-                continue;
-            }
-        }
+        obstacleManager.update();
 
     }
 

@@ -8,14 +8,13 @@ import java.lang.Math;
 public class ShipSprite extends CenteredImageClass {
 
 	private static final String IMAGE_STRING = "images/SpaceShip/Main Ship - Base - Full health.png";
-	private double speed;
+	private double speed = 0.0d;
 	private GPoint targetLocation;
 
 	private boolean initialUpdate = true;
 
-    public ShipSprite(Main program, double movementSpeed) {
+    public ShipSprite() {
         super(IMAGE_STRING);
-		this.speed = movementSpeed;
     }
 
 	public void setImage(String file) {

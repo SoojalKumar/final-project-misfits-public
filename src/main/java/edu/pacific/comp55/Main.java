@@ -91,6 +91,9 @@ public class Main extends GraphicsProgram {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == clock) {
+        	if (shipHelm.isOxygenDepleted()) {
+                shipHelm.decreaseHealth(); // Decrease health each tick if oxygen is depleted
+            }
 
         }
                 menuManager.update();

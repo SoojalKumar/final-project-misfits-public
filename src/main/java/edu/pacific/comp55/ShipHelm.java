@@ -90,7 +90,12 @@ public class ShipHelm {
     }
 
     public void decreaseHealth() {
-        setHealth(health - 10); // Decrease by 10 or any other value you choose
+        int healthDecrement = isOxygenDepleted() ? 20 : 10; // Double the decrement if oxygen is depleted
+        setHealth(health - healthDecrement);
+    }
+
+    public boolean isOxygenDepleted() {
+        return oxygen <= 0;
     }
 
  

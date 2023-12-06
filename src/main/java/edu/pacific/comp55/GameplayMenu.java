@@ -11,7 +11,6 @@ import acm.graphics.GRectangle;
 public class GameplayMenu extends MenuClass {
 
     public static final String BACKGROUND_IMAGE = "images/background.png";
-    public static final double SHIP_SPEED_FACTOR = 0.33d;
 
     public static ShipGrid grid = new ShipGrid();
     private PlayerSprite player = new PlayerSprite();
@@ -106,40 +105,14 @@ public class GameplayMenu extends MenuClass {
     @Override
     public void update() {
         player.animate();
+        ship.update();
         staticManager.update();
-        staticManager.resetRect(ship.getBounds());
-
         ray.update();
+        obstacleManager.update();
 
+        staticManager.resetRect(ship.getBounds());
         staticManager.resetRect(ray.getBounds());
 
-        doShipLogic();
-        obstacleManager.update();
-    }
-
-    /**
-     * Handles collision logic and ship movement
-     * 
-     * Run in update() function
-     */
-    private void doShipLogic() {
-        // Update speed based on power
-        ship.setSpeed(ReactorMinigame.enginePower * SHIP_SPEED_FACTOR);
-
-
-        // Collision checking
-        GRectangle intendedBounds = ship.getIntendedBounds();
-
-        GRectangle barrier = new GRectangle();
-        barrier.setSize(1, Main.PROGRAM_HEIGHT);
-        barrier.setLocation(Main.CENTER_X, 0);
-
-        // Stop ship movement if about to cross center
-        if (intendedBounds.intersects(barrier)) {
-            return;
-        }
-
-        ship.updateLocation();
     }
 
     @Override

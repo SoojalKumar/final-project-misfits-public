@@ -7,6 +7,8 @@ import java.lang.Math;
 
 public class ShipSprite extends CenteredImageClass {
 
+    public static final double SHIP_SPEED_FACTOR = 0.33d;
+
 	private static final String IMAGE_STRING = "images/SpaceShip/Main Ship - Base - Full health.png";
 	private double speed = 0.0d;
 	private GPoint targetLocation;
@@ -19,6 +21,26 @@ public class ShipSprite extends CenteredImageClass {
 
 	public void setImage(String file) {
 		super.setCenteredImage(new GImage(file));
+	}
+
+	public void update() {
+        // Update speed based on power
+        setSpeed(ReactorMinigame.enginePower * SHIP_SPEED_FACTOR);
+
+
+        // Collision checking
+        GRectangle intendedBounds = getIntendedBounds();
+
+        GRectangle barrier = new GRectangle();
+        barrier.setSize(1, Main.PROGRAM_HEIGHT);
+        barrier.setLocation(Main.CENTER_X, 0);
+
+        // Stop ship movement if about to cross center
+        if (intendedBounds.intersects(barrier)) {
+            return;
+        }
+
+        updateLocation();
 	}
 
 	public GPoint getIntendedNextLocation() {

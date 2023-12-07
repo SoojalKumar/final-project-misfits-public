@@ -134,12 +134,8 @@ public class SonarMinigame extends MinigameClass {
 				e.printStackTrace();
 			}
 			interact();
-			/*
-			 * THIS IS WHERE YOU WILL ADD WHATEVER THE MINIGAME AFFECTS
-			 * 
-			 * 
-			 * 
-			 */
+			setRayReady(true);
+			System.out.println("Oxygen complete");
 		} else { // if the dial is on the wrong value
 			System.out.println("Wrong dial value");
 			player.stopSound("sounds/sonarSounds", "SonarFailure.mp3");

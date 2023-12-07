@@ -197,12 +197,4 @@ public class OxygenMinigame extends MinigameClass {
 		GObject elem = getUIElementAt(e);
 		cleanFilter(elem);
 	}
-	
-		// Testing function
-    	public static void main(String[] args) {
-    		Main program = new Main();
-    		program.start();
-    		program.menuManager.loadGame();
-    		program.menuManager.loadMinigame(ShipSystems.OXYGEN);
-    	}
 }

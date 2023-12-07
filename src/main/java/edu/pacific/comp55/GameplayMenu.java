@@ -3,42 +3,28 @@ package edu.pacific.comp55;
 import java.awt.Color;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
 
+import acm.graphics.GImage;
 import acm.graphics.GPoint;
-import acm.graphics.GRect;
 import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
 
-    public static final String BACKGROUND_IMAGE = "images//spr_background_space.png";
-    public static final double SHIP_SPEED_FACTOR = 0.33d;
+    public static final String BACKGROUND_IMAGE = "images/background.png";
 
-    private ShipGrid grid;
-    private PlayerSprite player;
-    private ShipSprite ship;
+    public static ShipGrid grid = new ShipGrid();
+    private PlayerSprite player = new PlayerSprite();
+    private ShipSprite ship = new ShipSprite();
 
     private boolean isShipAllowedMoving = false;
-    private ArrayList<Obstacle> obstacles;
-    private int obstacleCounter = -30;
-    private CenteredImageClass spaceBackground;
-    private GRect blackBackground;
-    private RayProjectile ray;
-    private StaticManager staticManager;
+    private GImage backgroundImage = new GImage(BACKGROUND_IMAGE);
+    private RayProjectile ray = new RayProjectile();
+    private StaticManager staticManager = new StaticManager();
     private CenteredGOval targetIndicator = new CenteredGOval(10, 10);
+    ObstacleManager obstacleManager = new ObstacleManager();
 
     public GameplayMenu(Main program) {
         super(program);
-
-        // Initialize elements
-        player = new PlayerSprite(program);
-        ship = new ShipSprite(program, 0.5d);
-        grid = new ShipGrid();
-        obstacles = new ArrayList<Obstacle>();
-        staticManager = new StaticManager(this);
-        ray = new RayProjectile();
-        spaceBackground = new CenteredImageClass(BACKGROUND_IMAGE);
-        blackBackground = new GRect(Main.PROGRAM_WIDTH / 2, Main.PROGRAM_HEIGHT);
 
         ship.setSize(50, 50);
         ship.setLocation(Main.PROGRAM_WIDTH * 3 / 4, Main.PROGRAM_HEIGHT * 7 / 8);
@@ -48,30 +34,24 @@ public class GameplayMenu extends MenuClass {
 
         grid.setLocation(Main.CENTER_X / 2, Main.CENTER_Y);
         player.setLocation(270, 400);
-        // player.setLocation(grid.convertGridToPixel(4, 6));
-        spaceBackground.setLocation(Main.CENTER_X * 1.5, Main.CENTER_Y);
-        blackBackground.setFilled(true);
+
+        // Hide some objects offscreen
+        ray.setLocation(-100, -100);
+        targetIndicator.setLocation(-100, -100);
 
         pushElements();
     }
 
     private void pushElements() {
-        // Right side
-        push(spaceBackground);
-        push(ray);
+        push(backgroundImage);
+        push(obstacleManager.getObstacleCompound());
         push(staticManager.getStaticImage());
         push(ship);
+        push(ray);
         push(targetIndicator);
-
-        // Left side
-        push(blackBackground);
         push(grid.getImage());
         push(player);
-    }
 
-    @Override
-    public void load() {
-        super.load();
     }
 
     /*
@@ -123,99 +103,20 @@ public class GameplayMenu extends MenuClass {
 
     @Override
     public void keyPressed(KeyEvent e) {
-
-        // This movement logic used this StackOverflow question
-        // https://stackoverflow.com/q/10907116
-        int key = e.getKeyCode();
-        Direction intendedDirection = null;
-        switch (key) {
-            case KeyEvent.VK_W:
-            case KeyEvent.VK_UP:
-                intendedDirection = Direction.UP;
-                break;
-            case KeyEvent.VK_A:
-            case KeyEvent.VK_LEFT:
-                intendedDirection = Direction.LEFT;
-                break;
-            case KeyEvent.VK_S:
-            case KeyEvent.VK_DOWN:
-                intendedDirection = Direction.DOWN;
-                break;
-            case KeyEvent.VK_D:
-            case KeyEvent.VK_RIGHT:
-                intendedDirection = Direction.RIGHT;
-                break;
-            default:
-                intendedDirection = null;
-        }
-
-        if (intendedDirection == null) {
-            return;
-        }
-
-        if (grid.canObjectMove(player.getLocation(), intendedDirection)) {
-            player.move(intendedDirection);
-        }
+        player.keyPressed(e);
     }
 
     @Override
     public void update() {
-        player.animate();
+        player.update();
+        ship.update();
         staticManager.update();
-        staticManager.resetRect(ship.getBounds());
-
         ray.update();
+        obstacleManager.update();
 
+        staticManager.resetRect(ship.getBounds());
         staticManager.resetRect(ray.getBounds());
 
-        doShipLogic();
-
-        obstacleCounter++;
-        if (obstacleCounter > 0) {
-            Obstacle newObstacle = new Obstacle(this, ship, 0.2d);
-            obstacles.add(newObstacle);
-
-            int minigameObjCount = program.menuManager.currentMenu.getLoadedElementCount();
-            for (int i = 0; i < obstacles.size() + minigameObjCount + 3; i++) {
-                newObstacle.sendBackward();
-            }
-
-            obstacleCounter = -300;
-        }
-
-        for (Obstacle obstacle : obstacles) {
-            obstacle.update();
-            if (obstacle.isCollidingShip()) {
-                this.remove(obstacle);
-                continue;
-            }
-        }
-
-    }
-
-    /**
-     * Handles collision logic and ship movement
-     * 
-     * Run in update() function
-     */
-    private void doShipLogic() {
-        // Update speed based on power
-        ship.setSpeed(ReactorMinigame.enginePower * SHIP_SPEED_FACTOR);
-
-
-        // Collision checking
-        GRectangle intendedBounds = ship.getIntendedBounds();
-
-        GRectangle barrier = new GRectangle();
-        barrier.setSize(1, Main.PROGRAM_HEIGHT);
-        barrier.setLocation(Main.CENTER_X, 0);
-
-        // Stop ship movement if about to cross center
-        if (intendedBounds.intersects(barrier)) {
-            return;
-        }
-
-        ship.updateLocation();
     }
 
     @Override

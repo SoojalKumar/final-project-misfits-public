@@ -4,10 +4,9 @@ import acm.graphics.GRectangle;
 
 public class StaticManager {
 
-    private MenuClass menu;
     private StaticImage staticImage;
 
-    public StaticManager(MenuClass menu) {
+    public StaticManager() {
         this.staticImage = new StaticImage("images/transparent540x720.png");
         staticImage.setLocation(Main.CENTER_X, 0);
         staticImage.createRandomPixel(1000000);

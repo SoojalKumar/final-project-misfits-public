@@ -89,6 +89,17 @@ public class ShipHelm {
         oxygenBarForeground.setSize(width, BAR_HEIGHT - 2 * BAR_PADDING);
     }
 
+    public void decreaseHealth() {
+        int healthDecrement = isOxygenDepleted() ? 20 : 10; // Double the decrement if oxygen is depleted
+        setHealth(health - healthDecrement);
+    }
+
+    public boolean isOxygenDepleted() {
+        return oxygen <= 0;
+    }
+
+ 
+
     // Getters for the bar foregrounds to add them to the graphics program
     public GRect getHealthBarForeground() {
         return healthBarForeground;

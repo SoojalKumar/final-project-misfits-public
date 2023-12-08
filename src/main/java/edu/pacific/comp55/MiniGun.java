@@ -1,7 +1,12 @@
 package edu.pacific.comp55;
 
 import java.awt.event.KeyEvent;
+
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+
+import javax.swing.Timer;  // Correct import for javax.swing.Timer
+
 import acm.graphics.*;
 import java.awt.event.*;
 public class MiniGun extends MinigameClass{
@@ -35,13 +40,27 @@ public class MiniGun extends MinigameClass{
 //	public Timer someTimerVar = new Timer(1000, this);
 	boolean Add_full_battery = false;
 	boolean Add_dead_battery = false;
-	
+    private boolean gunLoaded = false;
+    private boolean chargerOccupied = false;
+    private Timer chargeTimer;  // Correct Timer type
+    private ArrayList<Projectile> projectiles; // Add this as a class member to store active projectiles
+
 	// TODO declare your instance variables here
 	
-	public MiniGun(Main program) {
-		super(program,PROGRAM_WIDTH,PROGRAM_HEIGHT);
-		run();
+    public MiniGun(Main program) {
+        super(program, PROGRAM_WIDTH, PROGRAM_HEIGHT);
+        projectiles = new ArrayList<>(); // Initialize the projectiles list
+        run();
+    }
+
+	private boolean nearObject(GObject obj1, GObject obj2) {
+	    final double threshold = 50; // Define a threshold for 'nearness'
+	    double dx = obj1.getX() - obj2.getX();
+	    double dy = obj1.getY() - obj2.getY();
+	    double distance = Math.sqrt(dx * dx + dy * dy);
+	    return distance < threshold;
 	}
+
 
 
 	public void run() {
@@ -62,22 +81,10 @@ public class MiniGun extends MinigameClass{
 		push(fullbattery);
 		push(charger);
 		
-		
-//		addMouseListeners();
-//		addKeyListeners();
+
 		drawGridLines();
 	}
 
-	/**
-	 * Another helper function/method meant to return the location given an x and y
-	 * coordinate system. Use this to help you write getVehicleFromXY
-	 * 
-	 * @param x
-	 *            x-coordinate (in pixels)
-	 * @param y
-	 *            y-coordinate (in pixels)
-	 * @return the Location associated with that x and y
-	 */
 	
 	@Override
 	public void mousePressed(MouseEvent e) {
@@ -86,59 +93,122 @@ public class MiniGun extends MinigameClass{
 		toDrag = getUIElementAt(e);
 		check = getUIElementAt(e);
 		System.out.println(toDrag);
+        GObject clickedObject = getElementAt(new GPoint(e.getX(), e.getY()));
+        if (clickedObject == fullbattery || clickedObject == deadbattery) {
+            toDrag = clickedObject;
+            lastx = e.getX();
+            lasty = e.getY();
+        }
+    }
+	
+	
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        if (toDrag != null) {
+            double dx = e.getX() - lastx;
+            double dy = e.getY() - lasty;
+            toDrag.move(dx, dy);
+            lastx = e.getX();
+            lasty = e.getY();
+        }
+    }
+	
+ // In MiniGun class
 
-	}
-		
-	
-	
-	@Override
-	public void mouseDragged(MouseEvent e) {
-		
-		if (toDrag == fullbattery || (toDrag == deadbattery)) {
-			double dx = e.getX() - lastx;
-			double dy = e.getY() - lasty;
-			toDrag.move(dx, dy);
-			lastx = e.getX();
-			lasty = e.getY();
-		}
- 		
-	}
-	
-	@Override
-	public void mouseReleased(MouseEvent e) {
-//		GObject elem = getUIElementAt(e);
-		location = convertXYToLocation(e.getX(),e.getY());
-	if (check == fullbattery) {
-		if (location.equals(gunlocation)) {
-			if (loaded==false) {
-			loadedgun();
-			remove(fullbattery);
-			loaded = true;
-			
-			}
-			
-		}
-	}
-		else if (check == deadbattery) {
-			if ((location.equals(charginglocation))) {
-			remove(deadbattery);
-			push(fullbattery);
-//			
-//			someTimerVar.setInitialDelay(2000);
-//			someTimerVar.start();
-//			if (Add_dead_battery == false) {
-//			push(fullbattery);
-//			Add_dead_battery  = true;
-//			}
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        if (toDrag != null) {
+            // When full battery is dragged to gun
+            if (toDrag == fullbattery && nearObject(toDrag, gun) && !gunLoaded) {
+                remove(fullbattery); // Remove full battery from the scene
+                gunLoaded = true; // Indicate that the gun is loaded
+                ejectDeadBattery(); // Eject dead battery from the gun
+            }
+            // When dead battery is dragged near the charger
+            else if (toDrag == deadbattery && nearObject(toDrag, charger)) {
+                startChargingDeadBattery(); // Start charging dead battery
+            }
+            toDrag = null;
+        }
+    }
 
-		}
-//			someTimerVar.stop(); 
-		}
-	}
+
+    private void ejectDeadBattery() {
+        // Eject dead battery from the gun
+        deadbattery.setLocation(gun.getX() + gun.getWidth(), gun.getY());
+        add(deadbattery); // Add dead battery to the scene
+        chargerOccupied = false; // Indicate charger is available
+    }
+
+
+    private void startChargingDeadBattery() {
+        remove(deadbattery); // Remove dead battery from the scene
+        
+        // Set up a timer for 5 seconds to simulate charging time
+        chargeTimer = new Timer(5000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                placeChargedBattery();
+            }
+        });
+        chargeTimer.setRepeats(false); // Ensure the timer only fires once
+        chargeTimer.start();
+    }
+
+    private void placeChargedBattery() {
+        fullbattery.setLocation(charger.getX(), charger.getY());
+        add(fullbattery); // Add the charged battery to the scene
+        gunLoaded = false; // The gun will need a new battery
+    }
+
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        int key = e.getKeyCode();
+        if (key == KeyEvent.VK_SPACE && gunLoaded) { // Check if space is pressed and gun is loaded
+            GPoint gunEndPoint = new GPoint(gun.getX() + gun.getWidth(), gun.getY() + gun.getHeight() / 2); // Adjust this to the gun's barrel end point
+            Projectile projectile = new Projectile(IMG_FILENAME_PATH + "Main ship weapon - Projectile - Rocket.png");
+            projectile.setLocation(gunEndPoint); // Set starting location at the gun's end
+            projectile.setDirectionTowards(new GPoint(gunEndPoint.getX(), 0)); // For example, shooting upwards
+            projectile.setSpeed(10); // Set the projectile's speed
+            projectiles.add(projectile); // Add the projectile to the list
+            program.add(projectile); // Add the projectile to the game
+            gunLoaded = false; // Set gun to unloaded after shooting
+        }
+    }
 	
-	
-	 @Override
-	 public void update() {
+    @Override
+    public void update() {
+        ArrayList<Projectile> toRemove = new ArrayList<>();
+        for (Projectile projectile : projectiles) {
+            projectile.update(); // Update each projectile's position
+            if (!projectile.isOverlappingWindow()) { // Check if the projectile is still within the game window
+                toRemove.add(projectile); // Add to the removal list if it's out of bounds
+            }
+        }
+
+        // Remove any projectiles that have gone out of bounds
+        for (Projectile projectile : toRemove) {
+            projectiles.remove(projectile);
+            program.remove(projectile);
+        }
+
+		     // Check if the gun is loaded with a charged battery
+		     if (gunLoaded) {
+		         // Eject the dead battery automatically
+		         if (!chargerOccupied) {
+		             // Position where the dead battery should appear
+		             double deadBatteryX = gun.getX() + gun.getWidth();
+		             double deadBatteryY = gun.getY();
+
+		             // Set the position of the dead battery and add it to the screen
+		             deadbattery.setLocation(deadBatteryX, deadBatteryY);
+		             push(deadbattery);
+
+		             // The charger is now ready to receive the dead battery
+		             chargerOccupied = true;
+		         }
+		     }
 		 
 		if (loaded = true) {
 			push(deadbattery);
@@ -149,23 +219,9 @@ public class MiniGun extends MinigameClass{
 		 loaded = false;
 //		 someTimerVar.stop(); 
 		 }
+	 }		
 		 
 		 
-	 }
-	
-	@Override
-	public void keyPressed(KeyEvent e) {
-		int key = e.getKeyCode();
-		if (loaded == true) {
-		switch (key) {
-			case KeyEvent.VK_SPACE:
-			loaded = false;
-//			Add_dead_battery  = true;
-//			someTimerVar.setInitialDelay(2000);
-//			someTimerVar.start(); 
-		}
-	}
-	}
 	private int convertX(double y) {
 		int Row = (int) (y/cellHeight());
 		return Row;

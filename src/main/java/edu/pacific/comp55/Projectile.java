@@ -11,9 +11,9 @@ import acm.graphics.GRectangle;
  */
 public class Projectile extends CenteredImageClass {
     private double movementSpeed;
-    private double velX = 0.0d;
-    private double velY = 0.0d;
-    
+    public double velX = 0.0d;
+    public double velY = 0.0d;
+
     // Variables to save the initial dimensions of the image to be reset later
     private GDimension originalSize;
 
@@ -36,6 +36,25 @@ public class Projectile extends CenteredImageClass {
 
     public void resetSize() {
         this.setSize(originalSize);
+    }
+
+    public void setDirectionTowards(Direction dir) {
+        switch (dir) {
+            case DOWN:
+                velY = movementSpeed;
+                break;
+            case LEFT:
+                velX = -movementSpeed;
+                break;
+            case RIGHT:
+                velX = movementSpeed;
+                break;
+            case UP:
+                velY = -movementSpeed;
+                break;
+            default:
+                break;
+        }
     }
 
     public void setDirectionTowards(GPoint targetLocation) {

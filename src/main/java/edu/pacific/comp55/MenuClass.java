@@ -132,7 +132,7 @@ public abstract class MenuClass {
                 if (clickedOn != null) {
                     // If there are more than one objects in the same position,
                     // unexpected behavior may occur
-                    System.out.println("More than one object at position!");
+                    // System.out.println("More than one object at position!");
                 }
                 clickedOn = obj;
             }

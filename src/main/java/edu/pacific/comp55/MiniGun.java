@@ -20,6 +20,7 @@ public class MiniGun extends MinigameClass {
 	public static final String LABEL_FONT = "Arial-Bold-22";
 	public static final String IMG_FILENAME_PATH = "images/";
 	public static final String IMG_EXTENSION = ".png";
+	public static final String ROCKET_PNG = "images/SpaceShip/Main ship weapon - Projectile - Rocket.png";
 	public Location location;
 	public Location gunLocation;
 	public Location chargingLocation;
@@ -155,18 +156,27 @@ public class MiniGun extends MinigameClass {
 	@Override
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
-		System.err.println(key);
-		if (key == KeyEvent.VK_SPACE && gunLoaded) { // Check if space is pressed and gun is loaded
-			GPoint gunEndPoint = new GPoint(gun.getX() + gun.getWidth(), gun.getY() + gun.getHeight() / 2);
-			// Adjust this to the gun's barrel end point
-			Projectile projectile = new Projectile(IMG_FILENAME_PATH + "Main ship weapon - Projectile - Rocket.png");
-			projectile.setLocation(gunEndPoint); // Set starting location at the gun's end
-			projectile.setDirectionTowards(new GPoint(gunEndPoint.getX(), 0)); // For example, shooting upwards
-			projectile.setSpeed(10); // Set the projectile's speed
-			projectiles.add(projectile); // Add the projectile to the list
-			program.add(projectile); // Add the projectile to the game
-			gunLoaded = false; // Set gun to unloaded after shooting
+
+		// Stop if key is not space
+		if (key != KeyEvent.VK_SPACE) {
+			return;
 		}
+
+		// Stop if gun is not loaded
+		if (!gunLoaded) {
+			System.out.println("Gun is not loaded!");
+			return;
+		}
+
+		GPoint gunEndPoint = GameplayMenu.ship.getLocation();
+		// Adjust this to the gun's barrel end point
+		Projectile projectile = new Projectile(ROCKET_PNG);
+		projectile.setLocation(gunEndPoint); // Set starting location at the gun's end
+		projectile.setSpeed(5); // Set the projectile's speed
+		projectile.setDirectionTowards(Direction.UP); // For example, shooting upwards
+		projectiles.add(projectile); // Add the projectile to the list
+		program.add(projectile); // Add the projectile to the game
+		gunLoaded = false; // Set gun to unloaded after shooting
 	}
 
 	@Override
@@ -209,7 +219,6 @@ public class MiniGun extends MinigameClass {
 			// Add_dead_battery = false;
 			// }
 			loaded = false;
-			// someTimerVar.stop();
 		}
 	}
 
@@ -264,13 +273,5 @@ public class MiniGun extends MinigameClass {
 			System.out.println(loaded);
 		}
 		return loaded;
-	}
-
-	// for testing purposes
-	public static void main(String[] args) {
-		Main program = new Main();
-		program.start();
-		program.menuManager.loadGame();
-		program.menuManager.loadMinigame(ShipSystems.MINIGUN);
 	}
 }

@@ -75,12 +75,11 @@ public class GameplayMenu extends MenuClass {
             // Disallow ship movement when right-clicking
             isShipAllowedMoving = false;
             
-            if (isRayReady()) {
+            if (SonarMinigame.sonarCompletion) {
             	ray.setLocation(ship.getLocation());
                 GPoint clickPosition = new GPoint(e.getX(), e.getY());
                 ray.shootTowards(clickPosition);
-                setRayReady(false);
-                System.out.println("Ray was shot ");
+                SonarMinigame.sonarCompletion = false;
             }
         }
     }

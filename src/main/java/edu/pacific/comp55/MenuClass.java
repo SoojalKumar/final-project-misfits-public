@@ -15,7 +15,6 @@ public abstract class MenuClass {
     protected Main program;
     private int count = 0;
     private boolean isLoaded = false;
-    private boolean rayReady = true;
 
     // Placeholder events to be overridden
     public void mousePressed(MouseEvent e) { };
@@ -157,15 +156,5 @@ public abstract class MenuClass {
 
     public int getLoadedElementCount() {
         return this.count;
-    }
-    
-    public boolean isRayReady() {
-    	System.out.println("returning ray value of " + rayReady);
-    	return rayReady;
-    }
-    
-    public void setRayReady(boolean value) {
-    	this.rayReady = value;
-    	System.out.println("Ray value is set to " + rayReady);
     }
 }

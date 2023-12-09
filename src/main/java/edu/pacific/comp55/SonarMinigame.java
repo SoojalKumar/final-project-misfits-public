@@ -33,6 +33,8 @@ public class SonarMinigame extends MinigameClass {
 	private GImage dial;
 	private GOval completionButton;
 	private GLabel codeNum;
+	
+	public static boolean sonarCompletion = true;
 
 	// Initialize toolkit with help from StackOverflow
 	// https://stackoverflow.com/a/43277386
@@ -133,7 +135,7 @@ public class SonarMinigame extends MinigameClass {
 				e.printStackTrace();
 			}
 			interact();
-			setRayReady(true);
+			sonarCompletion = true;
 			System.out.println("Oxygen complete");
 		} else { // if the dial is on the wrong value
 			System.out.println("Wrong dial value");

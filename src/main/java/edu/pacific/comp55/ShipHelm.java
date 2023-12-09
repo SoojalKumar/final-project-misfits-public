@@ -13,7 +13,7 @@ public class ShipHelm {
     public static final int BAR_WIDTH = 200; // Now this is accessible from Main
     private static final int BAR_HEIGHT = 20;
     private static final int BAR_PADDING = 2;
-    private static final int OXYGEN_DECREASE_RATE = 2; // Decrease oxygen by 2
+    private static final int OXYGEN_DECREASE_RATE = 50; // Decrease oxygen by 2
     private static final int TIMER_DELAY = 2000; // Oxygen timer delay in milliseconds for slow depletion
 
     // Instance variables for health and oxygen
@@ -25,13 +25,16 @@ public class ShipHelm {
     private GRect oxygenBarForeground;
 
     private Timer oxygenTimer; // Timer for oxygen depletion
+	private Main program;
 
-    public ShipHelm() {
+    public ShipHelm(Main program) {
+        this.program = program;
         createHealthBar();
         createOxygenBar();
         startOxygenTimer();
     }
 
+    
     private void createHealthBar() {
         healthBarForeground = new GRect(BAR_WIDTH - 2 * BAR_PADDING, BAR_HEIGHT - 2 * BAR_PADDING);
         healthBarForeground.setFilled(true);
@@ -90,9 +93,17 @@ public class ShipHelm {
     }
 
     public void decreaseHealth() {
-        int healthDecrement = isOxygenDepleted() ? 20 : 10; // Double the decrement if oxygen is depleted
-        setHealth(health - healthDecrement);
+        if (isOxygenDepleted()) {
+            setHealth(0);
+            Main mainProgram = program; // Reference to the main program
+            mainProgram.gameOver(); // Call the gameOver method
+        } else {
+            int healthDecrement = 10;
+            setHealth(health - healthDecrement);
+        }
     }
+
+
 
     public boolean isOxygenDepleted() {
         return oxygen <= 0;

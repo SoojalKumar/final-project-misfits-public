@@ -41,7 +41,6 @@ public class SonarMinigame extends MinigameClass {
 	public SonarMinigame(Main program) {
 		super(program, PROGRAM_WIDTH, PROGRAM_HEIGHT);
 		createObjects();
-		
 	}
 
 	public void createObjects() {

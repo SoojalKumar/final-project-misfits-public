@@ -5,9 +5,11 @@ import java.util.Random;
 
 import acm.graphics.GCompound;
 import acm.graphics.GImage;
+import acm.graphics.GRectangle;
 
 public class ObstacleManager {
-    public static int asteroidSpawnRate = 20;
+    public static int asteroidSpawnRate = 500;
+    public static final double ASTEROID_SPEED = 0.2d;
 
     private Random rand = new Random();
 
@@ -26,10 +28,34 @@ public class ObstacleManager {
         }
 
         for (GImage obstacle : obstacleArray) {
-            obstacle.move(0, 2);
+            obstacle.move(0, ASTEROID_SPEED);
         }
 
         counter++;
+        checkCollision();
+    }
+
+    private void checkCollision() {
+        GRectangle shipBounds = GameplayMenu.ship.getBounds();
+
+        ArrayList<GImage> toBeRemoved = new ArrayList<GImage>();
+
+        for (GImage obstacle : obstacleArray) {
+            GRectangle obstacleBounds = obstacle.getBounds();
+
+            if (shipBounds.intersects(obstacleBounds)) {
+                toBeRemoved.add(obstacle);
+            }
+        }
+
+        for (GImage obstacle : toBeRemoved) {
+            removeAsteroid(obstacle);
+        }
+    }
+
+    public void removeAsteroid(GImage asteroid) {
+        obstacleCompound.remove(asteroid);
+        obstacleArray.remove(asteroid);
     }
 
     public void addAsteroid(int count) {
@@ -37,7 +63,7 @@ public class ObstacleManager {
 
             GImage asteroid = new GImage(Obstacle.OBSTACLE_IMAGES[0]);
             double x = rand.nextDouble(540, 1080);
-            double y = -50;
+            double y = -150;
 
             asteroid.setLocation(x, y);
             obstacleCompound.add(asteroid);

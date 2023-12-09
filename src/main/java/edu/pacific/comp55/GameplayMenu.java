@@ -6,7 +6,6 @@ import java.awt.event.MouseEvent;
 
 import acm.graphics.GImage;
 import acm.graphics.GPoint;
-import acm.graphics.GRectangle;
 
 public class GameplayMenu extends MenuClass {
 
@@ -14,7 +13,7 @@ public class GameplayMenu extends MenuClass {
 
     public static ShipGrid grid = new ShipGrid();
     private PlayerSprite player = new PlayerSprite();
-    private ShipSprite ship = new ShipSprite();
+    public static ShipSprite ship = new ShipSprite();
 
     private boolean isShipAllowedMoving = false;
     private GImage backgroundImage = new GImage(BACKGROUND_IMAGE);

@@ -13,7 +13,7 @@ public class ShipHelm {
     public static final int BAR_WIDTH = 200; // Now this is accessible from Main
     private static final int BAR_HEIGHT = 20;
     private static final int BAR_PADDING = 2;
-    private static final int OXYGEN_DECREASE_RATE = 50; // Decrease oxygen by 2
+    private static final int OXYGEN_DECREASE_RATE = 2; // Decrease oxygen by 2
     private static final int TIMER_DELAY = 2000; // Oxygen timer delay in milliseconds for slow depletion
 
     // Instance variables for health and oxygen

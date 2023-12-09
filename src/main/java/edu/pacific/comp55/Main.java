@@ -1,4 +1,5 @@
 package edu.pacific.comp55;
+import acm.graphics.GLabel;
 import acm.graphics.GRect;
 import acm.graphics.GRectangle;
 import acm.program.*;
@@ -31,7 +32,7 @@ public class Main extends GraphicsProgram {
         addMouseListeners();
 
         // Initialize elements
-        shipHelm = new ShipHelm(); // Initialize the ShipHelm
+        shipHelm = new ShipHelm(this); // Pass 'this' reference to ShipHelm constructor
         menuManager = new MenuManager(this);
 
         // Initialize core timer
@@ -119,6 +120,20 @@ public class Main extends GraphicsProgram {
     public void mouseReleased(MouseEvent e) {
         menuManager.mouseReleased(e);
     }
+    public void gameOver() {
+        // Remove all existing elements from the screen
+        removeAll();
+
+        GLabel gameOverLabel = new GLabel("Game Over");
+        gameOverLabel.setFont("Arial-Bold-48");
+        double x = (PROGRAM_WIDTH - gameOverLabel.getWidth()) / 2;
+        double y = (PROGRAM_HEIGHT - gameOverLabel.getAscent()) / 2;
+        gameOverLabel.setLocation(x, y);
+        add(gameOverLabel); // Add the "Game Over" message to the screen
+    }
+
+
+
 
     public static void main(String[] args) {
         new Main().start();

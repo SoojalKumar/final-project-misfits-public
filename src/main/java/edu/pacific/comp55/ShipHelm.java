@@ -25,13 +25,16 @@ public class ShipHelm {
     private GRect oxygenBarForeground;
 
     private Timer oxygenTimer; // Timer for oxygen depletion
+	private Main program;
 
-    public ShipHelm() {
+    public ShipHelm(Main program) {
+        this.program = program;
         createHealthBar();
         createOxygenBar();
         startOxygenTimer();
     }
 
+    
     private void createHealthBar() {
         healthBarForeground = new GRect(BAR_WIDTH - 2 * BAR_PADDING, BAR_HEIGHT - 2 * BAR_PADDING);
         healthBarForeground.setFilled(true);
@@ -90,9 +93,17 @@ public class ShipHelm {
     }
 
     public void decreaseHealth() {
-        int healthDecrement = isOxygenDepleted() ? 20 : 10; // Double the decrement if oxygen is depleted
-        setHealth(health - healthDecrement);
+        if (isOxygenDepleted()) {
+            setHealth(0);
+            Main mainProgram = program; // Reference to the main program
+            mainProgram.gameOver(); // Call the gameOver method
+        } else {
+            int healthDecrement = 10;
+            setHealth(health - healthDecrement);
+        }
     }
+
+
 
     public boolean isOxygenDepleted() {
         return oxygen <= 0;

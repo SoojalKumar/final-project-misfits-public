@@ -8,37 +8,36 @@ import java.util.ArrayList;
 import javax.swing.Timer; // Correct import for javax.swing.Timer
 
 import acm.graphics.*;
+
 import java.awt.event.*;
 
 public class MiniGun extends MinigameClass {
 	/**
 	 * Here are all of the constants
 	 */
-	public static final int PROGRAM_WIDTH = 500;
-	public static final int PROGRAM_HEIGHT = 500;
-	public static final String lABEL_FONT = "Arial-Bold-22";
-	public static final String EXIT_SIGN = "EXIT";
+	public static final int CONTAINER_WIDTH = 500;
+	public static final int CONTAINER_HEIGHT = 500;
+	public static final String LABEL_FONT = "Arial-Bold-22";
 	public static final String IMG_FILENAME_PATH = "images/";
 	public static final String IMG_EXTENSION = ".png";
-	public static final String VERTICAL_IMG_FILENAME = "_vert";
 	public Location location;
-	public Location gunlocation;
-	public Location charginglocation;
+	public Location gunLocation;
+	public Location chargingLocation;
 	public int ROW;
 	public int COL;
 	public GLine line;
 	private GObject toDrag;
 	private GObject check;
-	private GImage fullbattery;
+	private GImage fullBattery;
 	private GImage chargingbattery;
-	private GImage deadbattery;
+	private GImage deadBattery;
 	private GImage gun;
 	private GImage charger;
 	private GImage background;
 	private double lastx;
 	private double lasty;
 	private boolean loaded;
-	// public Timer someTimerVar = new Timer(1000, this);
+
 	boolean Add_full_battery = false;
 	boolean Add_dead_battery = false;
 	private boolean gunLoaded = false;
@@ -49,7 +48,7 @@ public class MiniGun extends MinigameClass {
 	// TODO declare your instance variables here
 
 	public MiniGun(Main program) {
-		super(program, PROGRAM_WIDTH, PROGRAM_HEIGHT);
+		super(program, CONTAINER_WIDTH, CONTAINER_HEIGHT);
 		projectiles = new ArrayList<>(); // Initialize the projectiles list
 		run();
 	}
@@ -65,22 +64,20 @@ public class MiniGun extends MinigameClass {
 	public void run() {
 		background = new GImage("images/mbackground.png", 290, 110);
 		gun = new GImage("images/gun.jpg", 600, 250);
-		gunlocation = convertXYToLocation(gun.getX(), gun.getY());
-		fullbattery = new GImage("images/fullbatteryr.png", 450, 250);
-		deadbattery = new GImage("images/deadbattery.png", 600, 270);
+		gunLocation = convertXYToLocation(gun.getX(), gun.getY());
+		fullBattery = new GImage("images/fullbatteryr.png", 450, 250);
+		deadBattery = new GImage("images/deadbattery.png", 600, 270);
 		charger = new GImage("images/pixil-frame-0.png", 300, 250);
-		charginglocation = convertXYToLocation(charger.getX(), charger.getY());
+		chargingLocation = convertXYToLocation(charger.getX(), charger.getY());
 		background.setSize(convertX(50000), convertY(50000));
 		gun.setSize(convertX(10000), convertY(10000));
-		fullbattery.setSize(convertX(10000), convertY(10000));
-		deadbattery.setSize(convertX(10000), convertY(10000));
+		fullBattery.setSize(convertX(10000), convertY(10000));
+		deadBattery.setSize(convertX(10000), convertY(10000));
 		charger.setSize(convertX(10000), convertY(10000));
 		push(background);
 		push(gun);
-		push(fullbattery);
+		push(fullBattery);
 		push(charger);
-
-		drawGridLines();
 	}
 
 	@Override
@@ -90,8 +87,8 @@ public class MiniGun extends MinigameClass {
 		toDrag = getUIElementAt(e);
 		check = getUIElementAt(e);
 		System.out.println(toDrag);
-		GObject clickedObject = getElementAt(new GPoint(e.getX(), e.getY()));
-		if (clickedObject == fullbattery || clickedObject == deadbattery) {
+		GObject clickedObject = getUIElementAt(new GPoint(e.getX(), e.getY()));
+		if (clickedObject == fullBattery || clickedObject == deadBattery) {
 			toDrag = clickedObject;
 			lastx = e.getX();
 			lasty = e.getY();
@@ -115,13 +112,13 @@ public class MiniGun extends MinigameClass {
 	public void mouseReleased(MouseEvent e) {
 		if (toDrag != null) {
 			// When full battery is dragged to gun
-			if (toDrag == fullbattery && nearObject(toDrag, gun) && !gunLoaded) {
-				remove(fullbattery); // Remove full battery from the scene
+			if (toDrag == fullBattery && nearObject(toDrag, gun) && !gunLoaded) {
+				remove(fullBattery); // Remove full battery from the scene
 				gunLoaded = true; // Indicate that the gun is loaded
 				ejectDeadBattery(); // Eject dead battery from the gun
 			}
 			// When dead battery is dragged near the charger
-			else if (toDrag == deadbattery && nearObject(toDrag, charger)) {
+			else if (toDrag == deadBattery && nearObject(toDrag, charger)) {
 				startChargingDeadBattery(); // Start charging dead battery
 			}
 			toDrag = null;
@@ -130,13 +127,13 @@ public class MiniGun extends MinigameClass {
 
 	private void ejectDeadBattery() {
 		// Eject dead battery from the gun
-		deadbattery.setLocation(gun.getX() + gun.getWidth(), gun.getY());
-		add(deadbattery); // Add dead battery to the scene
+		deadBattery.setLocation(gun.getX() + gun.getWidth(), gun.getY());
+		add(deadBattery); // Add dead battery to the scene
 		chargerOccupied = false; // Indicate charger is available
 	}
 
 	private void startChargingDeadBattery() {
-		remove(deadbattery); // Remove dead battery from the scene
+		remove(deadBattery); // Remove dead battery from the scene
 
 		// Set up a timer for 5 seconds to simulate charging time
 		chargeTimer = new Timer(5000, new ActionListener() {
@@ -150,20 +147,18 @@ public class MiniGun extends MinigameClass {
 	}
 
 	private void placeChargedBattery() {
-		fullbattery.setLocation(charger.getX(), charger.getY());
-		add(fullbattery); // Add the charged battery to the scene
+		fullBattery.setLocation(charger.getX(), charger.getY());
+		add(fullBattery); // Add the charged battery to the scene
 		gunLoaded = false; // The gun will need a new battery
 	}
 
 	@Override
 	public void keyPressed(KeyEvent e) {
 		int key = e.getKeyCode();
+		System.err.println(key);
 		if (key == KeyEvent.VK_SPACE && gunLoaded) { // Check if space is pressed and gun is loaded
-			GPoint gunEndPoint = new GPoint(gun.getX() + gun.getWidth(), gun.getY() + gun.getHeight() / 2); // Adjust
-																											// this to
-																											// the gun's
-																											// barrel
-																											// end point
+			GPoint gunEndPoint = new GPoint(gun.getX() + gun.getWidth(), gun.getY() + gun.getHeight() / 2);
+			// Adjust this to the gun's barrel end point
 			Projectile projectile = new Projectile(IMG_FILENAME_PATH + "Main ship weapon - Projectile - Rocket.png");
 			projectile.setLocation(gunEndPoint); // Set starting location at the gun's end
 			projectile.setDirectionTowards(new GPoint(gunEndPoint.getX(), 0)); // For example, shooting upwards
@@ -199,8 +194,8 @@ public class MiniGun extends MinigameClass {
 				double deadBatteryY = gun.getY();
 
 				// Set the position of the dead battery and add it to the screen
-				deadbattery.setLocation(deadBatteryX, deadBatteryY);
-				push(deadbattery);
+				deadBattery.setLocation(deadBatteryX, deadBatteryY);
+				push(deadBattery);
 
 				// The charger is now ready to receive the dead battery
 				chargerOccupied = true;
@@ -208,7 +203,7 @@ public class MiniGun extends MinigameClass {
 		}
 
 		if (loaded = true) {
-			push(deadbattery);
+			push(deadBattery);
 			// if (Add_dead_battery) {
 			// push(deadbattery);
 			// Add_dead_battery = false;
@@ -240,48 +235,13 @@ public class MiniGun extends MinigameClass {
 
 	}
 
-	private void drawGridLines() {
-		// int j = 290;
-		// while (j <= 790) {
-		// push(line = new GLine (290 + j,110,290 + j,610));
-		// j = j + 100;
-		// }
-
-		// int j = 0;
-		// double offsetX = PROGRAM_WIDTH / 2;
-		// double offsetY = PROGRAM_HEIGHT / 2;
-		// double x = Main.CENTER_X - offsetX;
-		// double y = Main.CENTER_Y - offsetY;
-		//
-		// for(int y=0; y <= 500; y++) {
-		// y = y + 100
-		// push(line = new GLine (300 + y,110,y,PROGRAM_HEIGHT));
-		// y = y + (PROGRAM_HEIGHT/5);
-		//
-		// }
-
-		// j = 0;
-
-		// for(int i =0; i <=5; i++) {
-		// push(line = new GLine (x,x,PROGRAM_WIDTH,x));
-		// x = x + (PROGRAM_WIDTH/5);
-		// }
-
-	}
-
-	// @Override
-	// public void mouseClicked(MouseEvent e) {
-	// System.out.println(convertXYToLocation(e.getX(),e.getY()));
-	//
-	// }
-
 	/**
 	 * 
 	 * @return the width (in pixels) of a single cell in the grid
 	 */
 	private double cellWidth() {
 
-		return PROGRAM_WIDTH / 5;
+		return CONTAINER_WIDTH / 5;
 
 	}
 
@@ -291,11 +251,11 @@ public class MiniGun extends MinigameClass {
 	 */
 	private double cellHeight() {
 
-		return PROGRAM_HEIGHT / 5;
+		return CONTAINER_HEIGHT / 5;
 	}
 
-	public boolean loadedgun() {
-		if (check == deadbattery) {
+	public boolean loadedGun() {
+		if (check == deadBattery) {
 			loaded = false;
 			System.out.println(loaded);
 

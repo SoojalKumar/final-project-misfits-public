@@ -1,4 +1,5 @@
-﻿Zero-G survival is a fast paced, management/survival game set in the vacuum of
+﻿# Zero-G Survival
+Zero-G survival is a fast paced, management/survival game set in the vacuum of
 space. The player assumes the role of a lone, stranded astronaut trying to make
 it to a space station that can help repair his critically damaged ship. Your
 oxygen is running out, you’re stuck in an asteroid field, and you have no idea
@@ -28,7 +29,7 @@ for now the game is endless survival until you eventually perish.
 The game can be played by running the main function. I will give a short
 tutorial here so some of the minigames/ship functionalities make more sense.
 
-GENERAL GAMEPLAY:
+# GENERAL GAMEPLAY
 The left side of the screen represents the player inside of the ship, and the
 right side of the screen represents the view of your ship in space. You move
 using WASD inside of the ship, and click e on various elements to interact with
@@ -44,12 +45,12 @@ The green bar shows your ship’s health, and the blue bar shows your oxygen.
 Reaching 0 in any of these values will end your game and result in death.
 
 
-MINIGAMES:
+# MINIGAMES
 Minigames are shown by the text inside of the ship that you can click e on.
 Functioning minigames are currently: Reactor, Oxygen, Weapons, and Sonar. 
 
 
-REACTOR:
+## REACTOR
 When inside of the reactor, you can drag wires down from nodes on the left side
 to power functionalities of your ship. Without power, no part of your ship can
 function. Giving extra power to your engine will cause it to move faster, but
@@ -59,7 +60,7 @@ The reactor was supposed to overheat if too many wires were being used at once,
 however we never implemented that, so do not worry about it for now.
 
 
-OXYGEN:
+## OXYGEN
 When inside of the oxygen vent, the goal is to clean up the filter inside so you
 can restore the oxygen flow into your ship.
 
@@ -71,7 +72,7 @@ screws back again by clicking the black spots of the corners. This will refill
 your oxygen meter.
 
 
-SONAR:
+## SONAR
 When inside of the sonar screen, the goal is to line up the central blue arrow
 (dial) to the number labeled in the top left. You do this by holding the mouse
 on the center dial, and spinning it until it’s around the number labeled. Then,
@@ -79,7 +80,7 @@ click on the red button to try to complete the minigame if the dial is properly
 lined up. This will reset the sonar beam.
 
 
-WEAPONS:
+## WEAPONS
 When inside of the ship's weapons system, the goal is to replace the batteries
 used to charge the gun. To do this, click on the gun to pump out a dead battery,
 and click on the wires to pump out a new battery. Put the new battery into the

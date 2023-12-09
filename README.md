@@ -44,9 +44,9 @@ destroy an asteroid. On the right side you will also see a green and blue bar.
 The green bar shows your ship’s health, and the blue bar shows your oxygen.
 Reaching 0 in any of these values will end your game and result in death.
 
-![[media/ReactorSetup.png]]
+![Screenshot of reactor minigame](media/ReactorSetup.png)
 
-![[media/ShootingRadar.png]]
+![Screenshot of gameplay with radar beam](media/ShootingRadar.png)
 
 # MINIGAMES
 Minigames are shown by the text inside of the ship that you can click e on.
